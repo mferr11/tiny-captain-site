@@ -21,9 +21,9 @@ const ENEMY_IMAGES = [
 ]
 
 const VOYAGE_TYPES = [
-  { label: 'Combat', detail: 'Hunt down and sink enemy ships', accent: '#c1443a' },
+  { label: 'Bounty', detail: 'Hunt down and sink enemy ships', accent: '#c1443a' },
   { label: 'Escort', detail: 'Protect a vessel through hostile waters', accent: '#3d7bc4' },
-  { label: 'Recovery', detail: 'Salvage cargo before it goes missing' },
+  { label: 'Recovery', detail: 'Salvage cargo before it sinks to the depths' },
 ]
 
 const PERKS = [
@@ -111,7 +111,7 @@ export default function Gameplay() {
         </Reveal>
 
         <Reveal delay={100}>
-          <TagRow variant="feature" footnote="and more!" tags={VOYAGE_TYPES} />
+          <TagRow variant="feature" footnote="and more coming soon!" tags={VOYAGE_TYPES} />
         </Reveal>
 
         <Reveal as="p" className="about__text" delay={200}>
