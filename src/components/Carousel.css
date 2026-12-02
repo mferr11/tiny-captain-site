@@ -5,6 +5,10 @@
   padding: 0px 40px min(64px, 12vh);
 }
 
+.carousel__stage {
+  position: relative;
+}
+
 .carousel__viewport {
   overflow: hidden;
   border-radius: 16px;
@@ -90,11 +94,11 @@
 }
 
 .carousel__arrow--prev {
-  left: 56px;
+  left: 16px;
 }
 
 .carousel__arrow--next {
-  right: 56px;
+  right: 16px;
 }
 
 .carousel__dots {
@@ -167,10 +171,10 @@
   }
 
   .carousel__arrow--prev {
-    left: 28px;
+    left: 8px;
   }
 
   .carousel__arrow--next {
-    right: 28px;
+    right: 8px;
   }
 }

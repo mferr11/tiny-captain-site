@@ -18,10 +18,8 @@ export default function PageHero({
   children,
 }: PageHeroProps) {
   const style = {
-    '--page-hero-image': `image-set(url("${image.avif.src}") type("image/avif"), url("${image.webp.src}") type("image/webp"))`,
-    '--page-hero-image-small': `image-set(url("${image.avif.small}") type("image/avif"), url("${image.webp.small}") type("image/webp"))`,
-    '--page-hero-image-webp': `url("${image.webp.src}")`,
-    '--page-hero-image-small-webp': `url("${image.webp.small}")`,
+    '--page-hero-image': `url("${image.src}")`,
+    '--page-hero-image-small': `url("${image.small}")`,
     '--page-hero-position': imagePosition,
   } as CSSProperties
 

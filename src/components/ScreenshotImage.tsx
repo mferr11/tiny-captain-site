@@ -11,8 +11,6 @@ type ScreenshotImageProps = {
   loading?: 'eager' | 'lazy'
 }
 
-// Serves AVIF to browsers that support it and WebP to the rest. The <picture>
-// uses display: contents (index.css), so the <img> lays out as if unwrapped.
 export default function ScreenshotImage({
   image,
   alt,
@@ -22,20 +20,17 @@ export default function ScreenshotImage({
   loading = 'lazy',
 }: ScreenshotImageProps) {
   return (
-    <picture>
-      <source type="image/avif" srcSet={image.avif.srcSet} sizes={sizes} />
-      <img
-        className={className}
-        src={image.webp.src}
-        srcSet={image.webp.srcSet}
-        sizes={sizes}
-        width={SCREENSHOT_WIDTH}
-        height={SCREENSHOT_HEIGHT}
-        loading={loading}
-        decoding="async"
-        alt={alt}
-        style={style}
-      />
-    </picture>
+    <img
+      className={className}
+      src={image.src}
+      srcSet={image.srcSet}
+      sizes={sizes}
+      width={SCREENSHOT_WIDTH}
+      height={SCREENSHOT_HEIGHT}
+      loading={loading}
+      decoding="async"
+      alt={alt}
+      style={style}
+    />
   )
 }

@@ -19,7 +19,11 @@ const ADVENTURE_IMAGES = [
   },
   { image: SCREENSHOTS.kelpForest, alt: 'A kelp forest', title: 'Kelp Forest' },
   { image: SCREENSHOTS.spiritRuins, alt: 'Ancient spirit ruins', title: 'Ancient Ruins' },
-  { image: SCREENSHOTS.deepGraveyard, alt: 'The Sunken Graveyard', title: 'The Sunken Graveyard' },
+  {
+    image: SCREENSHOTS.graveyardLocation,
+    alt: 'The Sunken Graveyard',
+    title: 'The Sunken Graveyard',
+  },
   { image: SCREENSHOTS.sunriseShipwreck, alt: 'A shipwreck at sunrise', title: 'Shipwreck at Sea' },
   { image: SCREENSHOTS.ghostBrazier, alt: 'A ghostly brazier', title: 'A Mysterious Tower' },
   { image: SCREENSHOTS.coralReef, alt: 'A coral reef', title: 'Coral Reef' },

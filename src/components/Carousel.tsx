@@ -120,76 +120,83 @@ export default function Carousel({ images, label, autoPlayMs = 4500 }: CarouselP
       }}
       onKeyDown={handleKeyDown}
     >
-      <div
-        className="carousel__viewport"
-        aria-live={isAutoPlaying ? 'off' : 'polite'}
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
-      >
+      {/* The arrows sit inside the stage so they centre on the image, not the dots below it. */}
+      <div className="carousel__stage">
         <div
-          className={`carousel__track${transitionEnabled ? '' : ' carousel__track--no-transition'}`}
-          style={{ transform: `translateX(-${position * 100}%)` }}
-          onTransitionEnd={handleTransitionEnd}
+          className="carousel__viewport"
+          aria-live={isAutoPlaying ? 'off' : 'polite'}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
         >
-          {slides.map((slide, slideIndex) => {
-            const isCurrent = slideIndex === position
-            const slideNumber = (canLoop ? (slideIndex - 1 + length) % length : slideIndex) + 1
-            const shouldLoad = loadedSlides.has(slideIndex) || Math.abs(slideIndex - position) <= 1
-            return (
-              <div
-                key={`${slide.image.webp.src}-${slideIndex}`}
-                className="carousel__slide"
-                role="group"
-                aria-roledescription="slide"
-                aria-label={`${slideNumber} of ${length}${slide.title ? `: ${slide.title}` : ''}`}
-                aria-hidden={!isCurrent}
-              >
-                {shouldLoad && (
-                  <ScreenshotImage
-                    className="carousel__slide-image"
-                    image={slide.image}
-                    sizes="(max-width: 1400px) 100vw, 1400px"
-                    alt={slide.alt}
-                  />
-                )}
-                {slide.title && <p className="carousel__caption">{slide.title}</p>}
-              </div>
-            )
-          })}
+          <div
+            className={`carousel__track${transitionEnabled ? '' : ' carousel__track--no-transition'}`}
+            style={{ transform: `translateX(-${position * 100}%)` }}
+            onTransitionEnd={handleTransitionEnd}
+          >
+            {slides.map((slide, slideIndex) => {
+              const isCurrent = slideIndex === position
+              const slideNumber = (canLoop ? (slideIndex - 1 + length) % length : slideIndex) + 1
+              const shouldLoad =
+                loadedSlides.has(slideIndex) || Math.abs(slideIndex - position) <= 1
+              return (
+                <div
+                  key={`${slide.image.src}-${slideIndex}`}
+                  className="carousel__slide"
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label={`${slideNumber} of ${length}${slide.title ? `: ${slide.title}` : ''}`}
+                  aria-hidden={!isCurrent}
+                >
+                  {shouldLoad && (
+                    <ScreenshotImage
+                      className="carousel__slide-image"
+                      image={slide.image}
+                      sizes="(max-width: 1400px) 100vw, 1400px"
+                      alt={slide.alt}
+                    />
+                  )}
+                  {slide.title && <p className="carousel__caption">{slide.title}</p>}
+                </div>
+              )
+            })}
+          </div>
         </div>
+
+        {canLoop && (
+          <>
+            <button
+              type="button"
+              className="carousel__arrow carousel__arrow--prev"
+              onClick={prev}
+              aria-label="Previous slide"
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              className="carousel__arrow carousel__arrow--next"
+              onClick={next}
+              aria-label="Next slide"
+            >
+              ›
+            </button>
+          </>
+        )}
       </div>
 
       {canLoop && (
-        <>
-          <button
-            type="button"
-            className="carousel__arrow carousel__arrow--prev"
-            onClick={prev}
-            aria-label="Previous slide"
-          >
-            ‹
-          </button>
-          <button
-            type="button"
-            className="carousel__arrow carousel__arrow--next"
-            onClick={next}
-            aria-label="Next slide"
-          >
-            ›
-          </button>
-          <div className="carousel__dots">
-            {images.map((slide, dotIndex) => (
-              <button
-                key={slide.image.webp.src}
-                type="button"
-                className={`carousel__dot${dotIndex === realIndex ? ' carousel__dot--active' : ''}`}
-                onClick={() => goToDot(dotIndex)}
-                aria-label={`Go to slide ${dotIndex + 1}${slide.title ? `: ${slide.title}` : ''}`}
-                aria-current={dotIndex === realIndex ? 'true' : undefined}
-              />
-            ))}
-          </div>
-        </>
+        <div className="carousel__dots">
+          {images.map((slide, dotIndex) => (
+            <button
+              key={slide.image.src}
+              type="button"
+              className={`carousel__dot${dotIndex === realIndex ? ' carousel__dot--active' : ''}`}
+              onClick={() => goToDot(dotIndex)}
+              aria-label={`Go to slide ${dotIndex + 1}${slide.title ? `: ${slide.title}` : ''}`}
+              aria-current={dotIndex === realIndex ? 'true' : undefined}
+            />
+          ))}
+        </div>
       )}
     </section>
   )

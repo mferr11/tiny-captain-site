@@ -51,10 +51,6 @@ a {
   color: inherit;
 }
 
-picture {
-  display: contents;
-}
-
 :focus-visible {
   outline: 3px solid var(--color-gold);
   outline-offset: 3px;
