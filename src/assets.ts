@@ -40,6 +40,7 @@ function icon(name: string): string {
 }
 
 export const SCREENSHOTS = {
+  bountyVoyage: screenshot('bounty-voyage'),
   combat: screenshot('combat'),
   compassWreckFight: screenshot('compass-wreck-fight'),
   coralReef: screenshot('coral-reef'),

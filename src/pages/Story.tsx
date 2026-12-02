@@ -33,10 +33,10 @@ export default function Story() {
 
       <About heading="The Lost Treasure of Captain Marrow" leftImage={ICONS.chest}>
         <Reveal as="p" className="about__text">
-          A century ago a pirate captain named Marrow vanished into legend, taking his fortune and
-          his crew down with him. No wreck was ever found and no grave ever marked, only a story
+          A century ago a pirate captain named Marrow vanished into legend, taking her fortune and
+          her crew down with her. No wreck was ever found and no grave ever marked, only a story
           passed from port to port of a treasure still waiting at the bottom of the world. Three
-          relics are said to hold the key to it. An heirloom carried by his first mate's bloodline,
+          relics are said to hold the key to it. An heirloom carried by her first mate's bloodline,
           an artifact locked away in a Navy vault, and something left behind on the wreck itself,
           guarded by hands that never let go.
         </Reveal>

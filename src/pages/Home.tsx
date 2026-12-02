@@ -153,9 +153,9 @@ export default function Home() {
         <Reveal as="p" className="about__text" delay={100}>
           But not every wreck is just wreckage. Legend speaks of
           <span className="about__emphasis"> Captain Marrow</span>, and of three relics tied to
-          whatever fate befell him. Rumour has it the first lies aboard a sunken wreck, protected by
+          whatever fate befell her. Rumour has it the first lies aboard a sunken wreck, protected by
           an ancient foe. Chase the legend far enough, and you might uncover
-          <span className="about__emphasis"> his long lost treasure</span>, along with what really
+          <span className="about__emphasis"> her long lost treasure</span>, along with what really
           happened to Marrow, and what's waiting to rise if you're not careful...
         </Reveal>
       </About>
@@ -197,7 +197,7 @@ export default function Home() {
       <Carousel images={ADVENTURE_IMAGES} label="Places to explore" />
 
       <Showcase
-        image={SCREENSHOTS.combat}
+        image={SCREENSHOTS.bountyVoyage}
         alt="Tiny Captain in combat"
         topCaption="Sink rival crews"
         bottomCaption="and establish your reputation"
