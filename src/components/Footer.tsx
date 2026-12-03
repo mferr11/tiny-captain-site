@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom'
-import { NAV_LINKS, STEAM_URL } from '../constants'
+import { NAV_LINKS, STEAM_URL, SUPPORT_EMAIL } from '../constants'
 import ExternalLink from './ExternalLink'
 import './Footer.css'
 
@@ -20,9 +20,17 @@ export default function Footer() {
             </ExternalLink>
           </nav>
         </div>
-        <p className="site-footer__copyright">
-          © {new Date().getFullYear()} Mitchell Ferreira. All rights reserved.
-        </p>
+        <div className="site-footer__bottom">
+          <p className="site-footer__copyright">
+            © {new Date().getFullYear()} Mitchell Ferreira. All rights reserved.
+          </p>
+          <p className="site-footer__contact">
+            Support & enquiries:{' '}
+            <a className="site-footer__email" href={`mailto:${SUPPORT_EMAIL}`}>
+              {SUPPORT_EMAIL}
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   )

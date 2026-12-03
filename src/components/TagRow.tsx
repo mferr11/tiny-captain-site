@@ -4,6 +4,8 @@ import './TagRow.css'
 type Tag = {
   label: string
   detail?: string
+  // Dot points shown under the label. Only the feature variant renders these.
+  points?: string[]
   accent?: string
   kind?: 'active' | 'passive'
 }
@@ -14,14 +16,19 @@ type TagRowProps = {
   tags: Tag[]
   variant?: TagRowVariant
   footnote?: string
+  // Feature variant only: a fixed number of columns instead of as many as fit.
+  columns?: number
 }
 
-export default function TagRow({ tags, variant = 'list', footnote }: TagRowProps) {
+export default function TagRow({ tags, variant = 'list', footnote, columns }: TagRowProps) {
   let list: ReactNode
 
   if (variant === 'feature') {
     list = (
-      <ul className="tag-row tag-row--feature">
+      <ul
+        className={`tag-row tag-row--feature${columns ? ' tag-row--fixed-columns' : ''}`}
+        style={columns ? ({ '--tag-columns': columns } as CSSProperties) : undefined}
+      >
         {tags.map((tag) => (
           <li
             className="tag-feature"
@@ -30,6 +37,13 @@ export default function TagRow({ tags, variant = 'list', footnote }: TagRowProps
           >
             <span className="tag-feature__label">{tag.label}</span>
             {tag.detail && <span className="tag-feature__detail">{tag.detail}</span>}
+            {tag.points && (
+              <ul className="tag-feature__points">
+                {tag.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            )}
           </li>
         ))}
       </ul>

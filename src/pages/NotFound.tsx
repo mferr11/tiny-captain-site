@@ -14,7 +14,7 @@ export default function NotFound() {
         />
         <h1 className="not-found__title">Lost at Sea</h1>
         <p className="not-found__text">
-          The page you're looking for has sunk to the bottom of the ocean, or it never existed in
+          The page you're looking for has sunk to the bottom of the sea, or it never existed in
           the first place.
         </p>
         <Link to="/" className="btn-gold">

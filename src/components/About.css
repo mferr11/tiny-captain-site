@@ -4,6 +4,7 @@
   grid-template-areas:
     '.     heading .'
     'iconL copy    iconR'
+    '.     after   .'
     '.     cta     .';
   align-items: center;
   justify-items: center;
@@ -84,6 +85,20 @@
   font-weight: 700;
 }
 
+.about__link {
+  color: var(--color-gold);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.about__after {
+  grid-area: after;
+  justify-self: stretch;
+  min-width: 0;
+}
+
 .about__cta {
   grid-area: cta;
   margin-top: 32px;
@@ -96,6 +111,7 @@
       'heading'
       'iconL'
       'copy'
+      'after'
       'iconR'
       'cta';
     row-gap: 24px;
@@ -104,6 +120,11 @@
   .about__icon {
     width: 72px;
     height: 72px;
+  }
+
+  /* Sits straight under the copy, as it would inside it, rather than a row-gap below. */
+  .about__after {
+    margin-top: -24px;
   }
 }
 

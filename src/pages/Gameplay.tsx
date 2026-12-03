@@ -3,6 +3,7 @@ import About from '../components/About'
 import Carousel from '../components/Carousel'
 import Cta from '../components/Cta'
 import Divider from '../components/Divider'
+import GameplayShot from '../components/GameplayShot'
 import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
 import Showcase from '../components/Showcase'
@@ -63,13 +64,17 @@ const PERKS = [
 
 const AMMO_TYPES = [
   { label: 'Regular Shot', detail: 'A sturdy ball of iron ready to wound your enemy' },
-  { label: 'Chainshot', detail: 'Tangles rigging and slows a target', accent: '#3d7bc4' },
+  { label: 'Chainshot', detail: 'Tangles the rigging and slows a target', accent: '#3d7bc4' },
   {
     label: 'Flameshot',
-    detail: 'Sets the hull ablaze, dealing damage over time',
+    detail: 'Sets the hull ablaze and deals damage over time',
     accent: '#d97b2e',
   },
-  { label: 'Explosive Shot', detail: 'Massive damage, leaves them burning', accent: '#c1443a' },
+  {
+    label: 'Explosive Shot',
+    detail: 'Deals massive damage and leaves them burning',
+    accent: '#c1443a',
+  },
 ]
 
 export default function Gameplay() {
@@ -78,8 +83,8 @@ export default function Gameplay() {
       <PageHero
         eyebrow="The Gameplay"
         title="What Does Being a Captain Look Like?"
-        image={SCREENSHOTS.combat}
-        imagePosition="center 15%"
+        image={SCREENSHOTS.sunriseShipwreck}
+        imagePosition="center 30%"
       >
         Take a look at the gameplay of Tiny Captain in closer detail. The voyages you'll undertake,
         the obstacles you'll encounter, and the tools and resources you'll use to level up your
@@ -130,10 +135,16 @@ export default function Gameplay() {
           missions that push the plot of Tiny Captain forward instead of just paying out gold.
         </Reveal>
 
+        <GameplayShot
+          image={SCREENSHOTS.lostMerchant}
+          alt="A tiny ship pulled up beside a sandy island, with a prompt to talk to the Lost Merchant"
+          delay={100}
+        />
+
         <Reveal as="p" className="about__text" delay={100}>
           These voyages are key to making meaningful progression throughout the game. Completing
-          campaign missions will unlock new quests, new types of enemies, and even entirely new
-          regions.
+          campaign missions will unlock new quests, new encounters, and push you to discover entire
+          new regions.
         </Reveal>
       </About>
 
@@ -147,23 +158,26 @@ export default function Gameplay() {
         rightShift="bottom"
       >
         <Reveal as="p" className="about__text">
-          As you sail the ocean and embark on your voyages, you'll encounter a variety of islands,
-          outposts, and seaposts. Each of these locations has its own unique look and feel, and
-          you'll need to explore them to find the best resources and supplies for your ship.
+          The ocean is dotted with islands, outposts, and seaposts, each with its own character, and
+          each worth exploring for the resources and supplies your ship needs to survive.
         </Reveal>
 
         <Reveal as="p" className="about__text" delay={100}>
-          But exploring these places is just half the battle. A master captain must be a master
-          navigator, and your ship's basic charting equipment isn't up to scratch. If you want to be
-          able to chart points of interest that aren't just islands, like a resource rich coral
-          reef, you'll need to purchase better equipment from a cartographer.
+          Finding them is only half the job. Your ship's basic charts will only mark islands, so to
+          keep track of other points of interest, like a resource-heavy coral reef, you'll need
+          better equipment from a cartographer. A master captain is a master navigator.
         </Reveal>
 
+        <GameplayShot
+          image={SCREENSHOTS.coralRaider}
+          alt="A tiny ship sailing between flower-covered coral islands while firing at a raider"
+          delay={100}
+        />
+
         <Reveal as="p" className="about__text" delay={200}>
-          But your charts and maps won't do you any good if you're caught in a storm. Storms are
-          just one of the many hazards you'll encounter on the high seas, and they can be deadly if
-          you're not prepared. Or perhaps you'll end up in a fog bank, where you can't see a thing
-          and your ship is at the mercy of whatever's lurking in the mist.
+          But no chart will save you from the weather. Storms can tear apart an unprepared ship, and
+          fog banks can rise out of nowhere, leaving you at the mercy of whatever's lurking in the
+          mist. Keep your eyes on the horizon, and your ship ready for anything.
         </Reveal>
       </About>
 
@@ -172,16 +186,28 @@ export default function Gameplay() {
       <About
         heading="Upgrade Your Ship"
         leftImage={ICONS.flag}
+        leftShift="bottom"
         rightImage={ICONS.chest}
         rightShift="top"
+        after={
+          <Reveal delay={300}>
+            <TagRow variant="marquee" tags={PERKS} />
+          </Reveal>
+        }
       >
         <Reveal as="p" className="about__text">
-          Every voyage you complete and every enemy you defeat earns you gold and fame. Fame alone
-          will level up your ship's base stats over time, and gold is what you'll need to purchase
-          new voyages and cosmetics. But if you want to really upgrade your ship, you'll need
-          resources to craft perks, powerful abilities that will turn the tide in battle. Gathering
-          enough resources to craft perks is no easy task, but the rewards are well worth it.
+          Every voyage you complete and enemy you defeat earns you gold and fame. Fame alone will
+          level up your ship's base stats over time, and gold is what you'll need to purchase new
+          voyages and cosmetics. But if you want to really upgrade your ship, you'll need resources
+          to craft perks, powerful abilities that will turn the tide in battle. Gathering enough
+          resources to craft perks is no easy task, but the rewards are well worth it.
         </Reveal>
+
+        <GameplayShot
+          image={SCREENSHOTS.boneShipwreckLooting}
+          alt="A tiny ship salvaging a shipwreck among giant ribs, collecting planks, cannonballs, gold, and navy alloy"
+          delay={100}
+        />
 
         <Reveal as="p" className="about__text" delay={100}>
           Every perk is split into one of two types: passive perks, which grant a permanent bonus to
@@ -195,10 +221,6 @@ export default function Gameplay() {
           Not to spoil the fun, but here are a few of the perks you'll be able to craft and equip to
           your ship. There are many more to discover, and you'll need to experiment with different
           combinations to find the ones that work best for you.
-        </Reveal>
-
-        <Reveal delay={300}>
-          <TagRow variant="marquee" tags={PERKS} />
         </Reveal>
       </About>
 
@@ -224,6 +246,12 @@ export default function Gameplay() {
           of the ocean, so keep your hold stocked or you'll quickly sink to the depths!
         </Reveal>
 
+        <GameplayShot
+          image={SCREENSHOTS.ghostShipBattle}
+          alt="A tiny ship firing on two glowing ghost ships in a foggy graveyard"
+          delay={100}
+        />
+
         <Reveal as="p" className="about__text" delay={100}>
           Cannonballs on the other hand, are used to attack your enemies. Not every cannonball is
           the same. Different cannonballs have different properties, and some are rarer than others.
@@ -248,13 +276,23 @@ export default function Gameplay() {
           Knowing who you're up against is important too. While your average rogue merchant might
           not give you much trouble, Ghost crews can teleport clean through your broadside, pirates
           fight dirty with mixed ammo and deployable explosives, and the Navy can patch their own
-          hull mid-fight. Run into a captain's ship and you're facing something worse, an elite
-          commander wielding a powerful special ability of their own against you!
+          hull mid-fight and call in reinforcements.
         </Reveal>
 
         <div className="gameplay-carousel-gap">
           <Carousel images={ENEMY_IMAGES} label="Enemies" />
         </div>
+
+        <Reveal as="p" className="about__text" delay={100}>
+          But there's more dangers than just the regular crew. Run into a 
+          <span className="about__emphasis"> Captain's Ship</span> and you're facing 
+          something worse, an elite commander wielding their own perk they can use against you!
+          And if you sail even further, you'll find unique enemies that are even more dangerous, 
+          like the <span className="about__emphasis">Coral Raider</span>, an armoured ship that 
+          lurks in coral reefs.
+
+        </Reveal>
+
       </About>
 
       <Showcase

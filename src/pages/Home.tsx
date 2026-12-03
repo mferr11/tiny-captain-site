@@ -19,7 +19,11 @@ const ADVENTURE_IMAGES = [
   },
   { image: SCREENSHOTS.kelpForest, alt: 'A kelp forest', title: 'Kelp Forest' },
   { image: SCREENSHOTS.spiritRuins, alt: 'Ancient spirit ruins', title: 'Ancient Ruins' },
-  { image: SCREENSHOTS.deepGraveyard, alt: 'The Sunken Graveyard', title: 'The Sunken Graveyard' },
+  {
+    image: SCREENSHOTS.graveyardLocation,
+    alt: 'The Sunken Graveyard',
+    title: 'The Sunken Graveyard',
+  },
   { image: SCREENSHOTS.sunriseShipwreck, alt: 'A shipwreck at sunrise', title: 'Shipwreck at Sea' },
   { image: SCREENSHOTS.ghostBrazier, alt: 'A ghostly brazier', title: 'A Mysterious Tower' },
   { image: SCREENSHOTS.coralReef, alt: 'A coral reef', title: 'Coral Reef' },
@@ -141,17 +145,18 @@ export default function Home() {
           Become a Tiny Captain and command a tiny ship in a vast, cursed ocean.
           <span className="about__emphasis"> Sail, fight, and loot</span> your way across a variety
           of regions, from sun-drenched isles to cursed graveyards. Trade cannon fire with rival
-          pirates, dodge the disciplined broadsides of the Navy, and brave the fog-choked wrecks
-          where ghost ships still sail long after their crews went down. Every voyage brings loot,
-          every upgrade makes you deadlier, and every choice leaves a mark on the world around you.
+          pirates, dodge disciplined broadsides from the Navy, and brave fog-choked shores where
+          ghost ships still sail long after their crews went down. Every voyage brings treasure,
+          every upgrade makes you deadlier, and every encounter brings you closer to uncovering the
+          secrets of this world.
         </Reveal>
 
         <Reveal as="p" className="about__text" delay={100}>
           But not every wreck is just wreckage. Legend speaks of
           <span className="about__emphasis"> Captain Marrow</span>, and of three relics tied to
-          whatever fate befell him. Rumour has it the first lies aboard a sunken wreck, protected by
+          whatever fate befell her. Rumour has it the first lies deep in cursed waters, protected by
           an ancient foe. Chase the legend far enough, and you might uncover
-          <span className="about__emphasis"> his long lost treasure</span>, along with what really
+          <span className="about__emphasis"> her long lost treasure</span>, along with what really
           happened to Marrow, and what's waiting to rise if you're not careful...
         </Reveal>
       </About>
@@ -185,15 +190,26 @@ export default function Home() {
           <span className="about__emphasis">Pirate Freewaters</span>, the{' '}
           <span className="about__emphasis">Navy's Iron Dominion</span>, and the eerie
           <span className="about__emphasis"> Sunken Graveyard</span>, each with its own dangers and
-          secrets. Outside these three regions, danger lurks in the unknown and uncharted waters,
-          where something bigger than any ship may be waiting to strike...
+          secrets. Travel beyond these three regions, and danger lurks in the unknown and uncharted
+          waters, where something bigger than any ship may be waiting to strike...
         </Reveal>
       </About>
 
       <Carousel images={ADVENTURE_IMAGES} label="Places to explore" />
 
+      <section className="home-demo">
+        <Reveal as="p" className="about__text">
+          Want to see these waters for yourself? The Tiny Captain demo will let you sail through
+          the <span className="about__emphasis">Sunshard Isles</span> and brave the{' '}
+          <span className="about__emphasis">Sunken Graveyard</span>.
+        </Reveal>
+        <Link to="/demo" className="btn-gold">
+          Learn about the demo
+        </Link>
+      </section>
+
       <Showcase
-        image={SCREENSHOTS.combat}
+        image={SCREENSHOTS.bountyVoyage}
         alt="Tiny Captain in combat"
         topCaption="Sink rival crews"
         bottomCaption="and establish your reputation"
@@ -223,7 +239,7 @@ export default function Home() {
         </Reveal>
 
         <Reveal as="p" className="about__text" delay={100}>
-          Collect resources and{' '}
+          But gaining fame isn't the only way to strengthen your ship. Collect resources and{' '}
           <span className="about__emphasis">unlock crafting recipes for perks</span>, powerful
           abilities that can turn the tide of battle in your favour. Overwhelm your foes with the
           mighty triple gun, sustain yourself during battle with lifestealing leeching rounds, or

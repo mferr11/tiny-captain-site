@@ -17,7 +17,6 @@
   --color-bg-light-rgb: 45, 89, 155;
   --color-gold: #e0a940;
   --color-gold-rgb: 224, 169, 64;
-  --color-gold-cta: #d1a63a;
   --color-text: #f2ede4;
   --color-text-muted: #b8c0cc;
   --header-height: 76px;
@@ -51,10 +50,6 @@ a {
   color: inherit;
 }
 
-picture {
-  display: contents;
-}
-
 :focus-visible {
   outline: 3px solid var(--color-gold);
   outline-offset: 3px;
@@ -74,7 +69,7 @@ picture {
 
 .btn-gold {
   display: inline-block;
-  background: var(--color-gold-cta);
+  background: var(--color-gold);
   color: var(--color-bg);
   font-family: 'Plumpfull', sans-serif;
   font-weight: 550;

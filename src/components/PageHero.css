@@ -3,7 +3,7 @@
   min-height: 50vh;
   display: flex;
   align-items: center;
-  background-image: var(--page-hero-image-webp);
+  background-image: var(--page-hero-image);
   background-size: cover;
   background-position: var(--page-hero-position, center);
 }
@@ -62,7 +62,7 @@
 
 @media (max-width: 640px) {
   .page-hero {
-    background-image: var(--page-hero-image-small-webp);
+    background-image: var(--page-hero-image-small);
   }
 
   .page-hero__inner {
@@ -75,18 +75,5 @@
 
   .page-hero__text {
     font-size: 1.1rem;
-  }
-}
-
-/* Browsers that understand typed image-set() get the AVIF, the rest keep the WebP. */
-@supports (background-image: image-set(url('x.avif') type('image/avif'))) {
-  .page-hero {
-    background-image: var(--page-hero-image);
-  }
-
-  @media (max-width: 640px) {
-    .page-hero {
-      background-image: var(--page-hero-image-small);
-    }
   }
 }

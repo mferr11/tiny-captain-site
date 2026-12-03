@@ -4,9 +4,9 @@
 
 import heroMp4 from './assets/videos/hero.mp4'
 import heroMobileMp4 from './assets/videos/hero-720.mp4'
-import heroPoster from './assets/images/hero-poster.webp'
+import heroPoster from './assets/images/hero-poster.png'
 
-const imageUrls = import.meta.glob<string>('./assets/images/*.{avif,webp}', {
+const imageUrls = import.meta.glob<string>('./assets/images/*.png', {
   eager: true,
   import: 'default',
 })
@@ -15,31 +15,22 @@ const iconUrls = import.meta.glob<string>('./assets/icons/*.png', {
   import: 'default',
 })
 
-// Every screenshot is exported at 1920x1080, plus a 960px-wide copy for small
-// screens, each as AVIF (served to browsers that support it) and WebP (fallback).
+// Every screenshot is exported at 1920x1080 as a PNG, plus a 960px-wide copy
+// for small screens.
 export const SCREENSHOT_WIDTH = 1920
 export const SCREENSHOT_HEIGHT = 1080
 
-type ScreenshotFormat = {
+export type Screenshot = {
   src: string
   small: string
   srcSet: string
 }
 
-export type Screenshot = {
-  avif: ScreenshotFormat
-  webp: ScreenshotFormat
-}
-
-function screenshotFormat(name: string, extension: 'avif' | 'webp'): ScreenshotFormat {
-  const src = imageUrls[`./assets/images/${name}.${extension}`]
-  const small = imageUrls[`./assets/images/${name}-960.${extension}`]
-  if (!src || !small) throw new Error(`Missing screenshot: ${name}.${extension}`)
-  return { src, small, srcSet: `${small} 960w, ${src} 1920w` }
-}
-
 function screenshot(name: string): Screenshot {
-  return { avif: screenshotFormat(name, 'avif'), webp: screenshotFormat(name, 'webp') }
+  const src = imageUrls[`./assets/images/${name}.png`]
+  const small = imageUrls[`./assets/images/${name}-960.png`]
+  if (!src || !small) throw new Error(`Missing screenshot: ${name}`)
+  return { src, small, srcSet: `${small} 960w, ${src} 1920w` }
 }
 
 function icon(name: string): string {
@@ -49,11 +40,21 @@ function icon(name: string): string {
 }
 
 export const SCREENSHOTS = {
+  boneShipwreckLooting: screenshot('bone-shipwreck-looting'),
+  coralRaider: screenshot('coral-raider'),
+  ghostShipBattle: screenshot('ghost-ship-battle'),
+  lostMerchant: screenshot('lost-merchant'),
+  bountyVoyage: screenshot('bounty-voyage'),
+  captainCombat: screenshot('captain-combat'),
   combat: screenshot('combat'),
+  compassWreck: screenshot('compass-wreck'),
   compassWreckFight: screenshot('compass-wreck-fight'),
   coralReef: screenshot('coral-reef'),
   deepGraveyard: screenshot('deep-graveyard'),
+  graveyardBattle: screenshot('graveyard-battle'),
   ghostBrazier: screenshot('ghost-brazier'),
+  ghostCombat: screenshot('ghost-combat'),
+  graveyardLocation: screenshot('graveyard-location'),
   ghostShipEnemy: screenshot('ghost-ship-enemy'),
   kelpForest: screenshot('kelp-forest'),
   lowHealthCombat: screenshot('low-health-combat'),
