@@ -1,13 +1,11 @@
 import { ICONS, SCREENSHOTS } from '../assets'
 import About from '../components/About'
 import Cta from '../components/Cta'
-import Divider from '../components/Divider'
-import ExternalLink from '../components/ExternalLink'
 import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
 import Showcase from '../components/Showcase'
 import TagRow from '../components/TagRow'
-import { DISCORD_URL, SUPPORT_EMAIL } from '../constants'
+import { SUPPORT_EMAIL } from '../constants'
 
 const DEMO_CONTENTS = [
   { label: '- Regions -', points: ['Sunshard Isles', 'Sunken Graveyard'] },
