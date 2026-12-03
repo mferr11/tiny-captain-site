@@ -145,10 +145,10 @@ export default function Home() {
           Become a Tiny Captain and command a tiny ship in a vast, cursed ocean.
           <span className="about__emphasis"> Sail, fight, and loot</span> your way across a variety
           of regions, from sun-drenched isles to cursed graveyards. Trade cannon fire with rival
-          pirates, dodge disciplined broadsides from the Navy, and brave fog-choked shores
-          where ghost ships still sail long after their crews went down. Every voyage brings treasure,
-          every upgrade makes you deadlier, and every encounter brings you closer to uncovering the secrets 
-          of this world.
+          pirates, dodge disciplined broadsides from the Navy, and brave fog-choked shores where
+          ghost ships still sail long after their crews went down. Every voyage brings treasure,
+          every upgrade makes you deadlier, and every encounter brings you closer to uncovering the
+          secrets of this world.
         </Reveal>
 
         <Reveal as="p" className="about__text" delay={100}>
@@ -190,12 +190,23 @@ export default function Home() {
           <span className="about__emphasis">Pirate Freewaters</span>, the{' '}
           <span className="about__emphasis">Navy's Iron Dominion</span>, and the eerie
           <span className="about__emphasis"> Sunken Graveyard</span>, each with its own dangers and
-          secrets. Travel beyond these three regions, and danger lurks in the unknown and uncharted waters,
-          where something bigger than any ship may be waiting to strike...
+          secrets. Travel beyond these three regions, and danger lurks in the unknown and uncharted
+          waters, where something bigger than any ship may be waiting to strike...
         </Reveal>
       </About>
 
       <Carousel images={ADVENTURE_IMAGES} label="Places to explore" />
+
+      <section className="home-demo">
+        <Reveal as="p" className="about__text">
+          Want to see these waters for yourself? The Tiny Captain demo will let you sail through
+          the <span className="about__emphasis">Sunshard Isles</span> and brave the{' '}
+          <span className="about__emphasis">Sunken Graveyard</span>.
+        </Reveal>
+        <Link to="/demo" className="btn-gold">
+          Learn about the demo
+        </Link>
+      </section>
 
       <Showcase
         image={SCREENSHOTS.bountyVoyage}
