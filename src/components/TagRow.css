@@ -13,17 +13,19 @@
   max-width: 900px;
 }
 
+/* --tag-columns is a maximum: each column is at least a third (say) of the row,
+   but never narrower than 180px, so the cards drop to fewer columns rather than
+   getting squeezed. */
 .tag-row--fixed-columns {
-  grid-template-columns: repeat(var(--tag-columns), minmax(0, 1fr));
-}
-
-@media (max-width: 640px) {
-  .tag-row--fixed-columns {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(max(180px, (100% - (var(--tag-columns) - 1) * 20px) / var(--tag-columns)), 1fr)
+  );
 }
 
 .tag-feature {
+  /* Lets the label size itself to the card's width (cqi units below). */
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -51,7 +53,12 @@
 
 .tag-feature__label {
   font-weight: 550;
-  font-size: 1.8rem;
+  /* Full size unless the label is too long for its card: then it shrinks just
+     enough to fit, sized from its character count (each about 0.8em wide in
+     this font) and the card's width (100cqi). */
+  font-size: max(1rem, min(1.8rem, 100cqi / (var(--tag-label-chars, 8) * 0.8)));
+  max-width: 100%;
+  overflow-wrap: anywhere;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--tag-accent, var(--color-gold));

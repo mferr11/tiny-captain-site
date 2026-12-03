@@ -44,7 +44,13 @@ export default function TagRow({
           <li
             className="tag-feature"
             key={tag.label}
-            style={tag.accent ? ({ '--tag-accent': tag.accent } as CSSProperties) : undefined}
+            style={
+              {
+                ...(tag.accent && { '--tag-accent': tag.accent }),
+                // The dashes and their gaps take up roughly three more characters.
+                '--tag-label-chars': tag.label.length + (dashedLabels ? 3 : 0),
+              } as CSSProperties
+            }
           >
             <span className="tag-feature__label">{tag.label}</span>
             {tag.detail && <span className="tag-feature__detail">{tag.detail}</span>}
