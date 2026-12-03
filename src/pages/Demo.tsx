@@ -15,12 +15,12 @@ const DEMO_CONTENTS = [
   },
   {
     label: 'Voyages',
-    points: ['Bounty Voyage', 'Escort Voyage', 'Recovery Voyage', 'First Story Mission'],
+    points: ['Bounty Voyage', 'Escort Voyage', 'Recovery Voyage', 'First Campaign Voyage'],
     fullGamePoints: ['Full Story Campaign', 'Monster Hunting Voyages'],
   },
   {
     label: 'Enemies',
-    points: ['Rogue Merchants', 'Ghost Ships', 'Captain Ships', 'Coral Raiders'],
+    points: ['Rogue Merchants', 'Ghost Ships', "Captain's Ships", 'Coral Raiders'],
     fullGamePoints: ['Pirate Ships', 'Navy Ships', 'Sea Monsters'],
   },
 ]
@@ -67,7 +67,7 @@ export default function Demo() {
         <Reveal as="p" className="about__text">
           The Tiny Captain demo offers a taste of what's to come in the full release. Take on a
           voyage, fight and explore, haul back your loot, and upgrade your ship before setting sail
-          again. Then play the <span className="about__emphasis">first story quest</span>, where
+          again. Then play the <span className="about__emphasis">first campaign voyage</span>, where
           you'll begin your journey to uncover the mysteries of the graveyard, getting a taste of
           the full story to come.
         </Reveal>
@@ -77,7 +77,7 @@ export default function Demo() {
         </Reveal>
       </About>
 
-      <About heading="System Minimum Requirements" leftImage={ICONS.pvp} rightImage={ICONS.skull}>
+      <About heading="Minimum System Requirements" leftImage={ICONS.pvp} rightImage={ICONS.skull}>
         <Reveal as="p" className="about__text">
           Make sure your ship is seaworthy before you set sail.
         </Reveal>

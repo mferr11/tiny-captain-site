@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom'
-import { NAV_LINKS, STEAM_URL, SUPPORT_EMAIL } from '../constants'
+import { NAV_LINKS, steamUrl, SUPPORT_EMAIL } from '../constants'
 import ExternalLink from './ExternalLink'
 import './Footer.css'
 
@@ -15,13 +15,14 @@ export default function Footer() {
                 {link.label}
               </NavLink>
             ))}
-            <ExternalLink className="site-footer__link" href={STEAM_URL}>
+            <ExternalLink className="site-footer__link" href={steamUrl('footer')}>
               Wishlist on Steam
             </ExternalLink>
           </nav>
         </div>
         <div className="site-footer__bottom">
-          <p className="site-footer__copyright">
+          {/* The year is baked in at build time, so it may differ from the live value. */}
+          <p className="site-footer__copyright" suppressHydrationWarning>
             © {new Date().getFullYear()} Mitchell Ferreira. All rights reserved.
           </p>
           <p className="site-footer__contact">

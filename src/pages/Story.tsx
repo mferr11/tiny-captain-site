@@ -15,15 +15,15 @@ export default function Story() {
       >
         The Sunken Graveyard wasn't always the fog-choked cursed battleground it is today. In the
         past, it was the final resting place for many ships that sailed the seas, home to spectral
-        sailors who still had a purpose to fulfill. There was an understanding between the living
-        and the dead, a mutual respect that allowed both to coexist in peace. But now, it is a place
-        of mystery and danger, where the spirits of the past still linger, unsure of why they're
-        still fighting...
+        sailors who still had a purpose to fulfil. There was an understanding between the living and
+        the dead, a mutual respect that allowed both to coexist in peace. But now, it is a place of
+        mystery and danger, where the spirits of the past still linger, unsure of why they're still
+        fighting...
       </PageHero>
 
       <Showcase
         image={SCREENSHOTS.ghostCombat}
-        alt="A ghostly lantern glowing through the green fog of the Sunken Graveyard"
+        alt="A tiny ship trading cannon fire with two glowing ghost ships beside an old wreck and giant ribs"
         topCaption="An ancient curse wreaks havoc"
         bottomCaption="On the ocean and beyond"
         topTilt="left"
@@ -45,11 +45,11 @@ export default function Story() {
 
       <About heading="An Ancient Curse Is Unleashed" rightImage={ICONS.fire}>
         <Reveal as="p" className="about__text" delay={100}>
-          There was one rule every sailor understood without ever needing to say it aloud:
-          Don't disturb the dead. The Navy didn't know that rule, or didn't care. Chasing a rich
-          vein of ore, their drilling rigs bore straight into a century old wreck, unleashing
-          something ancient and restless out onto the world. That Navy fleet never left the
-          graveyard, but something else did.
+          There was one rule every sailor understood without ever needing to say it aloud: Don't
+          disturb the dead. The Navy didn't know that rule, or didn't care. Chasing a rich vein of
+          ore, their drilling rigs bore straight into a century-old wreck, unleashing something
+          ancient and restless out onto the world. That Navy fleet never left the graveyard, but
+          something else did.
         </Reveal>
       </About>
 

@@ -143,7 +143,7 @@ export default function Gameplay() {
 
         <Reveal as="p" className="about__text" delay={100}>
           These voyages are key to making meaningful progression throughout the game. Completing
-          campaign missions will unlock new quests, new encounters, and push you to discover entire
+          campaign voyages will unlock new quests, new encounters, and push you to discover entire
           new regions.
         </Reveal>
       </About>
@@ -253,7 +253,7 @@ export default function Gameplay() {
         />
 
         <Reveal as="p" className="about__text" delay={100}>
-          Cannonballs on the other hand, are used to attack your enemies. Not every cannonball is
+          Cannonballs, on the other hand, are used to attack your enemies. Not every cannonball is
           the same. Different cannonballs have different properties, and some are rarer than others.
           Load up depending on what's in front of you, then make them regret being there.
         </Reveal>
@@ -274,7 +274,7 @@ export default function Gameplay() {
       >
         <Reveal as="p" className="about__text">
           Knowing who you're up against is important too. While your average rogue merchant might
-          not give you much trouble, Ghost crews can teleport clean through your broadside, pirates
+          not give you much trouble, ghost crews can teleport clean through your broadside, pirates
           fight dirty with mixed ammo and deployable explosives, and the Navy can patch their own
           hull mid-fight and call in reinforcements.
         </Reveal>
@@ -284,7 +284,7 @@ export default function Gameplay() {
         </div>
 
         <Reveal as="p" className="about__text" delay={100}>
-          But there's more dangers than just the regular crew. Run into a
+          But there are more dangers than just the regular crew. Run into a
           <span className="about__emphasis"> Captain's Ship</span> and you're facing something
           worse, an elite commander wielding their own perk they can use against you! And if you
           sail even further, you'll find unique enemies that are even more dangerous, like the{' '}

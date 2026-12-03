@@ -8,8 +8,14 @@ type ScreenshotImageProps = {
   sizes: string
   className?: string
   style?: CSSProperties
-  loading?: 'eager' | 'lazy'
+  // Load straight away, ahead of other images. Use for an image that is on
+  // screen when the page first loads.
+  priority?: boolean
 }
+
+// React 18 doesn't know the camelCase fetchPriority prop and warns about it, but
+// passes the lowercase attribute straight through to the DOM.
+const HIGH_FETCH_PRIORITY = { fetchpriority: 'high' } as Record<string, string>
 
 export default function ScreenshotImage({
   image,
@@ -17,7 +23,7 @@ export default function ScreenshotImage({
   sizes,
   className,
   style,
-  loading = 'lazy',
+  priority = false,
 }: ScreenshotImageProps) {
   return (
     <img
@@ -27,10 +33,11 @@ export default function ScreenshotImage({
       sizes={sizes}
       width={SCREENSHOT_WIDTH}
       height={SCREENSHOT_HEIGHT}
-      loading={loading}
+      loading={priority ? 'eager' : 'lazy'}
       decoding="async"
       alt={alt}
       style={style}
+      {...(priority && HIGH_FETCH_PRIORITY)}
     />
   )
 }
