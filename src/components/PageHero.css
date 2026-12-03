@@ -3,9 +3,15 @@
   min-height: 50vh;
   display: flex;
   align-items: center;
-  background-image: var(--page-hero-image);
-  background-size: cover;
-  background-position: var(--page-hero-position, center);
+}
+
+.page-hero__image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* Extends 1px past the bottom edge to cover the background image's anti-aliased
@@ -14,7 +20,7 @@
   content: '';
   position: absolute;
   inset: 0 0 -1px;
-  z-index: 0;
+  z-index: 1;
   background: linear-gradient(
     to bottom,
     rgba(var(--color-bg-rgb), 0.45) 0%,
@@ -25,7 +31,7 @@
 
 .page-hero__inner {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   max-width: 900px;
   margin: 0 auto;
   padding: 120px 40px 80px;
@@ -61,10 +67,6 @@
 }
 
 @media (max-width: 640px) {
-  .page-hero {
-    background-image: var(--page-hero-image-small);
-  }
-
   .page-hero__inner {
     padding: 80px 20px 60px;
   }

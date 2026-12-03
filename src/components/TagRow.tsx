@@ -13,7 +13,7 @@ type Tag = {
   kind?: 'active' | 'passive'
 }
 
-type TagRowVariant = 'feature' | 'list' | 'chips' | 'marquee'
+type TagRowVariant = 'feature' | 'list' | 'marquee'
 
 type TagRowProps = {
   tags: Tag[]
@@ -83,17 +83,6 @@ export default function TagRow({
                 ))}
               </ul>
             )}
-          </li>
-        ))}
-      </ul>
-    )
-  } else if (variant === 'chips') {
-    list = (
-      <ul className="tag-row tag-row--chips">
-        {tags.map((tag) => (
-          <li className="tag-chip" key={tag.label}>
-            <span className="tag-chip__dot" aria-hidden="true" />
-            <span className="tag-chip__label">{tag.label}</span>
           </li>
         ))}
       </ul>

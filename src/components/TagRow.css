@@ -229,49 +229,6 @@
   color: var(--color-text-muted);
 }
 
-/* chips: compact dot-marked tags for long, detail-free lists (e.g. cosmetic slots) */
-
-.tag-row--chips {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px 12px;
-  max-width: 1000px;
-}
-
-.tag-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border: 3px solid rgba(var(--color-gold-rgb), 0.3);
-  border-radius: 8px;
-  background: rgba(var(--color-bg-super-deep-rgb), 0.35);
-  transition: all 0.25s ease;
-}
-
-.tag-chip:hover {
-  transform: scale(1.025);
-  border-color: color-mix(in srgb, var(--tag-accent, var(--color-gold)) 50%, transparent);
-  background-color: color-mix(in srgb, var(--tag-accent, var(--color-gold)) 8%, transparent);
-}
-
-.tag-chip__dot {
-  width: 12px;
-  height: 12px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: var(--color-gold);
-}
-
-.tag-chip__label {
-  font-weight: 550;
-  font-size: 1.2rem;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: var(--color-gold);
-}
-
 /* marquee: a seamless auto-scrolling strip for sets better skimmed than scanned */
 
 .tag-marquee {
@@ -407,10 +364,6 @@
 
   .tag-row__item {
     padding: 14px 16px;
-  }
-
-  .tag-chip {
-    padding: 7px 14px;
   }
 
   .tag-marquee {

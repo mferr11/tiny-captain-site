@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
-import { NAV_LINKS, STEAM_URL } from '../constants'
+import { NAV_LINKS, steamUrl } from '../constants'
 import ExternalLink from './ExternalLink'
 import './Header.css'
 
@@ -71,13 +71,13 @@ export default function Header() {
             ))}
             <ExternalLink
               className="site-header__link site-header__link--wishlist"
-              href={STEAM_URL}
+              href={steamUrl('header-nav')}
             >
               Wishlist on Steam
             </ExternalLink>
           </nav>
         </div>
-        <ExternalLink className="site-header__wishlist" href={STEAM_URL}>
+        <ExternalLink className="site-header__wishlist" href={steamUrl('header-button')}>
           Wishlist
         </ExternalLink>
         <button

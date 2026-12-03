@@ -1,16 +1,19 @@
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 
 const QUERY = '(prefers-reduced-motion: reduce)'
 
+function subscribe(onChange: () => void) {
+  const query = window.matchMedia(QUERY)
+  query.addEventListener('change', onChange)
+  return () => query.removeEventListener('change', onChange)
+}
+
+// Pre-rendered pages are built assuming motion is allowed. While hydrating, React
+// uses that same value so the markup matches, then switches to the real setting.
 export default function usePrefersReducedMotion() {
-  const [reduced, setReduced] = useState(() => window.matchMedia(QUERY).matches)
-
-  useEffect(() => {
-    const query = window.matchMedia(QUERY)
-    const handleChange = () => setReduced(query.matches)
-    query.addEventListener('change', handleChange)
-    return () => query.removeEventListener('change', handleChange)
-  }, [])
-
-  return reduced
+  return useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(QUERY).matches,
+    () => false,
+  )
 }

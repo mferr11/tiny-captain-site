@@ -1,5 +1,6 @@
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import type { Screenshot } from '../assets'
+import ScreenshotImage from './ScreenshotImage'
 import './PageHero.css'
 
 type PageHeroProps = {
@@ -10,6 +11,8 @@ type PageHeroProps = {
   children: ReactNode
 }
 
+// The background is a real image rather than a CSS background, so the browser
+// finds it in the HTML straight away and can pick the small copy on phones.
 export default function PageHero({
   eyebrow,
   title,
@@ -17,14 +20,16 @@ export default function PageHero({
   imagePosition = 'center',
   children,
 }: PageHeroProps) {
-  const style = {
-    '--page-hero-image': `url("${image.src}")`,
-    '--page-hero-image-small': `url("${image.small}")`,
-    '--page-hero-position': imagePosition,
-  } as CSSProperties
-
   return (
-    <section className="page-hero" style={style}>
+    <section className="page-hero">
+      <ScreenshotImage
+        className="page-hero__image"
+        image={image}
+        sizes="100vw"
+        alt=""
+        style={{ objectPosition: imagePosition }}
+        priority
+      />
       <div className="page-hero__inner">
         <p className="page-hero__eyebrow">{eyebrow}</p>
         <h1 className="page-hero__title">{title}</h1>
