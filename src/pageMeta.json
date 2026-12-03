@@ -12,6 +12,10 @@
     "/gameplay": {
       "title": "The Gameplay | Tiny Captain",
       "description": "Voyages, campaign missions, exploration, perks, and ship-to-ship combat. See what life as a Tiny Captain looks like."
+    },
+    "/demo": {
+      "title": "The Demo | Tiny Captain",
+      "description": "The Tiny Captain demo is coming soon. See what you'll be able to play, check the system requirements, and wishlist on Steam to know the moment it lands."
     }
   },
   "notFound": {

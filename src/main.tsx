@@ -8,6 +8,7 @@ import App from './App'
 import Home from './pages/Home'
 import Story from './pages/Story'
 import Gameplay from './pages/Gameplay'
+import Demo from './pages/Demo'
 import NotFound from './pages/NotFound'
 
 createRoot(document.getElementById('root')!).render(
@@ -18,6 +19,7 @@ createRoot(document.getElementById('root')!).render(
           <Route index element={<Home />} />
           <Route path="story" element={<Story />} />
           <Route path="gameplay" element={<Gameplay />} />
+          <Route path="demo" element={<Demo />} />
           {/* The Gameplay page used to be called Features; keep old links working. */}
           <Route path="features" element={<Navigate to="/gameplay" replace />} />
           <Route path="*" element={<NotFound />} />

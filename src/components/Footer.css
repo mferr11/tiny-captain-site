@@ -59,11 +59,31 @@
   transform: translateY(-2px);
 }
 
-.site-footer__copyright {
+.site-footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+
+.site-footer__copyright,
+.site-footer__contact {
   font-family: 'Josefin Sans', sans-serif;
   font-size: 0.9rem;
   color: var(--color-text-muted);
   margin: 0;
+}
+
+.site-footer__email {
+  color: var(--color-gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.site-footer__email:hover {
+  color: var(--color-text);
 }
 
 @media (max-width: 640px) {

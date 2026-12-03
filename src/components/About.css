@@ -85,6 +85,14 @@
   font-weight: 700;
 }
 
+.about__link {
+  color: var(--color-gold);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
 .about__after {
   grid-area: after;
   justify-self: stretch;
