@@ -18,15 +18,23 @@ type TagRowProps = {
   footnote?: string
   // Feature variant only: a fixed number of columns instead of as many as fit.
   columns?: number
+  // Feature variant only: an accent-coloured border and a lift on hover.
+  bordered?: boolean
 }
 
-export default function TagRow({ tags, variant = 'list', footnote, columns }: TagRowProps) {
+export default function TagRow({
+  tags,
+  variant = 'list',
+  footnote,
+  columns,
+  bordered = false,
+}: TagRowProps) {
   let list: ReactNode
 
   if (variant === 'feature') {
     list = (
       <ul
-        className={`tag-row tag-row--feature${columns ? ' tag-row--fixed-columns' : ''}`}
+        className={`tag-row tag-row--feature${columns ? ' tag-row--fixed-columns' : ''}${bordered ? ' tag-row--bordered' : ''}`}
         style={columns ? ({ '--tag-columns': columns } as CSSProperties) : undefined}
       >
         {tags.map((tag) => (

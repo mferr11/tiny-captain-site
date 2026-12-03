@@ -116,7 +116,7 @@ export default function Gameplay() {
         </Reveal>
 
         <Reveal delay={100}>
-          <TagRow variant="feature" footnote="and more coming soon!" tags={VOYAGE_TYPES} />
+          <TagRow variant="feature" bordered footnote="and more coming soon!" tags={VOYAGE_TYPES} />
         </Reveal>
 
         <Reveal as="p" className="about__text" delay={200}>
@@ -284,15 +284,13 @@ export default function Gameplay() {
         </div>
 
         <Reveal as="p" className="about__text" delay={100}>
-          But there's more dangers than just the regular crew. Run into a 
-          <span className="about__emphasis"> Captain's Ship</span> and you're facing 
-          something worse, an elite commander wielding their own perk they can use against you!
-          And if you sail even further, you'll find unique enemies that are even more dangerous, 
-          like the <span className="about__emphasis">Coral Raider</span>, an armoured ship that 
-          lurks in coral reefs.
-
+          But there's more dangers than just the regular crew. Run into a
+          <span className="about__emphasis"> Captain's Ship</span> and you're facing something
+          worse, an elite commander wielding their own perk they can use against you! And if you
+          sail even further, you'll find unique enemies that are even more dangerous, like the{' '}
+          <span className="about__emphasis">Coral Raider</span>, an armoured ship that lurks in
+          coral reefs.
         </Reveal>
-
       </About>
 
       <Showcase
