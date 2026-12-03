@@ -8,10 +8,10 @@ import TagRow from '../components/TagRow'
 import { SUPPORT_EMAIL } from '../constants'
 
 const DEMO_CONTENTS = [
-  { label: '- Regions -', points: ['Sunshard Isles', 'Sunken Graveyard'] },
-  { label: '- Voyages -', points: ['Bounty', 'Escort', 'Recovery', 'Story Mission 1'] },
+  { label: 'Regions', points: ['Sunshard Isles', 'Sunken Graveyard'] },
+  { label: 'Voyages', points: ['Bounty', 'Escort', 'Recovery', 'Story Mission 1'] },
   {
-    label: '- Enemies -',
+    label: 'Enemies',
     points: ['Rogue Merchants', 'Coral Raiders', 'Ghost Ships', 'Captain Ships'],
   },
 ]
@@ -22,7 +22,11 @@ const SYSTEM_REQUIREMENTS = [
   { label: 'Memory', detail: '8 GB RAM' },
   { label: 'GPU', detail: 'GTX 660 / RX 460' },
   { label: 'Storage', detail: '4 GB available space' },
-  { label: 'Controller', detail: 'Not supported in the demo (planned for full release)', accent: '#c1443a' },
+  {
+    label: 'Controller',
+    detail: 'Not supported in the demo (planned for full release)',
+    accent: '#c1443a',
+  },
 ]
 
 export default function Demo() {
@@ -50,28 +54,21 @@ export default function Demo() {
         priority
       />
 
-      <About
-        heading="What's in the Demo"
-        leftImage={ICONS.compass}
-        rightImage={ICONS.map}
-      >
+      <About heading="What's in the Demo" leftImage={ICONS.compass} rightImage={ICONS.map}>
         <Reveal as="p" className="about__text">
-          The Tiny Captain demo offers a taste of what's to come in the full release. Take on a voyage, 
-          fight and explore,
-          haul back your loot, and upgrade your ship before setting sail again. Then play the{' '}
-          <span className="about__emphasis">first story quest</span>, where you'll begin your journey to
-          uncover the mysteries of the graveyard, getting a taste of the full story to come.
+          The Tiny Captain demo offers a taste of what's to come in the full release. Take on a
+          voyage, fight and explore, haul back your loot, and upgrade your ship before setting sail
+          again. Then play the <span className="about__emphasis">first story quest</span>, where
+          you'll begin your journey to uncover the mysteries of the graveyard, getting a taste of
+          the full story to come.
         </Reveal>
 
         <Reveal delay={100}>
-          <TagRow variant="feature" tags={DEMO_CONTENTS} />
+          <TagRow variant="feature" dashedLabels tags={DEMO_CONTENTS} />
         </Reveal>
       </About>
 
-      <About heading="System Minimum Requirements"
-        leftImage={ICONS.pvp}
-        rightImage={ICONS.skull}
-      >
+      <About heading="System Minimum Requirements" leftImage={ICONS.pvp} rightImage={ICONS.skull}>
         <Reveal as="p" className="about__text">
           Make sure your ship is seaworthy before you set sail.
         </Reveal>

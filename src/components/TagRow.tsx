@@ -20,6 +20,8 @@ type TagRowProps = {
   columns?: number
   // Feature variant only: an accent-coloured border and a lift on hover.
   bordered?: boolean
+  // Feature variant only: decorative dashes either side of each label.
+  dashedLabels?: boolean
 }
 
 export default function TagRow({
@@ -28,13 +30,14 @@ export default function TagRow({
   footnote,
   columns,
   bordered = false,
+  dashedLabels = false,
 }: TagRowProps) {
   let list: ReactNode
 
   if (variant === 'feature') {
     list = (
       <ul
-        className={`tag-row tag-row--feature${columns ? ' tag-row--fixed-columns' : ''}${bordered ? ' tag-row--bordered' : ''}`}
+        className={`tag-row tag-row--feature${columns ? ' tag-row--fixed-columns' : ''}${bordered ? ' tag-row--bordered' : ''}${dashedLabels ? ' tag-row--dashed-labels' : ''}`}
         style={columns ? ({ '--tag-columns': columns } as CSSProperties) : undefined}
       >
         {tags.map((tag) => (

@@ -64,6 +64,20 @@
   color: var(--color-text-muted);
 }
 
+/* The dashes are flex items beside the text, so they stay on its line instead of
+   wrapping on their own. The empty alt text keeps screen readers from reading them. */
+.tag-row--dashed-labels .tag-feature__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.tag-row--dashed-labels .tag-feature__label::before,
+.tag-row--dashed-labels .tag-feature__label::after {
+  content: '-';
+  content: '-' / '';
+}
+
 /* Left-aligned so the dots line up, while the list itself stays centred in the card. */
 .tag-feature__points {
   margin: 0;
