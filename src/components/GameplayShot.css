@@ -1,0 +1,25 @@
+.gameplay-shot {
+  max-width: 1000px;
+  margin: 40px auto;
+}
+
+.gameplay-shot__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 7.5px solid var(--color-gold);
+  border-radius: 16px;
+  box-shadow: 10px 10px 0px rgba(var(--color-bg-super-deep-rgb), 0.5);
+}
+
+@media (max-width: 640px) {
+  .gameplay-shot {
+    margin: 28px auto;
+  }
+
+  .gameplay-shot__image {
+    border-width: 4px;
+    border-radius: 12px;
+    box-shadow: 6px 6px 0px rgba(var(--color-bg-super-deep-rgb), 0.5);
+  }
+}

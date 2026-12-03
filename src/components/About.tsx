@@ -9,6 +9,8 @@ type AboutProps = {
   leftShift?: IconShift
   rightImage?: string
   rightShift?: IconShift
+  // Full-width content below the side icons, so the icons line up with the text above it.
+  after?: ReactNode
   cta?: ReactNode
   children: ReactNode
 }
@@ -30,6 +32,7 @@ export default function About({
   leftShift,
   rightImage,
   rightShift,
+  after,
   cta,
   children,
 }: AboutProps) {
@@ -51,6 +54,7 @@ export default function About({
           aria-hidden="true"
         />
       )}
+      {after && <div className="about__after">{after}</div>}
       {cta && <div className="about__cta">{cta}</div>}
     </section>
   )
