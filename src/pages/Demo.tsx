@@ -8,11 +8,20 @@ import TagRow from '../components/TagRow'
 import { SUPPORT_EMAIL } from '../constants'
 
 const DEMO_CONTENTS = [
-  { label: 'Regions', points: ['Sunshard Isles', 'Sunken Graveyard'] },
-  { label: 'Voyages', points: ['Bounty', 'Escort', 'Recovery', 'Story Mission 1'] },
+  {
+    label: 'Locations',
+    points: ['Sunshard Isles', 'Sunken Graveyard', 'Coral Reef', 'Kelp Forest'],
+    fullGamePoints: ['Pirate Freewaters', 'Iron Dominion', 'Sapphire Expanse'],
+  },
+  {
+    label: 'Voyages',
+    points: ['Bounty Voyage', 'Escort Voyage', 'Recovery Voyage', 'First Story Mission'],
+    fullGamePoints: ['Full Story Campaign', 'Monster Hunting Voyages'],
+  },
   {
     label: 'Enemies',
-    points: ['Rogue Merchants', 'Coral Raiders', 'Ghost Ships', 'Captain Ships'],
+    points: ['Rogue Merchants', 'Ghost Ships', 'Captain Ships', 'Coral Raiders'],
+    fullGamePoints: ['Pirate Ships', 'Navy Ships', 'Sea Monsters'],
   },
 ]
 

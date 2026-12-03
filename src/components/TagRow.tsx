@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react'
+import Divider from './Divider'
 import './TagRow.css'
 
 type Tag = {
@@ -6,6 +7,8 @@ type Tag = {
   detail?: string
   // Dot points shown under the label. Only the feature variant renders these.
   points?: string[]
+  // Extra dot points, greyed out, for things only in the full game.
+  fullGamePoints?: string[]
   accent?: string
   kind?: 'active' | 'passive'
 }
@@ -24,6 +27,13 @@ type TagRowProps = {
   dashedLabels?: boolean
 }
 
+// The longest word in a label, in characters. With dashes, the two dashes and
+// their gaps sit beside every line, taking about two letters' width.
+function longestLineLength(label: string, dashed: boolean) {
+  const longest = Math.max(...label.split(/\s+/).map((word) => word.length))
+  return dashed ? longest + 2 : longest
+}
+
 export default function TagRow({
   tags,
   variant = 'list',
@@ -37,7 +47,7 @@ export default function TagRow({
   if (variant === 'feature') {
     list = (
       <ul
-        className={`tag-row tag-row--feature${columns ? ' tag-row--fixed-columns' : ''}${bordered ? ' tag-row--bordered' : ''}${dashedLabels ? ' tag-row--dashed-labels' : ''}`}
+        className={`tag-row tag-row--feature${bordered ? ' tag-row--bordered' : ''}${dashedLabels ? ' tag-row--dashed-labels' : ''}`}
         style={columns ? ({ '--tag-columns': columns } as CSSProperties) : undefined}
       >
         {tags.map((tag) => (
@@ -47,17 +57,29 @@ export default function TagRow({
             style={
               {
                 ...(tag.accent && { '--tag-accent': tag.accent }),
-                // The dashes and their gaps take up roughly three more characters.
-                '--tag-label-chars': tag.label.length + (dashedLabels ? 3 : 0),
+                // Labels wrap between words, so only the longest word has to fit.
+                '--tag-label-chars': longestLineLength(tag.label, dashedLabels),
               } as CSSProperties
             }
           >
             <span className="tag-feature__label">{tag.label}</span>
             {tag.detail && <span className="tag-feature__detail">{tag.detail}</span>}
-            {tag.points && (
+            {(tag.points || tag.fullGamePoints) && (
               <ul className="tag-feature__points">
-                {tag.points.map((point) => (
+                {tag.points?.map((point) => (
                   <li key={point}>{point}</li>
+                ))}
+                {tag.points?.length && tag.fullGamePoints?.length ? (
+                  <li className="tag-feature__points-divider" aria-hidden="true">
+                    <Divider size="small" />
+                    <span className="tag-feature__full-game-label">Full game</span>
+                  </li>
+                ) : null}
+                {tag.fullGamePoints?.map((point) => (
+                  <li key={point} className="tag-feature__point--full-game">
+                    {point}
+                    <span className="visually-hidden"> (full game)</span>
+                  </li>
                 ))}
               </ul>
             )}

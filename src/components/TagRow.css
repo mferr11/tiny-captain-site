@@ -6,21 +6,34 @@
 
 /* feature: a handful of big items worth dwelling on (e.g. voyage types) */
 
+/* A wrapping flex row rather than a grid, so a part-filled last row is centred.
+   Cards are a fixed share of the row: --tag-columns across (3 unless set), then
+   2, then 1 as the row narrows, so no card gets narrower than about 180px. */
 .tag-row--feature {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 20px;
-  max-width: 900px;
+  --tag-gap: 20px;
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--tag-gap);
+  max-width: 1000px;
 }
 
-/* --tag-columns is a maximum: each column is at least a third (say) of the row,
-   but never narrower than 180px, so the cards drop to fewer columns rather than
-   getting squeezed. */
-.tag-row--fixed-columns {
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(max(180px, (100% - (var(--tag-columns) - 1) * 20px) / var(--tag-columns)), 1fr)
-  );
+.tag-row--feature > .tag-feature {
+  flex: 0 0 calc((100% - (var(--tag-columns, 3) - 1) * var(--tag-gap)) / var(--tag-columns, 3));
+}
+
+/* Three 180px cards and their gaps need 580px. */
+@container (max-width: 579px) {
+  .tag-row--feature > .tag-feature {
+    flex-basis: calc((100% - var(--tag-gap)) / 2);
+  }
+}
+
+@container (max-width: 379px) {
+  .tag-row--feature > .tag-feature {
+    flex-basis: 100%;
+  }
 }
 
 .tag-feature {
@@ -53,12 +66,13 @@
 
 .tag-feature__label {
   font-weight: 550;
-  /* Full size unless the label is too long for its card: then it shrinks just
-     enough to fit, sized from its character count (each about 0.8em wide in
-     this font) and the card's width (100cqi). */
-  font-size: max(1rem, min(1.8rem, 100cqi / (var(--tag-label-chars, 8) * 0.8)));
+  /* Full size, wrapping between words. Shrinks only if its longest word won't
+     fit on a line, sized from that word's character count (up to about 0.85em
+     each in this font, for wide letters like M) and the card's width (100cqi). */
+  font-size: max(1rem, min(1.8rem, 100cqi / (var(--tag-label-chars, 8) * 0.85)));
   max-width: 100%;
   overflow-wrap: anywhere;
+  text-align: center;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--tag-accent, var(--color-gold));
@@ -71,11 +85,13 @@
   color: var(--color-text-muted);
 }
 
-/* The dashes are flex items beside the text, so they stay on its line instead of
-   wrapping on their own. The empty alt text keeps screen readers from reading them. */
+/* The dashes sit either side of the whole title as flex items, so when it wraps
+   they stay centred on its full height rather than riding on the first and last
+   lines. The empty alt text keeps screen readers from reading them. */
 .tag-row--dashed-labels .tag-feature__label {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0.4em;
 }
 
@@ -83,10 +99,16 @@
 .tag-row--dashed-labels .tag-feature__label::after {
   content: '-';
   content: '-' / '';
+  flex-shrink: 0;
 }
 
 /* Left-aligned so the dots line up, while the list itself stays centred in the card. */
+/* Grows to fill the card (the row stretches every card to the tallest), and is a
+   column so the full-game section below can be pushed to the bottom. */
 .tag-feature__points {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
   margin: 0;
   padding-left: 1.2em;
   /* Nested lists default to hollow circles. */
@@ -101,6 +123,59 @@
 .tag-feature__points li::marker {
   color: var(--tag-accent, var(--color-gold));
   font-size: 1.3em;
+}
+
+/* Holds the small skull divider between the demo points and the full-game ones.
+   The negative margin pulls it left under the dots, so it spans the whole list. */
+.tag-feature__points-divider {
+  --divider-color: var(--color-text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  /* The auto top margin pushes this and the full-game points after it to the
+     bottom of the card, so they line up across a row. The padding keeps a gap
+     when the card has no spare room. */
+  margin: auto 0 12px -1.2em;
+  padding-top: 12px;
+  /* Greyed out to match the full-game points below it. */
+  opacity: 0.25;
+}
+
+/* The column centres the label, so the divider has to be stretched back out or
+   its lines collapse to nothing around the skull. */
+.tag-feature__points-divider > .divider {
+  align-self: stretch;
+}
+
+/* A small heading under the divider, dashed like the card labels. */
+.tag-feature__full-game-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-family: 'Plumpfull', sans-serif;
+  font-weight: 550;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.tag-feature__full-game-label::before,
+.tag-feature__full-game-label::after {
+  content: '-';
+  content: '-' / '';
+}
+
+/* Full-game extras: greyed out so they read as not in the demo. */
+.tag-feature__point--full-game {
+  opacity: 0.25;
+}
+
+/* Needs the list class too, to beat the accent colour on .tag-feature__points li::marker. */
+.tag-feature__points .tag-feature__point--full-game::marker {
+  color: var(--color-text-muted);
 }
 
 /* list: compact accent-bordered cards for mid-size sets that carry a description */

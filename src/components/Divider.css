@@ -1,3 +1,4 @@
+/* Set --divider-color on a parent to recolour the lines and icon together (gold by default). */
 .divider {
   display: flex;
   align-items: center;
@@ -14,11 +15,19 @@
 }
 
 .divider__line--left {
-  background: linear-gradient(to right, transparent, rgba(var(--color-gold-rgb), 0.6));
+  background: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in srgb, var(--divider-color, var(--color-gold)) 60%, transparent)
+  );
 }
 
 .divider__line--right {
-  background: linear-gradient(to left, transparent, rgba(var(--color-gold-rgb), 0.6));
+  background: linear-gradient(
+    to left,
+    transparent,
+    color-mix(in srgb, var(--divider-color, var(--color-gold)) 60%, transparent)
+  );
 }
 
 .divider__icon {
@@ -26,7 +35,7 @@
   width: 28px;
   height: 28px;
   display: inline-block;
-  background-color: var(--color-gold);
+  background-color: var(--divider-color, var(--color-gold));
   -webkit-mask-image: var(--icon-src);
   mask-image: var(--icon-src);
   -webkit-mask-size: contain;
@@ -36,6 +45,18 @@
   -webkit-mask-position: center;
   mask-position: center;
   filter: drop-shadow(2px 2px 0px rgba(var(--color-bg-super-deep-rgb), 0.5));
+}
+
+.divider--small {
+  gap: 10px;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.divider--small .divider__icon {
+  width: 18px;
+  height: 18px;
 }
 
 @media (max-width: 640px) {
@@ -48,5 +69,16 @@
   .divider__icon {
     width: 22px;
     height: 22px;
+  }
+
+  .divider--small {
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .divider--small .divider__icon {
+    width: 16px;
+    height: 16px;
   }
 }
