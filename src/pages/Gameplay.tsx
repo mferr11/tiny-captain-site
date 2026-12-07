@@ -165,8 +165,8 @@ export default function Gameplay() {
 
         <Reveal as="p" className="about__text" delay={100}>
           Finding them is only half the job. Your ship's basic charts will only mark islands, so to
-          keep track of other points of interest, like a resource-heavy coral reef, you'll need
-          better equipment from a cartographer. A master captain is a master navigator.
+          keep track of other points of interest, like a <span className="about__emphasis">resource-heavy coral reef</span>, you'll need
+          better equipment from a cartographer.
         </Reveal>
 
         <GameplayShot
@@ -283,8 +283,8 @@ export default function Gameplay() {
       >
         <Reveal as="p" className="about__text">
           Knowing who you're up against is important too. While your average rogue merchant might
-          not give you much trouble, ghost crews can teleport clean through your broadside, pirates
-          fight dirty with mixed ammo and deployable explosives, and the Navy can patch their own
+          not give you much trouble, <span className="about__emphasis">ghost crews</span> can teleport clean through your broadside, <span className="about__emphasis">pirates </span>
+          fight dirty with mixed ammo and deployable explosives, and <span className="about__emphasis">the Navy</span> can patch their own
           hull mid-fight and call in reinforcements.
         </Reveal>
 
@@ -300,12 +300,6 @@ export default function Gameplay() {
           <span className="about__emphasis">Coral Raider</span>, an armoured ship that lurks in
           coral reefs.
         </Reveal>
-
-        <GameplayShot
-          image={SCREENSHOTS.coralRaider}
-          alt="A tiny ship sailing between coral-covered rocks while firing at a raider"
-          delay={200}
-        />
       </About>
 
       <Showcase
