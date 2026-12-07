@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { ICONS, SCREENSHOTS } from '../assets'
 import About from '../components/About'
 import Cta from '../components/Cta'
@@ -5,7 +6,6 @@ import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
 import Showcase from '../components/Showcase'
 import TagRow from '../components/TagRow'
-import { SUPPORT_EMAIL } from '../constants'
 
 const DEMO_CONTENTS = [
   {
@@ -97,10 +97,10 @@ export default function Demo() {
         <Reveal as="p" className="about__text">
           Tiny Captain is still being built, and the demo is your chance to help steer it. Found a
           bug, loved a fight, or think a voyage could be better? Every piece of feedback helps make
-          the full game the best it can be. Feel free to send any feedback or bug reports to{' '}
-          <a className="about__link" href={`mailto:${SUPPORT_EMAIL}`}>
-            {SUPPORT_EMAIL}
-          </a>
+          the full game the best it can be. Send any feedback or bug reports through the{' '}
+          <Link className="about__link" to="/report">
+            report form
+          </Link>
           .
         </Reveal>
       </About>

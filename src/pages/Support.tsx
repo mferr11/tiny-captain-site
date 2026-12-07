@@ -5,7 +5,6 @@ import About from '../components/About'
 import Cta from '../components/Cta'
 import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
-import { SUPPORT_EMAIL } from '../constants'
 import './Support.css'
 
 type SupportCard = {
@@ -34,16 +33,16 @@ const CARDS: SupportCard[] = [
     action: 'See known issues',
   },
   {
-    label: 'Report a Bug',
+    label: 'Bug Reports and Feedback',
     detail: (
       <>
-        Found something new, or have feedback? Email me at{' '}
-        <span className="support-card__email">{SUPPORT_EMAIL}</span>.
+        Found a bug, have some feedback, or a question? Send it straight to me, right here on the
+        site.
       </>
     ),
     icon: ICONS.map,
-    href: `mailto:${SUPPORT_EMAIL}`,
-    action: 'Send an email',
+    to: '/report',
+    action: 'Send a message',
   },
 ]
 

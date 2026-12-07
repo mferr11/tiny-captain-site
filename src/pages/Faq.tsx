@@ -7,7 +7,7 @@ import ExternalLink from '../components/ExternalLink'
 import FaqItem from '../components/FaqItem'
 import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
-import { steamUrl, SUPPORT_EMAIL } from '../constants'
+import { steamUrl } from '../constants'
 import './Faq.css'
 
 type Question = {
@@ -22,12 +22,6 @@ type QuestionGroup = {
   questions: Question[]
 }
 
-const EMAIL_LINK = (
-  <a className="about__link" href={`mailto:${SUPPORT_EMAIL}`}>
-    {SUPPORT_EMAIL}
-  </a>
-)
-
 const GROUPS: QuestionGroup[] = [
   {
     heading: 'The Game',
@@ -39,8 +33,8 @@ const GROUPS: QuestionGroup[] = [
         answer: (
           <>
             Tiny Captain is a pirate adventure on the high seas. You command a tiny ship in a vast,
-            cursed ocean: take on voyages, explore uncharted waters, battle rival ships, and craft
-            perks to upgrade your ship along the way. See the{' '}
+            cursed ocean, taking on voyages, exploring uncharted waters, battling rival ships, and
+            upgrading your ship along the way. See the{' '}
             <Link className="about__link" to="/gameplay">
               Gameplay
             </Link>{' '}
@@ -49,7 +43,7 @@ const GROUPS: QuestionGroup[] = [
         ),
       },
       {
-        question: 'Is there a story?',
+        question: 'Is there a story or campaign?',
         answer: (
           <>
             Yes. Alongside the repeatable voyages there's a story campaign, told through one-shot
@@ -66,11 +60,20 @@ const GROUPS: QuestionGroup[] = [
         question: 'Is there multiplayer?',
         answer: (
           <>
-            No. Tiny Captain is a single-player adventure: it's just you, your tiny ship, and
+            No. Tiny Captain is a single-player adventure. It's just you, your tiny ship, and
             whatever's lurking out on the waves.
           </>
         ),
       },
+      {
+        question: 'How much does Tiny Captain cost?',
+        answer: (
+          <>
+            As the game is still being built, there's no price to share just yet, but I intend for
+            it to be on the cheaper side.
+          </>
+        ),
+      },      
       {
         question: 'Who is making Tiny Captain?',
         answer: <>Just me! I'm Mitchell Ferreira, and I'm developing Tiny Captain solo.</>,
@@ -98,12 +101,21 @@ const GROUPS: QuestionGroup[] = [
         question: "What's in the demo?",
         answer: (
           <>
-            Four locations, including the Sunken Graveyard and the Coral Reef, bounty, escort, and
-            recovery voyages, and the first campaign voyage of the story. The{' '}
+            Two major regions, two biomes, a small selection of enemies, perks, and voyages, and the
+            first campaign voyage of the story. The{' '}
             <Link className="about__link" to="/demo">
               Demo
             </Link>{' '}
             page lists everything that's included.
+          </>
+        ),
+      },
+      {
+        question: 'Will demo progress carry over to the full game?',
+        answer: (
+          <>
+            No. As the demo is a work in progress, and many things may change as new content is
+            added, progress made in the demo will not carry over.
           </>
         ),
       },
@@ -115,9 +127,12 @@ const GROUPS: QuestionGroup[] = [
             <Link className="about__link" to="/known-issues">
               Known Issues
             </Link>{' '}
-            page to see if it's already on my list. If it isn't, send bug reports and feedback to{' '}
-            {EMAIL_LINK}. Tiny Captain is still being built, so every piece of feedback helps shape
-            the full game.
+            page to see if it's already on my list. If it isn't, send it through the{' '}
+            <Link className="about__link" to="/report">
+              report form
+            </Link>
+            . Tiny Captain is still being built, so every piece of feedback helps shape the full
+            game.
           </>
         ),
       },
@@ -184,7 +199,15 @@ const GROUPS: QuestionGroup[] = [
       },
       {
         question: "My question isn't answered here.",
-        answer: <>Send it to {EMAIL_LINK} and I'll get back to you.</>,
+        answer: (
+          <>
+            Ask me through the{' '}
+            <Link className="about__link" to="/report?type=question">
+              contact form
+            </Link>{' '}
+            and I'll get back to you.
+          </>
+        ),
       },
     ],
   },
@@ -201,7 +224,11 @@ export default function Faq() {
         imagePosition="center 40%"
       >
         Everything you've been wondering about Tiny Captain, from what's in the demo to what your
-        ship needs to set sail. Can't find your answer? Drop me a message at {SUPPORT_EMAIL}.
+        ship needs to set sail. Can't find your answer?{' '}
+        <Link className="about__link" to="/report?type=question">
+          Send me a message
+        </Link>
+        .
       </PageHero>
 
       {GROUPS.map((group) => (

@@ -72,12 +72,6 @@
   color: var(--color-text-muted);
 }
 
-.support-card__email {
-  color: var(--color-text);
-  font-weight: 700;
-  overflow-wrap: anywhere;
-}
-
 .support-card__action {
   margin-top: 8px;
   font-family: 'Josefin Sans', sans-serif;

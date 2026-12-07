@@ -28,6 +28,10 @@
     "/known-issues": {
       "title": "Known Issues | Tiny Captain",
       "description": "Bugs and problems in Tiny Captain that are already known, and the status of each fix."
+    },
+    "/report": {
+      "title": "Contact | Tiny Captain",
+      "description": "Found a bug in Tiny Captain, have some feedback, or a question about the game? Send a message straight to the developer."
     }
   },
   "notFound": {

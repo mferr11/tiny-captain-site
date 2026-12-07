@@ -1,11 +1,12 @@
 import type { CSSProperties } from 'react'
+import { Link } from 'react-router-dom'
 import { ICONS, SCREENSHOTS } from '../assets'
 import About from '../components/About'
 import Cta from '../components/Cta'
 import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
-import { SUPPORT_EMAIL } from '../constants'
 import './KnownIssues.css'
+import Divider from '../components/Divider'
 
 type IssueStatus = 'investigating' | 'fix-coming' | 'fixed'
 
@@ -31,11 +32,10 @@ const LAST_UPDATED = '8 December 2026'
 
 const KNOWN_ISSUES: KnownIssue[] = [
   {
-    title: 'Example issue: replace me',
+    title: 'Upside-Down Ships',
     description:
-      'A short description of what goes wrong and when it happens, so players can tell whether it matches what they saw.',
+      'After being shot by a cannonball, ships can sometimes flip upside down and stay that way.',
     status: 'investigating',
-    workaround: 'If there is one, a way to avoid or get past the issue until the fix lands.',
   },
 ]
 
@@ -90,11 +90,13 @@ export default function KnownIssues() {
           </Reveal>
         )}
 
+        <Divider />
+
         <Reveal as="p" className="about__text known-issues__report">
-          Found something that isn't listed? Send the details to{' '}
-          <a className="about__link" href={`mailto:${SUPPORT_EMAIL}`}>
-            {SUPPORT_EMAIL}
-          </a>
+          Found something that isn't listed?{' '}
+          <Link className="about__link" to="/report">
+            Report it here
+          </Link>
           , including what you were doing when it happened.
         </Reveal>
       </About>
