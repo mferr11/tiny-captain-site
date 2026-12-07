@@ -4,9 +4,9 @@
 
 import heroMp4 from './assets/videos/hero.mp4'
 import heroMobileMp4 from './assets/videos/hero-720.mp4'
-import heroPoster from './assets/images/hero-poster.png'
+import heroPoster from './assets/images/hero-poster.webp'
 
-const imageUrls = import.meta.glob<string>('./assets/images/*.png', {
+const imageUrls = import.meta.glob<string>('./assets/images/*.webp', {
   eager: true,
   import: 'default',
 })
@@ -15,8 +15,8 @@ const iconUrls = import.meta.glob<string>('./assets/icons/*.png', {
   import: 'default',
 })
 
-// Every screenshot is exported at 1920x1080 as a PNG, plus a 960px-wide copy
-// for small screens.
+// Every screenshot is 1920x1080 WebP, plus a 960px-wide copy (see
+// scripts/convert-images.mjs).
 export const SCREENSHOT_WIDTH = 1920
 export const SCREENSHOT_HEIGHT = 1080
 
@@ -27,8 +27,8 @@ export type Screenshot = {
 }
 
 function screenshot(name: string): Screenshot {
-  const src = imageUrls[`./assets/images/${name}.png`]
-  const small = imageUrls[`./assets/images/${name}-960.png`]
+  const src = imageUrls[`./assets/images/${name}.webp`]
+  const small = imageUrls[`./assets/images/${name}-960.webp`]
   if (!src || !small) throw new Error(`Missing screenshot: ${name}`)
   return { src, small, srcSet: `${small} 960w, ${src} 1920w` }
 }
@@ -45,13 +45,8 @@ export const SCREENSHOTS = {
   ghostShipBattle: screenshot('ghost-ship-battle'),
   lostMerchant: screenshot('lost-merchant'),
   bountyVoyage: screenshot('bounty-voyage'),
-  captainCombat: screenshot('captain-combat'),
-  combat: screenshot('combat'),
-  compassWreck: screenshot('compass-wreck'),
   compassWreckFight: screenshot('compass-wreck-fight'),
   coralReef: screenshot('coral-reef'),
-  deepGraveyard: screenshot('deep-graveyard'),
-  graveyardBattle: screenshot('graveyard-battle'),
   ghostBrazier: screenshot('ghost-brazier'),
   ghostCombat: screenshot('ghost-combat'),
   graveyardLocation: screenshot('graveyard-location'),
@@ -76,12 +71,9 @@ export const ICONS = {
   flag: icon('flag'),
   map: icon('map'),
   paintbrush: icon('paintbrush'),
-  palmTree: icon('palm-tree'),
   pvp: icon('pvp'),
   scroll: icon('scroll'),
   skull: icon('skull'),
-  storm: icon('storm'),
-  tower: icon('tower'),
   yen: icon('yen'),
 }
 

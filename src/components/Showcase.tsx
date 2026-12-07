@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 import type { Screenshot } from '../assets'
 import ScreenshotImage from './ScreenshotImage'
 import './Showcase.css'
@@ -18,6 +18,10 @@ type ShowcaseProps = {
   priority?: boolean
 }
 
+// useLayoutEffect does nothing when the page is pre-rendered (and React warns about
+// it), so fall back to useEffect there.
+const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
+
 function tiltClass(tilt: CaptionTilt) {
   return tilt === 'none' ? '' : ` showcase__caption--tilt-${tilt}`
 }
@@ -29,7 +33,7 @@ function Caption({ className, children }: { className: string; children: ReactNo
   const captionRef = useRef<HTMLParagraphElement>(null)
   const textRef = useRef<HTMLSpanElement>(null)
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const caption = captionRef.current
     const text = textRef.current
     const container = caption?.parentElement
@@ -75,7 +79,7 @@ export default function Showcase({
           className="showcase__image"
           image={image}
           sizes="100vw"
-          loading={priority ? 'eager' : 'lazy'}
+          priority={priority}
           alt={alt}
           style={{ objectPosition: imagePosition }}
         />

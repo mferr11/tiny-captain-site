@@ -7,26 +7,46 @@ import Cta from '../components/Cta'
 import ExternalLink from '../components/ExternalLink'
 import Reveal from '../components/Reveal'
 import Showcase from '../components/Showcase'
-import { STEAM_URL } from '../constants'
+import { steamUrl } from '../constants'
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion'
 import './Home.css'
 
 const ADVENTURE_IMAGES = [
   {
     image: SCREENSHOTS.sunkenBattlefield,
-    alt: 'A sunken battlefield',
+    alt: 'A tiny ship sailing past a smoking wreck as glowing ghost ships close in',
     title: 'Sunken Battlefield',
   },
-  { image: SCREENSHOTS.kelpForest, alt: 'A kelp forest', title: 'Kelp Forest' },
-  { image: SCREENSHOTS.spiritRuins, alt: 'Ancient spirit ruins', title: 'Ancient Ruins' },
+  {
+    image: SCREENSHOTS.kelpForest,
+    alt: 'A tiny ship weaving through dense green kelp, past rocks and floating driftwood',
+    title: 'Kelp Forest',
+  },
+  {
+    image: SCREENSHOTS.spiritRuins,
+    alt: 'A tiny ship sailing among broken stone pillars and arches set with glowing blue crystals',
+    title: 'Ancient Ruins',
+  },
   {
     image: SCREENSHOTS.graveyardLocation,
-    alt: 'The Sunken Graveyard',
+    alt: 'A tiny ship sailing between ancient stone pillars and a glowing archway',
     title: 'The Sunken Graveyard',
   },
-  { image: SCREENSHOTS.sunriseShipwreck, alt: 'A shipwreck at sunrise', title: 'Shipwreck at Sea' },
-  { image: SCREENSHOTS.ghostBrazier, alt: 'A ghostly brazier', title: 'A Mysterious Tower' },
-  { image: SCREENSHOTS.coralReef, alt: 'A coral reef', title: 'Coral Reef' },
+  {
+    image: SCREENSHOTS.sunriseShipwreck,
+    alt: 'A tiny ship sailing past a shipwreck at sunrise',
+    title: 'Shipwreck at Sea',
+  },
+  {
+    image: SCREENSHOTS.ghostBrazier,
+    alt: 'A tiny ship among rocks and giant ribs, below a stone tower burning with blue fire',
+    title: 'A Mysterious Tower',
+  },
+  {
+    image: SCREENSHOTS.coralReef,
+    alt: 'A tiny ship sailing between flower-covered coral islands and a dark stone tower',
+    title: 'Coral Reef',
+  },
 ]
 
 const EYEBROW_WORDS = ['Hidden Secrets', 'Untold Riches', 'Adventure and Glory']
@@ -74,7 +94,8 @@ function HeroVideo() {
   const videoRef = useRef<HTMLVideoElement>(null)
   const prefersReducedMotion = usePrefersReducedMotion()
 
-  // autoPlay only applies on load, so handle the setting changing afterwards.
+  // Started from here rather than with autoPlay, which would start it before the
+  // page hydrates, when the reduced motion setting isn't known yet.
   useEffect(() => {
     const video = videoRef.current
     if (!video) return
@@ -87,7 +108,6 @@ function HeroVideo() {
       ref={videoRef}
       className="hero__video"
       poster={HERO_VIDEO.poster}
-      autoPlay={!prefersReducedMotion}
       loop
       muted
       playsInline
@@ -116,7 +136,7 @@ export default function Home() {
             Captain
           </h1>
           <p className="hero__byline">A game by Mitchell Ferreira</p>
-          <ExternalLink className="btn-gold hero__cta" href={STEAM_URL}>
+          <ExternalLink className="btn-gold hero__cta" href={steamUrl('home-hero')}>
             Wishlist on Steam
           </ExternalLink>
         </div>
@@ -156,7 +176,7 @@ export default function Home() {
           <span className="about__emphasis"> Captain Marrow</span>, and of three relics tied to
           whatever fate befell her. Rumour has it the first lies deep in cursed waters, protected by
           an ancient foe. Chase the legend far enough, and you might uncover
-          <span className="about__emphasis"> her long lost treasure</span>, along with what really
+          <span className="about__emphasis"> her long-lost treasure</span>, along with what really
           happened to Marrow, and what's waiting to rise if you're not careful...
         </Reveal>
       </About>
@@ -199,8 +219,8 @@ export default function Home() {
 
       <section className="home-demo">
         <Reveal as="p" className="about__text">
-          Want to see these waters for yourself? The Tiny Captain demo will let you sail through
-          the <span className="about__emphasis">Sunshard Isles</span> and brave the{' '}
+          Want to see these waters for yourself? The Tiny Captain demo will let you sail through the{' '}
+          <span className="about__emphasis">Sunshard Isles</span> and brave the{' '}
           <span className="about__emphasis">Sunken Graveyard</span>.
         </Reveal>
         <Link to="/demo" className="btn-gold">

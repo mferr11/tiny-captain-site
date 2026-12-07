@@ -1,5 +1,18 @@
 export const STEAM_URL = 'https://store.steampowered.com/app/5156160/Tiny_Captain/'
 
+// A Steam store link tagged with UTM parameters. Steam's UTM Analytics report
+// (Steamworks > App Admin > Marketing & Visibility > UTM Analytics) then shows
+// how many visits and wishlists came from each placement on the site.
+export function steamUrl(placement: string) {
+  const params = new URLSearchParams({
+    utm_source: 'website',
+    utm_medium: 'web',
+    utm_campaign: 'official-site',
+    utm_content: placement,
+  })
+  return `${STEAM_URL}?${params}`
+}
+
 export const SUPPORT_EMAIL = 'tinycaptaindeveloper@gmail.com'
 
 // TODO: add the Discord invite link. The Demo page hides its Discord button until this is set.

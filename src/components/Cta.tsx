@@ -1,10 +1,16 @@
+import { useLocation } from 'react-router-dom'
 import { SCREENSHOTS } from '../assets'
-import { STEAM_URL } from '../constants'
+import { steamUrl } from '../constants'
 import ExternalLink from './ExternalLink'
 import ScreenshotImage from './ScreenshotImage'
 import './Cta.css'
 
 export default function Cta() {
+  // Tag the link with the page it's on, e.g. cta-story, so Steam's UTM report
+  // shows which page's call to action drives wishlists.
+  const { pathname } = useLocation()
+  const page = pathname.replace(/^\/+|\/+$/g, '') || 'home'
+
   return (
     <section className="cta">
       <ScreenshotImage
@@ -20,7 +26,7 @@ export default function Cta() {
           Wishlist Tiny Captain now and be the first to know when you can take the helm of your own
           tiny ship.
         </p>
-        <ExternalLink className="btn-gold btn-gold--large" href={STEAM_URL}>
+        <ExternalLink className="btn-gold btn-gold--large" href={steamUrl(`cta-${page}`)}>
           Wishlist on Steam
         </ExternalLink>
       </div>

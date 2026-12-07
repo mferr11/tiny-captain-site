@@ -1,12 +1,19 @@
-// Runs after `vite build`. The site is a single-page app, so every route ships
-// the same index.html. This writes a copy per route with that route's title,
-// description, and share tags baked in, so crawlers and link previews (which
-// don't run JavaScript) see the right metadata. GitHub Pages serves /story from
-// story.html, so these also load with a 200 rather than falling through to 404.html.
+// Runs after `vite build`. Writes an HTML file per route with that route's
+// title, description, and share tags, and the page itself pre-rendered into it,
+// so crawlers and link previews (which may not run JavaScript) see the real
+// content. The browser then hydrates it (src/main.tsx). GitHub Pages serves
+// /story from story.html, so these also load with a 200 rather than falling
+// through to 404.html.
 import { readFileSync, writeFileSync } from 'node:fs'
+import { pathToFileURL } from 'node:url'
 
 const pageMeta = JSON.parse(readFileSync(new URL('../src/pageMeta.json', import.meta.url), 'utf8'))
 const template = readFileSync('dist/index.html', 'utf8')
+const { render } = await import(pathToFileURL('dist-ssr/entry-server.js').href)
+
+const EMPTY_ROOT = '<div id="root"></div>'
+if (!template.includes(EMPTY_ROOT))
+  throw new Error(`postbuild: index.html is missing ${EMPTY_ROOT}`)
 
 function escapeAttribute(value) {
   return value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -25,7 +32,9 @@ function setTagAttribute(html, tagPattern, valueAttr, value) {
   return html.replace(tag, updated)
 }
 
-function renderPage({ title, description }, url, { noindex = false } = {}) {
+// prerenderedPath tells main.tsx which URL the markup was rendered for, so it
+// only hydrates when the URL matches.
+async function renderPage({ title, description }, url, renderPath, prerenderedPath) {
   let html = template.replace(/<title>[^<]*<\/title>/, `<title>${escapeAttribute(title)}</title>`)
   html = setTagAttribute(html, 'meta\\s+name="description"', 'content', description)
   html = setTagAttribute(html, 'meta\\s+property="og:title"', 'content', title)
@@ -34,22 +43,29 @@ function renderPage({ title, description }, url, { noindex = false } = {}) {
   html = setTagAttribute(html, 'meta\\s+name="twitter:title"', 'content', title)
   html = setTagAttribute(html, 'meta\\s+name="twitter:description"', 'content', description)
   html = setTagAttribute(html, 'link\\s+rel="canonical"', 'href', url)
-  if (noindex)
+  if (prerenderedPath === null)
     html = html.replace('</title>', '</title>\n    <meta name="robots" content="noindex" />')
-  return html
+  const body = await render(renderPath)
+  const pathAttribute = prerenderedPath
+    ? ` data-prerendered-path="${escapeAttribute(prerenderedPath)}"`
+    : ''
+  // A function, so `$` in the page text isn't treated as a replacement pattern.
+  return html.replace(EMPTY_ROOT, () => `<div id="root"${pathAttribute}>${body}</div>`)
 }
 
 for (const [path, meta] of Object.entries(pageMeta.pages)) {
   const file = path === '/' ? 'dist/index.html' : `dist${path}.html`
   const url = `${pageMeta.siteUrl}${path}`
-  writeFileSync(file, renderPage(meta, url))
+  writeFileSync(file, await renderPage(meta, url, path, path))
   console.log(`postbuild: wrote ${file}`)
 }
 
-// GitHub Pages serves 404.html for any unknown path. The app's catch-all route
-// renders the "Lost at Sea" page there.
+// GitHub Pages serves 404.html for any unknown path, so it can't know the URL
+// ahead of time. It's pre-rendered as the "Lost at Sea" page but with no path, so
+// the browser renders it fresh rather than hydrating, which also lets old paths
+// like /features redirect.
 writeFileSync(
   'dist/404.html',
-  renderPage(pageMeta.notFound, `${pageMeta.siteUrl}/`, { noindex: true }),
+  await renderPage(pageMeta.notFound, `${pageMeta.siteUrl}/`, '/404', null),
 )
 console.log('postbuild: wrote dist/404.html')
