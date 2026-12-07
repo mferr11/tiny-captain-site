@@ -15,6 +15,12 @@ export function steamUrl(placement: string) {
 
 export const SUPPORT_EMAIL = 'tinycaptaindeveloper@gmail.com'
 
+// The Report page's form sends through https://web3forms.com, which emails each
+// submission to SUPPORT_EMAIL. The key is safe to publish: it can only send to
+// that address. If it's ever cleared, the form is disabled and points people to
+// SUPPORT_EMAIL instead.
+export const WEB3FORMS_ACCESS_KEY: string = 'cc4f15c0-abbf-40b9-acc9-7d8ad997013b'
+
 // TODO: add the Discord invite link. The Demo page hides its Discord button until this is set.
 export const DISCORD_URL = ''
 
@@ -22,4 +28,6 @@ export const NAV_LINKS = [
   { to: '/story', label: 'Story' },
   { to: '/gameplay', label: 'Gameplay' },
   { to: '/demo', label: 'Demo' },
+  // Also shown as active on the pages the Support hub links to.
+  { to: '/support', label: 'Support', activePaths: ['/faq', '/known-issues', '/report'] },
 ] as const

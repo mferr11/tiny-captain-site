@@ -136,9 +136,14 @@ export default function Home() {
             Captain
           </h1>
           <p className="hero__byline">A game by Mitchell Ferreira</p>
-          <ExternalLink className="btn-gold hero__cta" href={steamUrl('home-hero')}>
-            Wishlist on Steam
-          </ExternalLink>
+          <div className="btn-row hero__cta">
+            <ExternalLink className="btn-gold" href={steamUrl('home-hero')}>
+              Wishlist on Steam
+            </ExternalLink>
+            <ExternalLink className="btn-outline" href={steamUrl('home-hero-demo')}>
+              Play the Free Demo
+            </ExternalLink>
+          </div>
         </div>
       </section>
       <Showcase
@@ -219,13 +224,18 @@ export default function Home() {
 
       <section className="home-demo">
         <Reveal as="p" className="about__text">
-          Want to see these waters for yourself? The Tiny Captain demo will let you sail through the{' '}
-          <span className="about__emphasis">Sunshard Isles</span> and brave the{' '}
+          Want to see these waters for yourself? The free Tiny Captain demo is out now, letting you
+          sail through the <span className="about__emphasis">Sunshard Isles</span> and brave the{' '}
           <span className="about__emphasis">Sunken Graveyard</span>.
         </Reveal>
-        <Link to="/demo" className="btn-gold">
-          Learn about the demo
-        </Link>
+        <div className="btn-row home-demo__actions">
+          <ExternalLink className="btn-gold" href={steamUrl('home-demo')}>
+            Play the Free Demo
+          </ExternalLink>
+          <Link to="/demo" className="btn-outline">
+            Learn about the demo
+          </Link>
+        </div>
       </section>
 
       <Showcase

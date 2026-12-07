@@ -13,12 +13,10 @@ export default function Story() {
         title="Some Legends Are Best Left Buried"
         image={SCREENSHOTS.sunkenBattlefield}
       >
-        The Sunken Graveyard wasn't always the fog-choked cursed battleground it is today. In the
-        past, it was the final resting place for many ships that sailed the seas, home to spectral
-        sailors who still had a purpose to fulfil. There was an understanding between the living and
-        the dead, a mutual respect that allowed both to coexist in peace. But now, it is a place of
-        mystery and danger, where the spirits of the past still linger, unsure of why they're still
-        fighting...
+        The Sunken Graveyard is a place of mystery and danger, where the spirits of the past still
+        linger and roam looking for vengeance. But it wasn't always this way. A century ago, a
+        pirate captain named Marrow vanished, taking her fortune and her crew down with her, or so
+        the legend goes...
       </PageHero>
 
       <Showcase

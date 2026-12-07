@@ -1,11 +1,13 @@
+import { Link } from 'react-router-dom'
 import { ICONS, SCREENSHOTS } from '../assets'
 import About from '../components/About'
 import Cta from '../components/Cta'
+import ExternalLink from '../components/ExternalLink'
 import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
 import Showcase from '../components/Showcase'
 import TagRow from '../components/TagRow'
-import { SUPPORT_EMAIL } from '../constants'
+import { steamUrl } from '../constants'
 
 const DEMO_CONTENTS = [
   {
@@ -30,7 +32,7 @@ const SYSTEM_REQUIREMENTS = [
   { label: 'CPU', detail: 'Intel i5 Quad-Core, 2.7 GHz' },
   { label: 'Memory', detail: '8 GB RAM' },
   { label: 'GPU', detail: 'GTX 660 / RX 460' },
-  { label: 'Storage', detail: '4 GB available space' },
+  { label: 'Storage', detail: '1 GB available space' },
   {
     label: 'Controller',
     detail: 'Not supported in the demo (planned for full release)',
@@ -43,20 +45,26 @@ export default function Demo() {
     <>
       <PageHero
         eyebrow="The Demo"
-        title="Your First Voyage Is Almost Here"
+        title="Your First Voyage Awaits"
         image={SCREENSHOTS.lostMerchant}
         imagePosition="center 60%"
+        actions={
+          <>
+            <ExternalLink className="btn-gold" href={steamUrl('demo-hero')}>
+              Play the Free Demo
+            </ExternalLink>
+          </>
+        }
       >
-        The Tiny Captain demo is on its way. Soon you'll be able to take the helm of your own tiny
-        ship, trade cannon fire on the open sea, and get a first taste of the adventure ahead.
-        Wishlist on Steam and you'll be the first to know when it's ready to play.
+        The Tiny Captain demo is out now! Take the helm of your own tiny ship, trade cannon fire on
+        the open sea, and get a first taste of the adventure ahead. It's free to play on Steam.
       </PageHero>
 
       <Showcase
         image={SCREENSHOTS.sunkenBattlefield}
         alt="A tiny ship sailing past a smoking wreck as glowing ghost ships close in"
-        topCaption="Your maiden voyage"
-        bottomCaption="is just over the horizon"
+        topCaption="Get ready to embark"
+        bottomCaption="on your maiden voyage"
         topTilt="left"
         bottomTilt="right"
         imagePosition="center 30%"
@@ -97,10 +105,10 @@ export default function Demo() {
         <Reveal as="p" className="about__text">
           Tiny Captain is still being built, and the demo is your chance to help steer it. Found a
           bug, loved a fight, or think a voyage could be better? Every piece of feedback helps make
-          the full game the best it can be. Feel free to send any feedback or bug reports to{' '}
-          <a className="about__link" href={`mailto:${SUPPORT_EMAIL}`}>
-            {SUPPORT_EMAIL}
-          </a>
+          the full game the best it can be. Send any feedback or bug reports through the{' '}
+          <Link className="about__link" to="/report">
+            report form
+          </Link>
           .
         </Reveal>
       </About>

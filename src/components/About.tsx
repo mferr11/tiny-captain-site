@@ -12,6 +12,7 @@ type AboutProps = {
   // Full-width content below the side icons, so the icons line up with the text above it.
   after?: ReactNode
   cta?: ReactNode
+  className?: string
   children: ReactNode
 }
 
@@ -34,10 +35,11 @@ export default function About({
   rightShift,
   after,
   cta,
+  className,
   children,
 }: AboutProps) {
   return (
-    <section className="about">
+    <section className={className ? `about ${className}` : 'about'}>
       <h2 className="about__heading">{heading}</h2>
       {leftImage && (
         <span

@@ -3,7 +3,7 @@
   "pages": {
     "/": {
       "title": "Tiny Captain | A Pirate Adventure on the High Seas",
-      "description": "Command a tiny ship in a vast, cursed ocean. Sail, fight, and loot your way across the seas in Tiny Captain, a pirate adventure by Mitchell Ferreira. Wishlist now on Steam."
+      "description": "Command a tiny ship in a vast, cursed ocean. Sail, fight, and loot your way across the seas in Tiny Captain, a pirate adventure by Mitchell Ferreira. Play the free demo on Steam now."
     },
     "/story": {
       "title": "The Story | Tiny Captain",
@@ -15,7 +15,23 @@
     },
     "/demo": {
       "title": "The Demo | Tiny Captain",
-      "description": "The Tiny Captain demo is coming soon. See what you'll be able to play, check the system requirements, and wishlist on Steam to know the moment it lands."
+      "description": "The Tiny Captain demo is out now, free on Steam. See what's included, check the system requirements, and set sail on your first voyage."
+    },
+    "/support": {
+      "title": "Support | Tiny Captain",
+      "description": "Get help with Tiny Captain: browse the FAQ, check the current known issues, or report a bug."
+    },
+    "/faq": {
+      "title": "FAQ | Tiny Captain",
+      "description": "Answers to common questions about Tiny Captain: the demo, platforms, system requirements, controller support, and how to get in touch."
+    },
+    "/known-issues": {
+      "title": "Known Issues | Tiny Captain",
+      "description": "Bugs and problems in Tiny Captain that are already known, and the status of each fix."
+    },
+    "/report": {
+      "title": "Contact | Tiny Captain",
+      "description": "Found a bug in Tiny Captain, have some feedback, or a question about the game? Send a message straight to the developer."
     }
   },
   "notFound": {

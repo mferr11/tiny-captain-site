@@ -196,7 +196,8 @@
   text-align: center;
 }
 
-.home-demo .btn-gold {
+.home-demo__actions {
+  justify-content: center;
   margin-top: 32px;
 }
 

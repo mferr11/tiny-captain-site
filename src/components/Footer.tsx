@@ -1,5 +1,5 @@
-import { NavLink } from 'react-router-dom'
-import { NAV_LINKS, steamUrl, SUPPORT_EMAIL } from '../constants'
+import { Link, NavLink } from 'react-router-dom'
+import { NAV_LINKS, steamUrl } from '../constants'
 import ExternalLink from './ExternalLink'
 import './Footer.css'
 
@@ -27,9 +27,9 @@ export default function Footer() {
           </p>
           <p className="site-footer__contact">
             Support & enquiries:{' '}
-            <a className="site-footer__email" href={`mailto:${SUPPORT_EMAIL}`}>
-              {SUPPORT_EMAIL}
-            </a>
+            <Link className="site-footer__email" to="/report?type=question">
+              Contact me
+            </Link>
           </p>
         </div>
       </div>

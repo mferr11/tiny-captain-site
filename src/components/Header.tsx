@@ -7,6 +7,11 @@ import './Header.css'
 // Matches the breakpoint in Header.css where the nav collapses into the menu.
 const MOBILE_MENU_QUERY = '(max-width: 768px)'
 
+function isActivePath(link: (typeof NAV_LINKS)[number], pathname: string) {
+  const path = pathname.replace(/\/+$/, '')
+  return 'activePaths' in link && (link.activePaths as readonly string[]).includes(path)
+}
+
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const { pathname } = useLocation()
@@ -63,22 +68,24 @@ export default function Header() {
                 key={link.to}
                 to={link.to}
                 className={({ isActive }) =>
-                  isActive ? 'site-header__link site-header__link--active' : 'site-header__link'
+                  isActive || isActivePath(link, pathname)
+                    ? 'site-header__link site-header__link--active'
+                    : 'site-header__link'
                 }
               >
                 {link.label}
               </NavLink>
             ))}
             <ExternalLink
-              className="site-header__link site-header__link--wishlist"
-              href={steamUrl('header-nav')}
+              className="site-header__link site-header__link--demo"
+              href={steamUrl('header-nav-demo')}
             >
-              Wishlist on Steam
+              Play the Free Demo
             </ExternalLink>
           </nav>
         </div>
-        <ExternalLink className="site-header__wishlist" href={steamUrl('header-button')}>
-          Wishlist
+        <ExternalLink className="site-header__demo" href={steamUrl('header-button-demo')}>
+          Play the Demo
         </ExternalLink>
         <button
           ref={toggleRef}

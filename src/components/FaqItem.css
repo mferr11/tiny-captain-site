@@ -1,0 +1,88 @@
+/* Styled like the list cards in TagRow.css, so it reads as part of the same set.
+   overflow: hidden clips the answer while the height animates (FaqItem.tsx). */
+.faq-item {
+  overflow: hidden;
+  border: 3px solid rgba(var(--color-gold-rgb), 0.22);
+  border-radius: 12px;
+  background: linear-gradient(
+    180deg,
+    rgba(var(--color-bg-super-deep-rgb), 0.4),
+    rgba(var(--color-bg-super-deep-rgb), 0.15)
+  );
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+/* While closing, the element stays [open] until the animation ends, so the
+   closing class switches the open styles off as soon as it starts. */
+.faq-item:hover,
+.faq-item[open]:not(.faq-item--closing) {
+  border-color: rgba(var(--color-gold-rgb), 0.5);
+  background-color: rgba(var(--color-gold-rgb), 0.06);
+}
+
+.faq-item__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 550;
+  font-size: clamp(1.15rem, 1rem + 0.4vw, 1.4rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+/* Hides the default disclosure triangle in Safari. */
+.faq-item__question::-webkit-details-marker {
+  display: none;
+}
+
+/* A plus that turns into a cross when the answer is open. */
+.faq-item__question::after {
+  content: '+';
+  content: '+' / '';
+  flex-shrink: 0;
+  font-size: 1.6em;
+  line-height: 1;
+  transition: rotate 0.3s ease;
+}
+
+.faq-item[open]:not(.faq-item--closing) > .faq-item__question::after {
+  rotate: 45deg;
+}
+
+.faq-item__question:focus-visible {
+  outline-offset: -3px;
+  border-radius: 9px;
+}
+
+.faq-item__answer {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: clamp(1.1rem, 1rem + 0.25vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  margin: 0;
+  padding: 0 24px 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-item,
+  .faq-item__question::after {
+    transition: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .faq-item__question {
+    padding: 16px 18px;
+  }
+
+  .faq-item__answer {
+    padding: 0 18px 18px;
+  }
+}

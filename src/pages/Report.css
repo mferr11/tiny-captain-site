@@ -1,0 +1,274 @@
+.report-section.about {
+  margin-top: 64px;
+}
+
+@media (max-width: 640px) {
+  .report-section.about {
+    margin-top: 40px;
+  }
+}
+
+.report-form,
+.report-done {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+/* The thank-you message, in a card so it reads as its own block rather than
+   more of the page header. */
+.report-done {
+  align-items: center;
+  gap: 16px;
+  padding: 40px 32px 36px;
+  border: 3px solid rgba(var(--color-gold-rgb), 0.35);
+  border-radius: 16px;
+  background: linear-gradient(
+    180deg,
+    rgba(var(--color-gold-rgb), 0.08),
+    rgba(var(--color-bg-super-deep-rgb), 0.3)
+  );
+  text-align: center;
+}
+
+.report-done:focus {
+  outline: none;
+}
+
+.report-done__icon {
+  width: 72px;
+  height: 72px;
+  background-color: var(--color-gold);
+  -webkit-mask: var(--icon-src) center / contain no-repeat;
+  mask: var(--icon-src) center / contain no-repeat;
+}
+
+.report-done__title {
+  margin: 0;
+  font-weight: 550;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.report-done__text {
+  margin: 0;
+  max-width: 520px;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: clamp(1.1rem, 1rem + 0.3vw, 1.3rem);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.report-done__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 28px;
+  margin-top: 8px;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 1.1rem;
+}
+
+.report-form__intro {
+  margin: 0;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.report-form__notice {
+  margin: 0;
+  padding: 14px 18px;
+  border: 2px solid rgba(193, 68, 58, 0.6);
+  border-radius: 10px;
+  background: rgba(193, 68, 58, 0.12);
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+/* Bug Report / Feedback toggle: the radios are hidden, and their labels are
+   styled as two pill buttons. */
+.report-form__types {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  /* Adds to the form's 22px gap, to set the type picker apart from the fields. */
+  margin: 0 0 18px;
+  padding: 0;
+  border: 0;
+}
+
+.report-form__type input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.report-form__type span {
+  display: inline-block;
+  padding: 12px 24px 9px;
+  border: 3px solid rgba(var(--color-gold-rgb), 0.35);
+  border-radius: 999px;
+  font-weight: 550;
+  font-size: 1.05rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.report-form__type span:hover {
+  border-color: rgba(var(--color-gold-rgb), 0.6);
+}
+
+.report-form__type input:checked + span {
+  border-color: var(--color-gold);
+  background: var(--color-gold);
+  color: var(--color-bg);
+}
+
+.report-form__type input:focus-visible + span {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+.report-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.report-form__label {
+  font-weight: 550;
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.report-form__optional {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 400;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-text-muted);
+}
+
+.report-form__input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid rgba(var(--color-gold-rgb), 0.25);
+  border-radius: 10px;
+  background: rgba(var(--color-bg-super-deep-rgb), 0.5);
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  transition: border-color 0.2s ease;
+}
+
+.report-form__input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.55;
+}
+
+.report-form__input:hover {
+  border-color: rgba(var(--color-gold-rgb), 0.45);
+}
+
+.report-form__input:focus {
+  outline: none;
+  border-color: var(--color-gold);
+}
+
+.report-form__input[aria-invalid='true'] {
+  border-color: #e0675c;
+}
+
+/* Inline validation message, in place of the browser's popup. */
+.report-form__error {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  color: #f08a80;
+  animation: report-error-in 0.2s ease;
+}
+
+/* A round badge; the extra top padding centres the "!" in Josefin Sans, which
+   leaves space under its characters. */
+.report-form__error-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.3em;
+  height: 1.3em;
+  padding-top: 0.15em;
+  border-radius: 50%;
+  background: #e0675c;
+  font-weight: 700;
+  font-size: 0.9em;
+  line-height: 1;
+  color: var(--color-bg);
+}
+
+@keyframes report-error-in {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+
+.report-form__textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.report-form__honeypot {
+  display: none;
+}
+
+/* <button> doesn't inherit the page font or cursor like a link does. */
+.report-form__submit,
+.report-done .btn-gold {
+  align-self: center;
+  border: 0;
+  cursor: pointer;
+}
+
+.report-form__submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: none;
+  scale: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .report-form__type span,
+  .report-form__input {
+    transition: none;
+  }
+
+  .report-form__error {
+    animation: none;
+  }
+}
