@@ -20,7 +20,7 @@ type KnownIssue = {
 
 const STATUS: Record<IssueStatus, { label: string; accent: string }> = {
   investigating: { label: 'Investigating', accent: '#d97b2e' },
-  'fix-coming': { label: 'Fix Coming', accent: '#3d7bc4' },
+  'fix-coming': { label: 'Fix Coming Next Update', accent: '#3d7bc4' },
   fixed: { label: 'Fixed', accent: '#4f9e5a' },
 }
 
@@ -34,8 +34,14 @@ const KNOWN_ISSUES: KnownIssue[] = [
   {
     title: 'Upside-Down Ships',
     description:
-      'After being shot by a cannonball, ships can sometimes flip upside down and stay that way.',
+      'After being shot by a cannonball, ships can sometimes recieve larger than intended physics impulses and flip upside down, becoming stuck.',
     status: 'investigating',
+  },
+  {
+    title: 'Framerate Dependent Sinking Animations',
+    description:
+      'Sinking animations are affected by the game\'s framerate, leading to inconsistent behavior.',
+    status: 'fix-coming',
   },
 ]
 
@@ -48,12 +54,18 @@ export default function KnownIssues() {
         image={SCREENSHOTS.ghostBrazier}
         imagePosition="center 40%"
         back={{ to: '/support', label: 'Back to Support' }}
+        compact
       >
         Tiny Captain is still being built, and not every plank is nailed down yet. These are the
         bugs I already know about and where each fix is at.
       </PageHero>
 
-      <About heading="Current Issues" leftImage={ICONS.skull} rightImage={ICONS.explosion}>
+      <About
+        heading="Current Issues"
+        className="about--after-hero"
+        leftImage={ICONS.skull}
+        rightImage={ICONS.explosion}
+      >
         <Reveal as="p" className="about__text known-issues__updated">
           Last updated {LAST_UPDATED}
         </Reveal>

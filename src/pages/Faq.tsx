@@ -221,6 +221,7 @@ export default function Faq() {
         title="Questions From the Crew"
         image={SCREENSHOTS.kelpForest}
         back={{ to: '/support', label: 'Back to Support' }}
+        compact
         imagePosition="center 40%"
       >
         Everything you've been wondering about Tiny Captain, from what's in the demo to what your
@@ -231,10 +232,11 @@ export default function Faq() {
         .
       </PageHero>
 
-      {GROUPS.map((group) => (
+      {GROUPS.map((group, groupIndex) => (
         <About
           key={group.heading}
           heading={group.heading}
+          className={groupIndex === 0 ? 'about--after-hero' : undefined}
           leftImage={group.leftImage}
           leftShift="top"
           rightImage={group.rightImage}
