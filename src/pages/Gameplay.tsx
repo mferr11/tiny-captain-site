@@ -169,14 +169,15 @@ export default function Gameplay() {
         </Reveal>
 
         <GameplayShot
-          image={SCREENSHOTS.coralRaider}
-          alt="A tiny ship sailing between flower-covered coral islands while firing at a raider"
+          image={SCREENSHOTS.whirlpool}
+          alt="A tiny ship caught at the centre of a swirling whirlpool, surrounded by wreckage and rocks"
           delay={100}
         />
 
         <Reveal as="p" className="about__text" delay={200}>
-          But no chart will save you from the weather. Storms can tear apart an unprepared ship, and
-          fog banks can rise out of nowhere, leaving you at the mercy of whatever's lurking in the
+          But no chart will save you from the weather. Storms can tear apart an unprepared ship,
+          whirlpools will pull you in and turn your hull into splinters, and
+          fog banks can rise out of thin air, leaving you at the mercy of whatever's lurking in the
           mist. Keep your eyes on the horizon, and your ship ready for anything.
         </Reveal>
       </About>
@@ -291,6 +292,12 @@ export default function Gameplay() {
           <span className="about__emphasis">Coral Raider</span>, an armoured ship that lurks in
           coral reefs.
         </Reveal>
+
+        <GameplayShot
+          image={SCREENSHOTS.coralRaider}
+          alt="A tiny ship sailing between coral-covered rocks while firing at a raider"
+          delay={200}
+        />
       </About>
 
       <Showcase

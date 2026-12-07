@@ -64,6 +64,7 @@ export const SCREENSHOTS = {
   spiritRuins: screenshot('spirit-ruins'),
   sunkenBattlefield: screenshot('sunken-battlefield'),
   sunriseShipwreck: screenshot('sunrise-shipwreck'),
+  whirlpool: screenshot('whirlpool'),
 }
 
 export const ICONS = {
