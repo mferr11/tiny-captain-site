@@ -165,8 +165,9 @@ export default function Gameplay() {
 
         <Reveal as="p" className="about__text" delay={100}>
           Finding them is only half the job. Your ship's basic charts will only mark islands, so to
-          keep track of other points of interest, like a <span className="about__emphasis">resource-heavy coral reef</span>, you'll need
-          better equipment from a cartographer.
+          keep track of other points of interest, like a{' '}
+          <span className="about__emphasis">resource-heavy coral reef</span>, you'll need better
+          equipment from a cartographer.
         </Reveal>
 
         <GameplayShot
@@ -199,7 +200,7 @@ export default function Gameplay() {
 
             <Reveal as="p" className="about__text gameplay-perks-outro">
               Choose your perks wisely. A ship built for speed can outrun trouble, while one built
-              to brawl will meet it head-on. Whatever your strategy, make sure your ship is ready 
+              to brawl will meet it head-on. Whatever your strategy, make sure your ship is ready
               for the challenges ahead.
             </Reveal>
           </>
@@ -283,9 +284,11 @@ export default function Gameplay() {
       >
         <Reveal as="p" className="about__text">
           Knowing who you're up against is important too. While your average rogue merchant might
-          not give you much trouble, <span className="about__emphasis">ghost crews</span> can teleport clean through your broadside, <span className="about__emphasis">pirates </span>
-          fight dirty with mixed ammo and deployable explosives, and <span className="about__emphasis">the Navy</span> can patch their own
-          hull mid-fight and call in reinforcements.
+          not give you much trouble, <span className="about__emphasis">ghost crews</span> can
+          teleport clean through your broadside, <span className="about__emphasis">pirates </span>
+          fight dirty with mixed ammo and deployable explosives, and{' '}
+          <span className="about__emphasis">the Navy</span> can patch their own hull mid-fight and
+          call in reinforcements.
         </Reveal>
 
         <div className="gameplay-carousel-gap">
