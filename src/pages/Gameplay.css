@@ -1,3 +1,11 @@
 .gameplay-carousel-gap {
   padding-top: 40px;
 }
+
+/* Closes the Upgrade section under the perk columns. It sits outside the centred
+   copy, so centre it here, and pull it up into the footnote's bottom margin so
+   it reads as part of the section rather than a stray line. */
+.gameplay-perks-outro {
+  text-align: center;
+  margin-top: -32px;
+}

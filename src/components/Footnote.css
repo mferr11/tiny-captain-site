@@ -1,0 +1,9 @@
+.footnote {
+  font-family: 'Plumpfull', sans-serif;
+  text-transform: uppercase;
+  font-style: italic;
+  font-size: 1.4rem;
+  color: var(--color-gold);
+  text-align: center;
+  margin: 32px 0 64px;
+}

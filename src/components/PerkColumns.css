@@ -1,0 +1,176 @@
+.perk-columns {
+  --perk-gap: 40px;
+  --perk-line: 2px;
+  max-width: 1000px;
+  margin: 16px auto 0;
+}
+
+/* A stem drops from the copy above, then forks into two arms that land on the
+   Active and Passive headings, each arm in its group's colour. */
+.perk-columns__branch {
+  position: relative;
+  height: 56px;
+}
+
+.perk-columns__branch::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--perk-line) / 2);
+  width: var(--perk-line);
+  height: 28px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--color-text-muted) 60%, transparent) 60%
+  );
+}
+
+/* Each arm runs from the centre to the middle of its column, which sits a
+   quarter of the way in, less a quarter of the gap. */
+.perk-columns__arm {
+  position: absolute;
+  top: 28px;
+  bottom: 0;
+  width: calc(50% - (100% - var(--perk-gap)) / 4);
+  border-top: var(--perk-line) solid;
+}
+
+.perk-columns__arm--active {
+  right: 50%;
+  border-left: var(--perk-line) solid;
+  border-top-left-radius: 14px;
+  border-color: color-mix(in srgb, var(--color-gold) 60%, transparent);
+}
+
+.perk-columns__arm--passive {
+  left: 50%;
+  border-right: var(--perk-line) solid;
+  border-top-right-radius: 14px;
+  border-color: color-mix(in srgb, var(--color-bg-light) 90%, transparent);
+}
+
+.perk-columns__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--perk-gap);
+}
+
+.perk-group {
+  --perk-accent: var(--color-gold);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.perk-group--passive {
+  --perk-accent: var(--color-bg-light);
+}
+
+/* A pill heading in the group's colour, where its branch arm lands. */
+.perk-group__title {
+  margin: 0;
+  padding: 6px 18px 4px;
+  border-radius: 999px;
+  font-weight: 550;
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--perk-accent);
+  color: var(--color-text);
+}
+
+.perk-group--active .perk-group__title {
+  color: var(--color-bg-super-deep);
+}
+
+.perk-group__blurb {
+  margin: 10px 0 18px;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 1.1rem;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.perk-group__list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.perk-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 20px;
+  border: 3px solid color-mix(in srgb, var(--perk-accent) 30%, transparent);
+  border-radius: 10px;
+  background: linear-gradient(
+    180deg,
+    rgba(var(--color-bg-super-deep-rgb), 0.4),
+    rgba(var(--color-bg-super-deep-rgb), 0.15)
+  );
+  text-align: left;
+  transition: all 0.25s ease;
+}
+
+.perk-card:hover {
+  transform: scale(1.025) translateY(-5px);
+  border-color: color-mix(in srgb, var(--perk-accent) 55%, transparent);
+  background-color: color-mix(in srgb, var(--perk-accent) 10%, transparent);
+}
+
+.perk-card__label {
+  font-weight: 550;
+  font-size: 1.5rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.perk-card__detail {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+/* Stacked, there's no fork to draw, so the columns sit under the copy as normal. */
+@media (max-width: 760px) {
+  .perk-columns {
+    margin-top: 32px;
+  }
+
+  .perk-columns__branch {
+    display: none;
+  }
+
+  .perk-columns__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  .perk-card {
+    padding: 14px 16px;
+  }
+
+  .perk-card__label {
+    font-size: 1.3rem;
+  }
+
+  .perk-card__detail {
+    font-size: 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .perk-card:hover {
+    transform: none;
+  }
+}

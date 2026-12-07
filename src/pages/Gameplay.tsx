@@ -5,6 +5,7 @@ import Cta from '../components/Cta'
 import Divider from '../components/Divider'
 import GameplayShot from '../components/GameplayShot'
 import PageHero from '../components/PageHero'
+import PerkColumns, { type Perk } from '../components/PerkColumns'
 import Reveal from '../components/Reveal'
 import Showcase from '../components/Showcase'
 import TagRow from '../components/TagRow'
@@ -27,38 +28,38 @@ const VOYAGE_TYPES = [
   { label: 'Recovery', detail: 'Salvage cargo before it sinks to the depths' },
 ]
 
-const PERKS = [
+const PERKS: Perk[] = [
   {
     label: 'Triple Gun',
     detail: 'While active, each cannonshot fires three rounds for the cost of one',
-    kind: 'active' as const,
+    kind: 'active',
   },
   {
     label: 'Shockwave',
     detail: 'Creates a shockwave when activated that damages and knocks back nearby enemies',
-    kind: 'active' as const,
+    kind: 'active',
   },
   {
     label: 'Wind Burst',
     detail: "When activated, harnesses the power of the wind to boost your ship's speed",
-    kind: 'active' as const,
+    kind: 'active',
   },
   {
     label: 'Leeching Rounds',
-    detail: 'Every cannonball drains health from enemies on hit, but deals less damage',
-    kind: 'passive' as const,
+    detail: 'Every cannonball drains health from enemies, but deals less damage overall',
+    kind: 'passive',
   },
   {
     label: 'Durable Repairs',
     detail:
       'Grants armour to your ship every time you repair it, but repairs are twice as expensive',
-    kind: 'passive' as const,
+    kind: 'passive',
   },
   {
     label: 'Volatile Rounds',
     detail:
       'Every cannonshot has a chance to be replaced with a flameshot, chainshot, or explosive shot',
-    kind: 'passive' as const,
+    kind: 'passive',
   },
 ]
 
@@ -176,9 +177,9 @@ export default function Gameplay() {
 
         <Reveal as="p" className="about__text" delay={200}>
           But no chart will save you from the weather. Storms can tear apart an unprepared ship,
-          whirlpools will pull you in and turn your hull into splinters, and
-          fog banks can rise out of thin air, leaving you at the mercy of whatever's lurking in the
-          mist. Keep your eyes on the horizon, and your ship ready for anything.
+          whirlpools will pull you in and turn your hull into splinters, and fog banks can rise out
+          of thin air, leaving you at the mercy of whatever's lurking in the mist. Keep your eyes on
+          the horizon, and your ship ready for anything.
         </Reveal>
       </About>
 
@@ -191,17 +192,25 @@ export default function Gameplay() {
         rightImage={ICONS.chest}
         rightShift="top"
         after={
-          <Reveal delay={300}>
-            <TagRow variant="marquee" tags={PERKS} />
-          </Reveal>
+          <>
+            <Reveal delay={300}>
+              <PerkColumns perks={PERKS} footnote="and more waiting to be discovered!" />
+            </Reveal>
+
+            <Reveal as="p" className="about__text gameplay-perks-outro">
+              Choose your perks wisely. A ship built for speed can outrun trouble, while one built
+              to brawl will meet it head-on. Whatever your strategy, make sure your ship is ready 
+              for the challenges ahead.
+            </Reveal>
+          </>
         }
       >
         <Reveal as="p" className="about__text">
-          Every voyage you complete and enemy you defeat earns you gold and fame. Fame alone will
-          level up your ship's base stats over time, and gold is what you'll need to purchase new
-          voyages and cosmetics. But if you want to really upgrade your ship, you'll need resources
-          to craft perks, powerful abilities that will turn the tide in battle. Gathering enough
-          resources to craft perks is no easy task, but the rewards are well worth it.
+          Every voyage you complete and battle you win earns you gold and fame. Fame levels up your
+          ship, and gold buys new voyages and cosmetics. But to truly upgrade your ship, you'll need
+          to gather resources and <span className="about__emphasis">craft perks</span>: powerful
+          abilities that can turn the tide of battle. Resources aren't easy to come by, but the
+          rewards are worth it.
         </Reveal>
 
         <GameplayShot
@@ -211,17 +220,16 @@ export default function Gameplay() {
         />
 
         <Reveal as="p" className="about__text" delay={100}>
-          Every perk is split into one of two types: passive perks, which grant a permanent bonus to
-          your ship while equipped, and active perks, which grant a powerful ability that you can
-          use for a limited time, before they need to recharge. As you level up your ship, you'll
-          unlock more perk slots to stack them together and build a ship that fights the way you
-          want it to.
+          Perks come in two types.{' '}
+          <span className="about__emphasis about__emphasis--passive">Passive perks</span> give your
+          ship a permanent bonus while equipped, and{' '}
+          <span className="about__emphasis">active perks</span> give you a powerful ability that
+          needs to recharge after use. Level up your ship to unlock more perk slots, then mix and
+          match to build a ship that fights the way you want.
         </Reveal>
 
         <Reveal as="p" className="about__text" delay={200}>
-          Not to spoil the fun, but here are a few of the perks you'll be able to craft and equip to
-          your ship. There are many more to discover, and you'll need to experiment with different
-          combinations to find the ones that work best for you.
+          Here's a taste of what you can craft.
         </Reveal>
       </About>
 

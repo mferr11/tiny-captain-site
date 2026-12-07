@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
 import Divider from './Divider'
+import Footnote from './Footnote'
 import './TagRow.css'
 
 type Tag = {
@@ -10,10 +11,9 @@ type Tag = {
   // Extra dot points, greyed out, for things only in the full game.
   fullGamePoints?: string[]
   accent?: string
-  kind?: 'active' | 'passive'
 }
 
-type TagRowVariant = 'feature' | 'list' | 'marquee'
+type TagRowVariant = 'feature' | 'list'
 
 type TagRowProps = {
   tags: Tag[]
@@ -87,43 +87,6 @@ export default function TagRow({
         ))}
       </ul>
     )
-  } else if (variant === 'marquee') {
-    // The track holds the tags twice so the scroll can loop seamlessly. The second
-    // copy is hidden from screen readers, and from everyone under reduced motion,
-    // where the track stops scrolling and wraps into a static grid instead.
-    const looped = [...tags, ...tags]
-    list = (
-      <div
-        className="tag-marquee"
-        role="region"
-        tabIndex={0}
-        aria-label="Scrolling list, focus to pause"
-      >
-        <ul
-          className="tag-marquee__track"
-          style={{ '--tag-marquee-count': tags.length } as CSSProperties}
-        >
-          {looped.map((tag, index) => {
-            const isClone = index >= tags.length
-            return (
-              <li
-                className={`tag-marquee__card${isClone ? ' tag-marquee__card--clone' : ''}`}
-                key={`${tag.label}-${index}`}
-                aria-hidden={isClone || undefined}
-              >
-                {tag.kind && (
-                  <span className={`tag-marquee__kind tag-marquee__kind--${tag.kind}`}>
-                    {tag.kind}
-                  </span>
-                )}
-                <span className="tag-marquee__label">{tag.label}</span>
-                {tag.detail && <span className="tag-marquee__detail">{tag.detail}</span>}
-              </li>
-            )
-          })}
-        </ul>
-      </div>
-    )
   } else {
     list = (
       <ul className="tag-row tag-row--list">
@@ -144,7 +107,7 @@ export default function TagRow({
   return (
     <>
       {list}
-      {footnote && <p className="tag-row__footnote">{footnote}</p>}
+      {footnote && <Footnote>{footnote}</Footnote>}
     </>
   )
 }

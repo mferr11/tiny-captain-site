@@ -85,6 +85,12 @@
   font-weight: 700;
 }
 
+/* The blue of the Passive perk tag, lightened: the tag's own blue is too dark
+   to read as text on the page background. */
+.about__emphasis--passive {
+  color: #6f9be0;
+}
+
 .about__link {
   color: var(--color-gold);
   font-weight: 700;
