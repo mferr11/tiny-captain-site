@@ -77,15 +77,15 @@ export default function Header() {
               </NavLink>
             ))}
             <ExternalLink
-              className="site-header__link site-header__link--wishlist"
-              href={steamUrl('header-nav')}
+              className="site-header__link site-header__link--demo"
+              href={steamUrl('header-nav-demo')}
             >
-              Wishlist on Steam
+              Play the Free Demo
             </ExternalLink>
           </nav>
         </div>
-        <ExternalLink className="site-header__wishlist" href={steamUrl('header-button')}>
-          Wishlist
+        <ExternalLink className="site-header__demo" href={steamUrl('header-button-demo')}>
+          Play the Demo
         </ExternalLink>
         <button
           ref={toggleRef}

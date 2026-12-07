@@ -13,6 +13,8 @@ type PageHeroProps = {
   back?: { to: string; label: string }
   // Less height and padding, for hub pages whose content should show above the fold.
   compact?: boolean
+  // Buttons under the text.
+  actions?: ReactNode
   children: ReactNode
 }
 
@@ -25,6 +27,7 @@ export default function PageHero({
   imagePosition = 'center',
   back,
   compact = false,
+  actions,
   children,
 }: PageHeroProps) {
   return (
@@ -47,6 +50,7 @@ export default function PageHero({
         <p className="page-hero__eyebrow">{eyebrow}</p>
         <h1 className="page-hero__title">{title}</h1>
         <p className="page-hero__text">{children}</p>
+        {actions && <div className="btn-row page-hero__actions">{actions}</div>}
       </div>
     </section>
   )

@@ -23,12 +23,17 @@ export default function Cta() {
       <div className="cta__inner">
         <h2 className="cta__heading">Set Sail Today</h2>
         <p className="cta__text">
-          Wishlist Tiny Captain now and be the first to know when you can take the helm of your own
-          tiny ship.
+          The free demo is out now on Steam. Take the helm of your own tiny ship today, and wishlist
+          Tiny Captain to be the first to know when the full game sets sail.
         </p>
-        <ExternalLink className="btn-gold btn-gold--large" href={steamUrl(`cta-${page}`)}>
-          Wishlist on Steam
-        </ExternalLink>
+        <div className="btn-row cta__actions">
+          <ExternalLink className="btn-gold btn-gold--large" href={steamUrl(`cta-${page}`)}>
+            Wishlist on Steam
+          </ExternalLink>
+          <ExternalLink className="btn-outline btn-gold--large" href={steamUrl(`cta-${page}-demo`)}>
+            Play the Free Demo
+          </ExternalLink>
+        </div>
       </div>
     </section>
   )

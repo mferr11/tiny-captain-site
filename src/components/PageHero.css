@@ -73,6 +73,11 @@
   margin: 0 0 24px;
 }
 
+.page-hero__actions {
+  justify-content: center;
+  margin-top: 32px;
+}
+
 .page-hero__text {
   font-family: 'Josefin Sans', sans-serif;
   font-size: 1.3rem;

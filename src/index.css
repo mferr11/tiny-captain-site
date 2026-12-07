@@ -94,8 +94,48 @@ a {
   padding: 20px 40px;
 }
 
+/* The secondary partner to .btn-gold: the same shape, outlined. The padding is
+   the gold button's less its border, so the two match in size side by side. */
+.btn-outline {
+  display: inline-block;
+  font-family: 'Plumpfull', sans-serif;
+  font-weight: 550;
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-gold);
+  background: rgba(var(--color-bg-rgb), 0.35);
+  border: 3px solid var(--color-gold);
+  border-radius: 999px;
+  padding: 15px 29px;
+  transition:
+    background 0.25s ease-in-out,
+    color 0.25s ease-in-out,
+    scale 0.25s ease-in-out;
+}
+
+.btn-outline:hover {
+  background: var(--color-gold);
+  color: var(--color-bg);
+  scale: 1.05;
+}
+
+.btn-outline.btn-gold--large {
+  padding: 17px 37px;
+}
+
+/* A row of buttons that wraps onto a second line on narrow screens. */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
 @media (hover: none) {
-  .btn-gold:hover {
+  .btn-gold:hover,
+  .btn-outline:hover {
     scale: none;
   }
 }
@@ -109,5 +149,14 @@ a {
   .btn-gold--large {
     font-size: 1.1rem;
     padding: 18px 32px;
+  }
+
+  .btn-outline {
+    font-size: 1rem;
+    padding: 13px 25px;
+  }
+
+  .btn-outline.btn-gold--large {
+    padding: 15px 29px;
   }
 }

@@ -64,7 +64,7 @@
   opacity: 1;
 }
 
-.site-header__wishlist {
+.site-header__demo {
   font-family: 'Plumpfull', sans-serif;
   font-weight: 550;
   font-size: 1.05rem;
@@ -82,13 +82,13 @@
     scale 0.25s ease-in-out;
 }
 
-.site-header__wishlist:hover {
+.site-header__demo:hover {
   background: var(--color-gold);
   color: var(--color-bg);
   scale: 1.05;
 }
 
-.site-header__link--wishlist,
+.site-header__link--demo,
 .site-header__toggle {
   display: none;
 }
@@ -102,7 +102,7 @@
     font-size: 1.5rem;
   }
 
-  .site-header__wishlist {
+  .site-header__demo {
     display: none;
   }
 
@@ -181,7 +181,7 @@
     transform: none;
   }
 
-  .site-header__link--wishlist {
+  .site-header__link--demo {
     display: block;
     color: var(--color-gold);
   }

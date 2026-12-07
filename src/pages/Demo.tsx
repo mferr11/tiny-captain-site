@@ -2,10 +2,12 @@ import { Link } from 'react-router-dom'
 import { ICONS, SCREENSHOTS } from '../assets'
 import About from '../components/About'
 import Cta from '../components/Cta'
+import ExternalLink from '../components/ExternalLink'
 import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
 import Showcase from '../components/Showcase'
 import TagRow from '../components/TagRow'
+import { steamUrl } from '../constants'
 
 const DEMO_CONTENTS = [
   {
@@ -43,20 +45,26 @@ export default function Demo() {
     <>
       <PageHero
         eyebrow="The Demo"
-        title="Your First Voyage Is Almost Here"
+        title="Your First Voyage Awaits"
         image={SCREENSHOTS.lostMerchant}
         imagePosition="center 60%"
+        actions={
+          <>
+            <ExternalLink className="btn-gold" href={steamUrl('demo-hero')}>
+              Play the Free Demo
+            </ExternalLink>
+          </>
+        }
       >
-        The Tiny Captain demo is on its way. Soon you'll be able to take the helm of your own tiny
-        ship, trade cannon fire on the open sea, and get a first taste of the adventure ahead.
-        Wishlist on Steam and you'll be the first to know when it's ready to play.
+        The Tiny Captain demo is out now! Take the helm of your own tiny ship, trade cannon fire on
+        the open sea, and get a first taste of the adventure ahead. It's free to play on Steam.
       </PageHero>
 
       <Showcase
         image={SCREENSHOTS.sunkenBattlefield}
         alt="A tiny ship sailing past a smoking wreck as glowing ghost ships close in"
-        topCaption="Your maiden voyage"
-        bottomCaption="is just over the horizon"
+        topCaption="Get ready to embark"
+        bottomCaption="on your maiden voyage"
         topTilt="left"
         bottomTilt="right"
         imagePosition="center 30%"

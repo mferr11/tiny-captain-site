@@ -86,14 +86,14 @@ const GROUPS: QuestionGroup[] = [
     rightImage: ICONS.scroll,
     questions: [
       {
-        question: 'When is the demo coming out?',
+        question: 'Where can I play the demo?',
         answer: (
           <>
-            Soon! There's no date to share just yet. Wishlist Tiny Captain on{' '}
+            The demo is out now, and it's free! Download it from the Tiny Captain page on{' '}
             <ExternalLink className="about__link" href={steamUrl('faq-demo')}>
               Steam
-            </ExternalLink>{' '}
-            and you'll be the first to know when it's ready to play.
+            </ExternalLink>
+            .
           </>
         ),
       },
@@ -192,8 +192,8 @@ const GROUPS: QuestionGroup[] = [
             <ExternalLink className="about__link" href={steamUrl('faq-support')}>
               wishlist it on Steam
             </ExternalLink>
-            . Wishlists help the game get seen, and you'll hear about the demo and release the
-            moment they land. Telling a friend or two doesn't hurt either!
+            . Wishlists help the game get seen, and you'll hear about the full release the moment it
+            lands. Telling a friend or two doesn't hurt either!
           </>
         ),
       },
