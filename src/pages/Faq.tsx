@@ -159,7 +159,7 @@ const GROUPS: QuestionGroup[] = [
         question: 'What are the minimum system requirements?',
         answer: (
           <>
-            Windows 10, an Intel i5 quad-core at 2.7 GHz, 8 GB of RAM, a GTX 660 or RX 460, and 4 GB
+            Windows 10, an Intel i5 quad-core at 2.7 GHz, 8 GB of RAM, a GTX 660 or RX 460, and 1 GB
             of storage. These are also listed on the{' '}
             <Link className="about__link" to="/demo">
               Demo

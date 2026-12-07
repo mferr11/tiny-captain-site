@@ -32,7 +32,7 @@ const SYSTEM_REQUIREMENTS = [
   { label: 'CPU', detail: 'Intel i5 Quad-Core, 2.7 GHz' },
   { label: 'Memory', detail: '8 GB RAM' },
   { label: 'GPU', detail: 'GTX 660 / RX 460' },
-  { label: 'Storage', detail: '4 GB available space' },
+  { label: 'Storage', detail: '1 GB available space' },
   {
     label: 'Controller',
     detail: 'Not supported in the demo (planned for full release)',

@@ -25,7 +25,7 @@ const REPORT_TYPES: Record<
   feedback: {
     label: 'Feedback',
     summary: "What's on your mind?",
-    summaryExample: 'e.g. I loved the escort voyages',
+    summaryExample: 'e.g. I had an idea for how to improve bounty voyages',
     details: 'Tell me as much or as little as you like.',
     needsEmail: false,
   },
