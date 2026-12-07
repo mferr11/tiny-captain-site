@@ -1,0 +1,105 @@
+/* Sits close under the compact hero, so all three cards fit on screen. */
+.support-section.about {
+  margin-top: 24px;
+}
+
+/* Three cards across, dropping to one column on narrow screens. Styled like the
+   feature cards in TagRow.css. */
+.support-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.support-cards > li {
+  display: flex;
+}
+
+.support-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 24px 24px 22px;
+  border: 3px solid rgba(var(--color-gold-rgb), 0.35);
+  border-radius: 16px;
+  background: linear-gradient(
+    180deg,
+    rgba(var(--color-bg-super-deep-rgb), 0.4),
+    rgba(var(--color-bg-super-deep-rgb), 0.15)
+  );
+  text-align: center;
+  text-decoration: none;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.support-card:hover {
+  transform: scale(1.025) translateY(-5px);
+  border-color: rgba(var(--color-gold-rgb), 0.6);
+  background-color: rgba(var(--color-gold-rgb), 0.08);
+}
+
+.support-card__icon {
+  width: 52px;
+  height: 52px;
+  background-color: var(--color-gold);
+  -webkit-mask: var(--icon-src) center / contain no-repeat;
+  mask: var(--icon-src) center / contain no-repeat;
+}
+
+.support-card__label {
+  font-weight: 550;
+  font-size: 1.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+/* Grows so the actions line up along the bottom of the row. */
+.support-card__detail {
+  flex-grow: 1;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.support-card__email {
+  color: var(--color-text);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.support-card__action {
+  margin-top: 8px;
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--color-gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (hover: none) {
+  .support-card:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .support-card {
+    transition: none;
+  }
+
+  .support-card:hover {
+    transform: none;
+  }
+}

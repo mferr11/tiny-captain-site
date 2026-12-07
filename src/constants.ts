@@ -22,4 +22,6 @@ export const NAV_LINKS = [
   { to: '/story', label: 'Story' },
   { to: '/gameplay', label: 'Gameplay' },
   { to: '/demo', label: 'Demo' },
+  // Also shown as active on the pages the Support hub links to.
+  { to: '/support', label: 'Support', activePaths: ['/faq', '/known-issues'] },
 ] as const

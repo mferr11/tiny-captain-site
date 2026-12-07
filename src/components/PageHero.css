@@ -38,6 +38,21 @@
   text-align: center;
 }
 
+.page-hero__back {
+  display: inline-block;
+  margin-bottom: 20px;
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.page-hero__back:hover {
+  color: var(--color-gold);
+}
+
 .page-hero__eyebrow {
   font-weight: 550;
   font-size: 1.5rem;
@@ -66,9 +81,21 @@
   margin: 0;
 }
 
+.page-hero--compact {
+  min-height: 0;
+}
+
+.page-hero--compact .page-hero__inner {
+  padding: 72px 40px 16px;
+}
+
 @media (max-width: 640px) {
   .page-hero__inner {
     padding: 80px 20px 60px;
+  }
+
+  .page-hero--compact .page-hero__inner {
+    padding: 56px 20px 8px;
   }
 
   .page-hero__eyebrow {

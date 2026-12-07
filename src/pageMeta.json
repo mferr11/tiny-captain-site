@@ -16,6 +16,18 @@
     "/demo": {
       "title": "The Demo | Tiny Captain",
       "description": "The Tiny Captain demo is coming soon. See what you'll be able to play, check the system requirements, and wishlist on Steam to know the moment it lands."
+    },
+    "/support": {
+      "title": "Support | Tiny Captain",
+      "description": "Get help with Tiny Captain: browse the FAQ, check the current known issues, or report a bug."
+    },
+    "/faq": {
+      "title": "FAQ | Tiny Captain",
+      "description": "Answers to common questions about Tiny Captain: the demo, platforms, system requirements, controller support, and how to get in touch."
+    },
+    "/known-issues": {
+      "title": "Known Issues | Tiny Captain",
+      "description": "Bugs and problems in Tiny Captain that are already known, and the status of each fix."
     }
   },
   "notFound": {

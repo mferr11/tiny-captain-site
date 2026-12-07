@@ -7,6 +7,11 @@ import './Header.css'
 // Matches the breakpoint in Header.css where the nav collapses into the menu.
 const MOBILE_MENU_QUERY = '(max-width: 768px)'
 
+function isActivePath(link: (typeof NAV_LINKS)[number], pathname: string) {
+  const path = pathname.replace(/\/+$/, '')
+  return 'activePaths' in link && (link.activePaths as readonly string[]).includes(path)
+}
+
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const { pathname } = useLocation()
@@ -63,7 +68,9 @@ export default function Header() {
                 key={link.to}
                 to={link.to}
                 className={({ isActive }) =>
-                  isActive ? 'site-header__link site-header__link--active' : 'site-header__link'
+                  isActive || isActivePath(link, pathname)
+                    ? 'site-header__link site-header__link--active'
+                    : 'site-header__link'
                 }
               >
                 {link.label}
