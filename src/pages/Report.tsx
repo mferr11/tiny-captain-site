@@ -5,7 +5,6 @@ import About from '../components/About'
 import PageHero from '../components/PageHero'
 import { SUPPORT_EMAIL, WEB3FORMS_ACCESS_KEY } from '../constants'
 import './Report.css'
-import Divider from '../components/Divider'
 
 type ReportType = 'bug' | 'feedback' | 'question'
 type Status = 'idle' | 'sending' | 'sent' | 'error'

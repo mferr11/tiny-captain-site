@@ -73,7 +73,7 @@ const GROUPS: QuestionGroup[] = [
             it to be on the cheaper side.
           </>
         ),
-      },      
+      },
       {
         question: 'Who is making Tiny Captain?',
         answer: <>Just me! I'm Mitchell Ferreira, and I'm developing Tiny Captain solo.</>,
