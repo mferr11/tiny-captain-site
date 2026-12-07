@@ -19,7 +19,7 @@ type KnownIssue = {
 }
 
 const STATUS: Record<IssueStatus, { label: string; accent: string }> = {
-  investigating: { label: 'Investigating', accent: '#d97b2e' },
+  investigating: { label: 'Investigating', accent: '#c1443a' },
   'fix-coming': { label: 'Fix Coming Next Update', accent: '#3d7bc4' },
   fixed: { label: 'Fixed', accent: '#4f9e5a' },
 }
