@@ -40,7 +40,7 @@ const KNOWN_ISSUES: KnownIssue[] = [
   {
     title: 'Framerate Dependent Sinking Animations',
     description:
-      'Sinking animations are affected by the game\'s framerate, leading to inconsistent behavior.',
+      "Sinking animations are affected by the game's framerate, leading to inconsistent behavior.",
     status: 'fix-coming',
   },
 ]
