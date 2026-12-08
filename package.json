@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "images": "node scripts/convert-images.mjs"
+    "images": "node scripts/convert-images.mjs",
+    "prepare": "husky"
   },
   "dependencies": {
     "@fontsource/josefin-sans": "^5.3.0",
@@ -28,10 +29,15 @@
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.5.7",
     "globals": "^17.12.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0",
     "prettier": "^3.9.9",
     "sharp": "^0.35.6",
     "typescript": "^5.6.3",
     "typescript-eslint": "^8.70.1",
     "vite": "^5.4.9"
+  },
+  "lint-staged": {
+    "*": "prettier --write --ignore-unknown"
   }
 }
