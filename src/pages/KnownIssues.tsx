@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import { Fragment, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { ICONS, SCREENSHOTS } from '../assets'
 import About from '../components/About'
@@ -41,7 +41,7 @@ const KNOWN_ISSUES: KnownIssue[] = [
     title: 'UI Hover-Based Opacity Issues',
     description:
       'The mouse position detection in order to hide UI elements is not working correctly on some resolutions, causing the UI the dissapear when it should be visible, and vice versa.',
-    status: 'investigating',
+    status: 'fix-coming',
   },
   {
     title: 'Framerate Dependent Sinking Animations',
@@ -62,6 +62,13 @@ const KNOWN_ISSUES: KnownIssue[] = [
     status: 'fix-coming',
   },
 ]
+
+// Issues are shown grouped by status, in this order, with a divider between groups.
+const STATUS_ORDER: IssueStatus[] = ['investigating', 'fix-coming', 'fixed']
+
+const SORTED_ISSUES = [...KNOWN_ISSUES].sort(
+  (a, b) => STATUS_ORDER.indexOf(a.status) - STATUS_ORDER.indexOf(b.status),
+)
 
 export default function KnownIssues() {
   return (
@@ -92,27 +99,35 @@ export default function KnownIssues() {
 
         {KNOWN_ISSUES.length > 0 ? (
           <ul className="known-issues">
-            {KNOWN_ISSUES.map((issue, index) => {
+            {SORTED_ISSUES.map((issue, index) => {
               const status = STATUS[issue.status]
+              const startsNewGroup = index > 0 && SORTED_ISSUES[index - 1].status !== issue.status
               return (
-                <Reveal as="li" key={issue.title} delay={index * 100}>
-                  <article
-                    className="known-issue"
-                    style={{ '--issue-accent': status.accent } as CSSProperties}
-                  >
-                    <div className="known-issue__header">
-                      <h3 className="known-issue__title">{issue.title}</h3>
-                      <span className="known-issue__status">{status.label}</span>
-                    </div>
-                    <p className="known-issue__text">{issue.description}</p>
-                    {issue.workaround && (
-                      <p className="known-issue__text known-issue__workaround">
-                        <span className="known-issue__workaround-label">Workaround: </span>
-                        {issue.workaround}
-                      </p>
-                    )}
-                  </article>
-                </Reveal>
+                <Fragment key={issue.title}>
+                  {startsNewGroup && (
+                    <li className="known-issues__divider" aria-hidden="true">
+                      <Divider size="small" />
+                    </li>
+                  )}
+                  <Reveal as="li" delay={index * 100}>
+                    <article
+                      className="known-issue"
+                      style={{ '--issue-accent': status.accent } as CSSProperties}
+                    >
+                      <div className="known-issue__header">
+                        <h3 className="known-issue__title">{issue.title}</h3>
+                        <span className="known-issue__status">{status.label}</span>
+                      </div>
+                      <p className="known-issue__text">{issue.description}</p>
+                      {issue.workaround && (
+                        <p className="known-issue__text known-issue__workaround">
+                          <span className="known-issue__workaround-label">Workaround: </span>
+                          {issue.workaround}
+                        </p>
+                      )}
+                    </article>
+                  </Reveal>
+                </Fragment>
               )
             })}
           </ul>

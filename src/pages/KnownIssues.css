@@ -14,6 +14,12 @@
   text-align: left;
 }
 
+/* The small skull divider between status groups. The list's 16px gap already
+   sits on each side, so this only adds a little extra breathing room. */
+.known-issues__divider {
+  padding: 12px 0;
+}
+
 /* Bordered in the colour of its status, like the accent cards in TagRow.css. */
 .known-issue {
   padding: 20px 24px;
