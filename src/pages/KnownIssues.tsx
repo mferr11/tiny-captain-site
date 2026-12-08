@@ -43,6 +43,12 @@ const KNOWN_ISSUES: KnownIssue[] = [
       "Sinking animations are affected by the game's framerate, leading to inconsistent behavior.",
     status: 'fix-coming',
   },
+  {
+    title: 'Cancelling Perks Early Restarts the Cooldown',
+    description:
+      "When cancelling a channeled perk (i.e. perks that are active for a duration such as Triple Gun) before the cooldown naturally ends, the cooldown timer will restart when the cooldown's original duration is reached.",
+    status: 'fix-coming',
+  },
 ]
 
 export default function KnownIssues() {
