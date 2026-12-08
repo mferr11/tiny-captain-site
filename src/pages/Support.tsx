@@ -15,6 +15,8 @@ type SupportCard = {
   to?: string
   href?: string
   action: string
+  // Spans the whole row under the others, laid out side to side.
+  wide?: boolean
 }
 
 const CARDS: SupportCard[] = [
@@ -36,15 +38,27 @@ const CARDS: SupportCard[] = [
     label: 'Bug Reports and Feedback',
     detail: (
       <>
-        Found a bug, have some feedback, or a question? Send it straight to me, right here on the
-        site.
+        Found a bug, have some feedback, or want to ask a question? Send it straight to me, right
+        here on the site.
       </>
     ),
     icon: ICONS.map,
     to: '/report',
     action: 'Send a message',
   },
+  {
+    label: 'Release Notes',
+    detail: "See what's new in Tiny Captain and every past update.",
+    icon: ICONS.compass,
+    to: '/release-notes',
+    action: 'Read the release notes',
+    wide: true,
+  },
 ]
+
+function cardClass(card: SupportCard) {
+  return card.wide ? 'support-card support-card--wide' : 'support-card'
+}
 
 function SupportCardBody({ card }: { card: SupportCard }) {
   return (
@@ -54,8 +68,10 @@ function SupportCardBody({ card }: { card: SupportCard }) {
         style={{ '--icon-src': `url("${card.icon}")` } as CSSProperties}
         aria-hidden="true"
       />
-      <span className="support-card__label">{card.label}</span>
-      <span className="support-card__detail">{card.detail}</span>
+      <span className="support-card__text">
+        <span className="support-card__label">{card.label}</span>
+        <span className="support-card__detail">{card.detail}</span>
+      </span>
       <span className="support-card__action">
         {card.action}
         <span aria-hidden="true"> →</span>
@@ -74,26 +90,33 @@ export default function Support() {
         imagePosition="center 40%"
         compact
       >
-        Whether you've got a question, hit a bug, or just want to share some feedback, this is the
-        place to start.
+        Whether you've got a question, hit a bug, want to see what's changed, or just want to share
+        some feedback, this is the place to start.
       </PageHero>
 
       <About heading="How Can I Help?" className="support-section">
-        <ul className="support-cards">
+        {/* One reveal for the whole set, so the wide card below the row appears with
+            the others rather than waiting to be scrolled to. Each card still
+            staggers in by its --card-index (Support.css). */}
+        <Reveal as="ul" className="support-cards">
           {CARDS.map((card, index) => (
-            <Reveal as="li" key={card.label} delay={index * 100}>
+            <li
+              key={card.label}
+              className={card.wide ? 'support-cards__wide' : undefined}
+              style={{ '--card-index': index } as CSSProperties}
+            >
               {card.to ? (
-                <Link className="support-card" to={card.to}>
+                <Link className={cardClass(card)} to={card.to}>
                   <SupportCardBody card={card} />
                 </Link>
               ) : (
-                <a className="support-card" href={card.href}>
+                <a className={cardClass(card)} href={card.href}>
                   <SupportCardBody card={card} />
                 </a>
               )}
-            </Reveal>
+            </li>
           ))}
-        </ul>
+        </Reveal>
       </About>
 
       <Cta />
