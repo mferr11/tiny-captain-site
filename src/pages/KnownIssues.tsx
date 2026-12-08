@@ -39,8 +39,7 @@ const KNOWN_ISSUES: KnownIssue[] = [
   },
   {
     title: 'Last Stand Effect Always Active',
-    description:
-      'The Last Stand perk effect is always active, regardless of the player\'s health.',
+    description: "The Last Stand perk effect is always active, regardless of the player's health.",
     status: 'fix-coming',
   },
 ]
