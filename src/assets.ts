@@ -1,10 +1,6 @@
-// Every image, icon, and video the site uses lives in src/assets and is imported
+// Every image and icon the site uses lives in src/assets and is imported
 // through here, so Vite fingerprints the files for cache-busting and a missing
 // file fails loudly instead of rendering a broken image.
-
-import heroMp4 from './assets/videos/hero.mp4'
-import heroMobileMp4 from './assets/videos/hero-720.mp4'
-import heroPoster from './assets/images/hero-poster.webp'
 
 const imageUrls = import.meta.glob<string>('./assets/images/*.webp', {
   eager: true,
@@ -77,8 +73,15 @@ export const ICONS = {
   yen: icon('yen'),
 }
 
-export const HERO_VIDEO = {
-  mp4: heroMp4,
-  mobileMp4: heroMobileMp4,
-  poster: heroPoster,
-}
+// The home page hero cycles through these. Only screenshots without game UI,
+// since the title and buttons sit on top. The first shows before the page's
+// script runs, so it should be the strongest.
+export const HERO_SLIDES: Screenshot[] = [
+  SCREENSHOTS.whirlpool,
+  SCREENSHOTS.coralReef,
+  SCREENSHOTS.kelpForest,
+  SCREENSHOTS.sunkenBattlefield,
+  SCREENSHOTS.sunriseShipwreck,
+  SCREENSHOTS.compassWreckFight,
+  SCREENSHOTS.ghostBrazier,
+]

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { HERO_VIDEO, ICONS, SCREENSHOTS } from '../assets'
+import { HERO_SLIDES, ICONS, SCREENSHOTS } from '../assets'
 import About from '../components/About'
 import Carousel from '../components/Carousel'
 import Cta from '../components/Cta'
@@ -90,33 +90,70 @@ function AnimatedEyebrow() {
   )
 }
 
-function HeroVideo() {
-  const videoRef = useRef<HTMLVideoElement>(null)
-  const prefersReducedMotion = usePrefersReducedMotion()
+// How long each hero slide shows before the next fades in. Keep in step with the
+// pan animation's length in Home.css (this plus the fade).
+const HERO_SLIDE_MS = 7000
 
-  // Started from here rather than with autoPlay, which would start it before the
-  // page hydrates, when the reduced motion setting isn't known yet.
+// Loads a slide's image the same way its <img> will (same srcset and sizes), so
+// the browser picks the same file and the <img> finds it already cached.
+function preloadSlide(slide: (typeof HERO_SLIDES)[number]) {
+  const img = new Image()
+  img.sizes = '100vw'
+  img.srcset = slide.srcSet
+  img.src = slide.src
+  return img.decode()
+}
+
+function HeroSlideshow() {
+  const prefersReducedMotion = usePrefersReducedMotion()
+  const [{ index, previous }, setSlide] = useState({ index: 0, previous: -1 })
+  // Only the first slide is in the initial markup. Each later one is added once
+  // it has downloaded, so the page doesn't fetch every image up front.
+  const [mounted, setMounted] = useState(1)
+
   useEffect(() => {
-    const video = videoRef.current
-    if (!video) return
-    if (prefersReducedMotion) video.pause()
-    else video.play().catch(() => {})
-  }, [prefersReducedMotion])
+    if (prefersReducedMotion || HERO_SLIDES.length < 2) return
+    let cancelled = false
+    const next = (index + 1) % HERO_SLIDES.length
+    let timer = 0
+    const shown = new Promise<void>((resolve) => {
+      timer = window.setTimeout(resolve, HERO_SLIDE_MS)
+    })
+    const loaded = preloadSlide(HERO_SLIDES[next]).then(() => {
+      if (!cancelled) setMounted((count) => Math.max(count, next + 1))
+    })
+    // Waits for both, so a slow connection holds the current slide rather than
+    // fading to a blank one. If the image fails, the current slide stays.
+    Promise.all([shown, loaded])
+      .then(() => {
+        if (!cancelled) setSlide({ index: next, previous: index })
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+      window.clearTimeout(timer)
+    }
+  }, [index, prefersReducedMotion])
 
   return (
-    <video
-      ref={videoRef}
-      className="hero__video"
-      poster={HERO_VIDEO.poster}
-      loop
-      muted
-      playsInline
-      preload="metadata"
-      aria-hidden="true"
-    >
-      <source src={HERO_VIDEO.mobileMp4} type="video/mp4" media="(max-width: 640px)" />
-      <source src={HERO_VIDEO.mp4} type="video/mp4" />
-    </video>
+    <div className="hero__slides" aria-hidden="true">
+      {HERO_SLIDES.slice(0, mounted).map((slide, i) => {
+        const state = i === index ? 'active' : i === previous ? 'previous' : 'hidden'
+        return (
+          <img
+            key={slide.src}
+            className={`hero__slide hero__slide--${state} hero__slide--pan-${i % 2 ? 'b' : 'a'}`}
+            src={slide.src}
+            srcSet={slide.srcSet}
+            sizes="100vw"
+            alt=""
+            decoding="async"
+            // Lowercase, as React 18 doesn't know the fetchPriority prop.
+            {...(i === 0 && { fetchpriority: 'high' })}
+          />
+        )
+      })}
+    </div>
   )
 }
 
@@ -124,7 +161,7 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <HeroVideo />
+        <HeroSlideshow />
         <div className="hero__overlay" />
         <div className="hero__inner">
           <p className="hero__eyebrow">

@@ -12,7 +12,7 @@ const IMAGES_DIR = fileURLToPath(new URL('../src/assets/images/', import.meta.ur
 const QUALITY = 82
 const SMALL_WIDTH = 960
 // Images that aren't screenshots, so don't need a small copy.
-const NO_SMALL_COPY = ['hero-poster']
+const NO_SMALL_COPY = []
 
 const pngs = readdirSync(IMAGES_DIR).filter((file) => file.endsWith('.png'))
 if (pngs.length === 0) console.log('convert-images: no PNGs to convert')
