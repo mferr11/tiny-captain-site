@@ -24,6 +24,7 @@
     rgba(var(--color-bg-super-deep-rgb), 0.4),
     rgba(var(--color-bg-super-deep-rgb), 0.15)
   );
+  background-color: color-mix(in srgb, var(--issue-accent) 12%, transparent);
   transition:
     transform 0.25s ease,
     border-color 0.25s ease,

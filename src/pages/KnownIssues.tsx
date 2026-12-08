@@ -32,7 +32,7 @@ const LAST_UPDATED = '8 December 2026'
 
 const KNOWN_ISSUES: KnownIssue[] = [
   {
-    title: 'Upside-Down Ships',
+    title: 'Physics Issues After Being Hit by a Cannonball',
     description:
       'After being shot by a cannonball, ships can sometimes recieve larger than intended physics impulses and flip upside down, becoming stuck.',
     status: 'investigating',
@@ -47,6 +47,12 @@ const KNOWN_ISSUES: KnownIssue[] = [
     title: 'Cancelling Perks Early Restarts the Cooldown',
     description:
       "When cancelling a channeled perk (i.e. perks that are active for a duration such as Triple Gun) before the cooldown naturally ends, the cooldown timer will restart when the cooldown's original duration is reached.",
+    status: 'fix-coming',
+  },
+  {
+    title: "Perk Crafting Recipes Don't Display Correctly",
+    description:
+      "Clicking on a perk in the crafting menu displays a message that the perk hasn't been discovered, even if the player has already unlocked it.",
     status: 'fix-coming',
   },
 ]
@@ -70,7 +76,9 @@ export default function KnownIssues() {
         heading="Current Issues"
         className="about--after-hero"
         leftImage={ICONS.skull}
-        rightImage={ICONS.explosion}
+        leftShift="top"
+        rightImage={ICONS.barrel}
+        rightShift="bottom"
       >
         <Reveal as="p" className="about__text known-issues__updated">
           Last updated {LAST_UPDATED}
