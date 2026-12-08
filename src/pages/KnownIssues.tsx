@@ -41,7 +41,7 @@ const KNOWN_ISSUES: KnownIssue[] = [
     title: 'Hold to Interact time can accrue without a valid interaction target',
     description:
       'If you hold the interact button while not looking at a valid interaction target, the time can accrue and cause an interaction to trigger when you look at a valid target, without needing to hold the interact button for the full interact duration.',
-    status: 'investigating',
+    status: 'fix-coming',
   },
   {
     title: 'Last Stand Effect Always Active',
