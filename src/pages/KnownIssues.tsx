@@ -37,30 +37,6 @@ const KNOWN_ISSUES: KnownIssue[] = [
       'After being shot by a cannonball, ships can sometimes recieve larger than intended physics impulses and flip upside down, becoming stuck.',
     status: 'investigating',
   },
-  {
-    title: 'UI Hover-Based Opacity Issues',
-    description:
-      'The mouse position detection in order to hide UI elements is not working correctly on some resolutions, causing the UI the dissapear when it should be visible, and vice versa.',
-    status: 'fix-coming',
-  },
-  {
-    title: 'Framerate Dependent Sinking Animations',
-    description:
-      "Sinking animations are affected by the game's framerate, leading to inconsistent behavior.",
-    status: 'fix-coming',
-  },
-  {
-    title: 'Cancelling Perks Early Restarts the Cooldown',
-    description:
-      "When cancelling a channeled perk (i.e. perks that are active for a duration such as Triple Gun) before the cooldown naturally ends, the cooldown timer will restart when the cooldown's original duration is reached.",
-    status: 'fix-coming',
-  },
-  {
-    title: "Perk Crafting Recipes Don't Display Correctly",
-    description:
-      "Clicking on a perk in the crafting menu displays a message that the perk hasn't been discovered, even if the player has already unlocked it.",
-    status: 'fix-coming',
-  },
 ]
 
 // Issues are shown grouped by status, in this order, with a divider between groups.
@@ -81,8 +57,8 @@ export default function KnownIssues() {
         back={{ to: '/support', label: 'Back to Support' }}
         compact
       >
-        Tiny Captain is still being built, and not every plank is nailed down yet. These are the
-        bugs I already know about and where each fix is at.
+        Tiny Captain is still being built, and not every ship is sea-worthy just yet. These are the
+        bugs I already know about and what's being done to fix them.
       </PageHero>
 
       <About
@@ -98,18 +74,22 @@ export default function KnownIssues() {
         </Reveal>
 
         {KNOWN_ISSUES.length > 0 ? (
-          <ul className="known-issues">
+          // One reveal for the whole list, so every issue appears together rather
+          // than each waiting to be scrolled to. They still stagger in by their
+          // --issue-index (KnownIssues.css).
+          <Reveal as="ul" className="known-issues">
             {SORTED_ISSUES.map((issue, index) => {
               const status = STATUS[issue.status]
               const startsNewGroup = index > 0 && SORTED_ISSUES[index - 1].status !== issue.status
+              const indexStyle = { '--issue-index': index } as CSSProperties
               return (
                 <Fragment key={issue.title}>
                   {startsNewGroup && (
-                    <li className="known-issues__divider" aria-hidden="true">
+                    <li className="known-issues__divider" aria-hidden="true" style={indexStyle}>
                       <Divider size="small" />
                     </li>
                   )}
-                  <Reveal as="li" delay={index * 100}>
+                  <li style={indexStyle}>
                     <article
                       className="known-issue"
                       style={{ '--issue-accent': status.accent } as CSSProperties}
@@ -126,11 +106,11 @@ export default function KnownIssues() {
                         </p>
                       )}
                     </article>
-                  </Reveal>
+                  </li>
                 </Fragment>
               )
             })}
-          </ul>
+          </Reveal>
         ) : (
           <Reveal as="p" className="about__text">
             Smooth sailing! There are no known issues right now.

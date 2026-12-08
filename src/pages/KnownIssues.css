@@ -14,6 +14,35 @@
   text-align: left;
 }
 
+/* The list is one Reveal (Reveal.css), but the issues fade up in turn rather
+   than the list moving as a block. Each divider comes in with the issue after it. */
+.known-issues.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.known-issues.reveal > li {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s ease-out,
+    transform 0.7s ease-out;
+  transition-delay: calc(var(--issue-index, 0) * 100ms);
+}
+
+.known-issues.reveal--visible > li {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .known-issues.reveal > li {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 /* The small skull divider between status groups. The list's 16px gap already
    sits on each side, so this only adds a little extra breathing room. */
 .known-issues__divider {

@@ -19,7 +19,7 @@
     },
     "/support": {
       "title": "Support | Tiny Captain",
-      "description": "Get help with Tiny Captain: browse the FAQ, check the current known issues, or report a bug."
+      "description": "Get help with Tiny Captain: browse the FAQ, check the current known issues, report a bug, or read the release notes."
     },
     "/faq": {
       "title": "FAQ | Tiny Captain",
@@ -28,6 +28,10 @@
     "/known-issues": {
       "title": "Known Issues | Tiny Captain",
       "description": "Bugs and problems in Tiny Captain that are already known, and the status of each fix."
+    },
+    "/release-notes": {
+      "title": "Release Notes | Tiny Captain",
+      "description": "Every Tiny Captain update, newest first: new features, changes, and bug fixes."
     },
     "/report": {
       "title": "Contact | Tiny Captain",

@@ -9,7 +9,13 @@ const MOBILE_MENU_QUERY = '(max-width: 768px)'
 
 function isActivePath(link: (typeof NAV_LINKS)[number], pathname: string) {
   const path = pathname.replace(/\/+$/, '')
-  return 'activePaths' in link && (link.activePaths as readonly string[]).includes(path)
+  // A path ending in / also matches every page under it.
+  return (
+    'activePaths' in link &&
+    (link.activePaths as readonly string[]).some((active) =>
+      active.endsWith('/') ? path.startsWith(active) : path === active,
+    )
+  )
 }
 
 export default function Header() {

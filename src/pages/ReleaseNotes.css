@@ -1,0 +1,220 @@
+.release-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+/* Notes on the left, screenshot on the right; stacked on narrow screens. */
+/* A dark panel, darker than the page: each named update on the list page, and
+   the notes on a version's own page. */
+.release,
+.release-note {
+  padding: 32px;
+  border-radius: 16px;
+  background: linear-gradient(
+    180deg,
+    rgba(var(--color-bg-super-deep-rgb), 0.5),
+    rgba(var(--color-bg-super-deep-rgb), 0.15)
+  );
+}
+
+.release {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 48px;
+}
+
+.release--no-image {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.release__date {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 6px;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 1.1rem;
+  color: var(--color-text-muted);
+}
+
+/* Josefin Sans sits high, so the extra top padding centres the uppercase text by eye. */
+.release__latest {
+  line-height: 1;
+  padding: 6px 10px 3px;
+  border-radius: 999px;
+  background: rgba(var(--color-gold-rgb), 0.18);
+  border: 2px solid var(--color-gold);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+.release__name {
+  margin: 0 0 14px;
+  font-weight: 550;
+  font-size: clamp(1.8rem, 1.4rem + 1.2vw, 2.6rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+.release__summary {
+  margin: 0 0 28px;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: clamp(1.15rem, 1rem + 0.3vw, 1.3rem);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+/* Each version on its own row: the date in a fixed-width column, then a link to
+   its notes, so the links line up. */
+.release__versions {
+  display: grid;
+  /* The date column is as wide as the longest date, leaving the rest for the
+     link and the Latest tag. */
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 32px;
+  /* Pulled out by the rows' padding, so their text lines up with the heading. */
+  margin: 0 -16px;
+  padding: 0;
+  list-style: none;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: clamp(1.1rem, 1rem + 0.25vw, 1.25rem);
+}
+
+/* Each row spans both columns and shares them (subgrid), so the dates and
+   links line up across rows while the row itself can still be styled. */
+.release__version {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 8px;
+}
+
+/* The newest version: a gold wash that fades out to the right, with a solid
+   gold edge on the left. */
+.release__version--latest {
+  background: linear-gradient(
+    to right,
+    rgba(var(--color-gold-rgb), 0.28),
+    rgba(var(--color-gold-rgb), 0.08) 60%,
+    transparent
+  );
+  box-shadow: inset 3px 0 0 var(--color-gold);
+}
+
+.release__version--latest .release__version-date {
+  color: var(--color-text);
+}
+
+/* The link and the Latest tag stay on one line, the tag to the right. */
+.release__version-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.release__version-date {
+  color: var(--color-text-muted);
+}
+
+/* A version's own page (ReleaseNote.tsx): its New, Changes and Fixes sections. */
+.release-note {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.release-note__nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 900px;
+  margin: 0 auto;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: clamp(1.1rem, 1rem + 0.25vw, 1.25rem);
+}
+
+.release__section + .release__section {
+  margin-top: 28px;
+}
+
+.release__section-label {
+  margin: 0 0 8px;
+  font-weight: 550;
+  font-size: clamp(1.3rem, 1.1rem + 0.4vw, 1.6rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--change-accent);
+}
+
+.release__list {
+  margin: 0;
+  padding-left: 1.2em;
+  /* Nested lists default to hollow circles. */
+  list-style-type: disc;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: clamp(1.1rem, 1rem + 0.25vw, 1.2rem);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.release__list li::marker {
+  color: var(--change-accent);
+}
+
+/* The same gold border and rounded corners as the cards on the Support page. */
+.release__media {
+  overflow: hidden;
+  border: 5px solid rgba(var(--color-gold-rgb));
+  border-radius: 16px;
+  box-shadow: 10px 10px 0px rgba(var(--color-bg-super-deep-rgb), 0.5);
+}
+
+.release__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .release,
+  .release-note {
+    padding: 20px;
+  }
+
+  .release {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  /* The screenshot leads when stacked, like a cover image. */
+  .release__media {
+    order: -1;
+  }
+}
+
+/* Date above the link on phones. */
+@media (max-width: 480px) {
+  .release__versions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .release__version {
+    row-gap: 2px;
+  }
+}
