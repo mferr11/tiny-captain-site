@@ -38,6 +38,12 @@ const KNOWN_ISSUES: KnownIssue[] = [
     status: 'investigating',
   },
   {
+    title: 'UI Hover-Based Opacity Issues',
+    description:
+      'The mouse position detection in order to hide UI elements is not working correctly on some resolutions, causing the UI the dissapear when it should be visible, and vice versa.',
+    status: 'investigating',
+  },
+  {
     title: 'Framerate Dependent Sinking Animations',
     description:
       "Sinking animations are affected by the game's framerate, leading to inconsistent behavior.",
