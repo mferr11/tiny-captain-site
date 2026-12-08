@@ -68,7 +68,7 @@ export const UPDATES: Update[] = [
           fixed: [
             'Fixed a bug where the mouse position detection used to hide UI elements was not working correctly on some resolutions.',
             'Fixed a bug where sinking animations would depend on framerate.',
-            'Fixed a bug where cancelling a channeled perk before the cooldown naturally ended would restart the cooldown timer.',
+            'Fixed a bug where cancelling a channelled perk before the cooldown naturally ended would restart the cooldown timer.',
             "Fixed a bug where perk crafting recipes didn't display correctly.",
           ],
         },
