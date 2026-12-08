@@ -37,6 +37,12 @@ const KNOWN_ISSUES: KnownIssue[] = [
       'After being shot by a cannonball, ships can sometimes recieve larger than intended physics impulses and flip upside down, becoming stuck.',
     status: 'investigating',
   },
+  {
+    title: 'Last Stand Effect Always Active',
+    description:
+      'The Last Stand perk effect is always active, regardless of the player\'s health.',
+    status: 'fix-coming',
+  },
 ]
 
 // Issues are shown grouped by status, in this order, with a divider between groups.
