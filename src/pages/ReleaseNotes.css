@@ -1,17 +1,27 @@
 .release-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
   margin: 24px 0 0;
   padding: 0;
   list-style: none;
   text-align: left;
 }
 
-/* The page's skull divider between releases, with less space than its default. */
-.release-notes__divider .divider {
-  max-width: none;
-  margin: 56px auto;
+/* Notes on the left, screenshot on the right; stacked on narrow screens. */
+/* A dark panel, darker than the page: each named update on the list page, and
+   the notes on a version's own page. */
+.release,
+.release-note {
+  padding: 32px;
+  border-radius: 16px;
+  background: linear-gradient(
+    180deg,
+    rgba(var(--color-bg-super-deep-rgb), 0.5),
+    rgba(var(--color-bg-super-deep-rgb), 0.15)
+  );
 }
 
-/* Notes on the left, screenshot on the right; stacked on narrow screens. */
 .release {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -182,6 +192,11 @@
 }
 
 @media (max-width: 900px) {
+  .release,
+  .release-note {
+    padding: 20px;
+  }
+
   .release {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;

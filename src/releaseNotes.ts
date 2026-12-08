@@ -48,8 +48,8 @@ export const UPDATES: Update[] = [
     name: 'Demo Release',
     summary: 'The free Tiny Captain demo sets sail on Steam.',
     image: {
-      src: SCREENSHOTS.ghostShipBattle,
-      alt: 'A tiny ship trading cannon fire with a ghost ship',
+      src: SCREENSHOTS.sunriseShipwreck,
+      alt: 'A tiny ship sailing past a shipwreck at sunrise.',
     },
     versions: [
       {

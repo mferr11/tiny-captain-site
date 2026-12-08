@@ -1,9 +1,7 @@
-import { Fragment } from 'react'
 import { Link } from 'react-router-dom'
 import { SCREENSHOTS } from '../assets'
 import About from '../components/About'
 import Cta from '../components/Cta'
-import Divider from '../components/Divider'
 import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
 import ScreenshotImage from '../components/ScreenshotImage'
@@ -68,23 +66,17 @@ export default function ReleaseNotes() {
         back={{ to: '/support', label: 'Back to Support' }}
         compact
       >
-        See what's new, changed, and fixed in each version, and find the notes for every past update.
+        See what's new, changed, and fixed in each version, and find the notes for every past
+        update.
       </PageHero>
 
       <About heading="Updates" className="about--after-hero">
         {UPDATES.length > 0 ? (
           <ol className="release-notes">
-            {UPDATES.map((update, index) => (
-              <Fragment key={update.name}>
-                {index > 0 && (
-                  <li className="release-notes__divider" aria-hidden="true">
-                    <Divider />
-                  </li>
-                )}
-                <Reveal as="li">
-                  <UpdateEntry update={update} />
-                </Reveal>
-              </Fragment>
+            {UPDATES.map((update) => (
+              <Reveal as="li" key={update.name}>
+                <UpdateEntry update={update} />
+              </Reveal>
             ))}
           </ol>
         ) : (
