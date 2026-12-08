@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import pageMeta from '../pageMeta.json'
+import { VERSION_PAGE_META } from '../releaseNotes'
 
 type PagePath = keyof typeof pageMeta.pages
 
@@ -13,10 +14,10 @@ function setMetaContent(selector: string, content: string) {
 export default function usePageMeta(pathname: string) {
   useEffect(() => {
     const path = pathname.replace(/\/+$/, '') || '/'
-    const isKnownPage = path in pageMeta.pages
-    const { title, description } = isKnownPage
-      ? pageMeta.pages[path as PagePath]
-      : pageMeta.notFound
+    const { title, description } =
+      path in pageMeta.pages
+        ? pageMeta.pages[path as PagePath]
+        : (VERSION_PAGE_META[path] ?? pageMeta.notFound)
     const url = `${pageMeta.siteUrl}${path === '/' ? '/' : path}`
 
     document.title = title

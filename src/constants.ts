@@ -32,6 +32,6 @@ export const NAV_LINKS = [
   {
     to: '/support',
     label: 'Support',
-    activePaths: ['/faq', '/known-issues', '/report', '/release-notes'],
+    activePaths: ['/faq', '/known-issues', '/report', '/release-notes', '/release-notes/'],
   },
 ] as const

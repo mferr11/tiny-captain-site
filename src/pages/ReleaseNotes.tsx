@@ -1,102 +1,55 @@
-import { Fragment, type CSSProperties } from 'react'
-import { SCREENSHOTS, type Screenshot } from '../assets'
+import { Fragment } from 'react'
+import { Link } from 'react-router-dom'
+import { SCREENSHOTS } from '../assets'
 import About from '../components/About'
 import Cta from '../components/Cta'
 import Divider from '../components/Divider'
 import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
 import ScreenshotImage from '../components/ScreenshotImage'
+import { LATEST_VERSION, UPDATES, versionPath, versionTitle, type Update } from '../releaseNotes'
 import './ReleaseNotes.css'
 
-type ChangeKind = 'new' | 'changed' | 'fixed'
+// The release notes themselves live in src/releaseNotes.ts.
 
-type Release = {
-  version: string
-  date: string
-  // Optional: a sentence or two about the update as a whole.
-  summary?: string
-  // Shown beside the notes. Without one, the notes take the full width.
-  image?: {
-    src: Screenshot
-    alt: string
-    // CSS object-position, to choose which part of the screenshot shows.
-    position?: string
-  }
-  changes: Partial<Record<ChangeKind, string[]>>
-}
-
-// Sections are shown in this order within each release, skipping empty ones.
-const CHANGE_KINDS: { kind: ChangeKind; label: string; accent: string }[] = [
-  { kind: 'new', label: 'New', accent: '#4f9e5a' },
-  { kind: 'changed', label: 'Changes', accent: '#3d7bc4' },
-  { kind: 'fixed', label: 'Fixes', accent: '#c1443a' },
-]
-
-// ---------------------------------------------------------------------------
-// Edit these to update the page. Add each new release to the TOP of the list;
-// the first one is tagged as the latest and starts with its notes open. When
-// the list is empty, the page shows a "no release notes yet" message instead.
-// ---------------------------------------------------------------------------
-const RELEASES: Release[] = [
-  {
-    version: 'Demo 1.0',
-    date: '8th December 2026',
-    summary: 'The free Tiny Captain demo sets sail on Steam.',
-    image: {
-      src: SCREENSHOTS.ghostShipBattle,
-      alt: 'A tiny ship trading cannon fire with a ghost ship',
-    },
-    changes: {
-      new: ['The first public release of the Tiny Captain demo.'],
-    },
-  },
-]
-
-function ReleaseEntry({ release, latest }: { release: Release; latest: boolean }) {
+function UpdateEntry({ update }: { update: Update }) {
   return (
-    <article className={`release${release.image ? '' : ' release--no-image'}`}>
+    <article className={`release${update.image ? '' : ' release--no-image'}`}>
       <div className="release__body">
-        <p className="release__date">
-          {release.date}
-          {latest && <span className="release__latest">Latest</span>}
-        </p>
-        <h3 className="release__version">{release.version}</h3>
-        {release.summary && <p className="release__summary">{release.summary}</p>}
+        {update.versions.length > 0 && <p className="release__date">{update.versions[0].date}</p>}
+        <h3 className="release__name">{update.name}</h3>
+        {update.summary && <p className="release__summary">{update.summary}</p>}
 
-        <details className="release__notes" open={latest}>
-          <summary className="release__toggle">
-            <span className="release__toggle-open">Read the notes</span>
-            <span className="release__toggle-close">Hide the notes</span>
-          </summary>
-          {CHANGE_KINDS.map(({ kind, label, accent }) => {
-            const items = release.changes[kind]
-            if (!items?.length) return null
-            return (
-              <section
-                key={kind}
-                className="release__section"
-                style={{ '--change-accent': accent } as CSSProperties}
-              >
-                <h4 className="release__section-label">{label}</h4>
-                <ul className="release__list">
-                  {items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </section>
-            )
-          })}
-        </details>
+        <ul className="release__versions">
+          {/* Newest first; the versions are stored oldest first. */}
+          {[...update.versions].reverse().map((version) => (
+            <li
+              key={version.version}
+              className={`release__version${version === LATEST_VERSION ? ' release__version--latest' : ''}`}
+            >
+              <span className="release__version-date">{version.date}</span>
+              <span className="release__version-title">
+                <Link
+                  className="about__link release__version-link"
+                  to={versionPath(update, version)}
+                >
+                  {versionTitle(update, version)}
+                </Link>
+                {version === LATEST_VERSION && <span className="release__latest">Latest</span>}
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
 
-      {release.image && (
+      {update.image && (
         <div className="release__media">
           <ScreenshotImage
             className="release__image"
-            image={release.image.src}
-            alt={release.image.alt}
+            image={update.image.src}
+            alt={update.image.alt}
             sizes="(max-width: 900px) 100vw, 50vw"
-            style={release.image.position ? { objectPosition: release.image.position } : undefined}
+            style={update.image.position ? { objectPosition: update.image.position } : undefined}
           />
         </div>
       )}
@@ -115,22 +68,21 @@ export default function ReleaseNotes() {
         back={{ to: '/support', label: 'Back to Support' }}
         compact
       >
-        Every update to Tiny Captain, newest first: what's been added, what's changed, and which
-        bugs have been sent to the bottom of the sea.
+        See what's new, changed, and fixed in each version, and find the notes for every past update.
       </PageHero>
 
       <About heading="Updates" className="about--after-hero">
-        {RELEASES.length > 0 ? (
+        {UPDATES.length > 0 ? (
           <ol className="release-notes">
-            {RELEASES.map((release, index) => (
-              <Fragment key={release.version}>
+            {UPDATES.map((update, index) => (
+              <Fragment key={update.name}>
                 {index > 0 && (
                   <li className="release-notes__divider" aria-hidden="true">
                     <Divider />
                   </li>
                 )}
                 <Reveal as="li">
-                  <ReleaseEntry release={release} latest={index === 0} />
+                  <UpdateEntry update={update} />
                 </Reveal>
               </Fragment>
             ))}

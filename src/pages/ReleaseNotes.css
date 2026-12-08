@@ -47,7 +47,7 @@
   color: var(--color-text);
 }
 
-.release__version {
+.release__name {
   margin: 0 0 14px;
   font-weight: 550;
   font-size: clamp(1.8rem, 1.4rem + 1.2vw, 2.6rem);
@@ -57,62 +57,94 @@
 }
 
 .release__summary {
-  margin: 0 0 24px;
+  margin: 0 0 28px;
   font-family: 'Josefin Sans', sans-serif;
   font-size: clamp(1.15rem, 1rem + 0.3vw, 1.3rem);
   line-height: 1.6;
   color: var(--color-text-muted);
 }
 
-/* The toggle is a small gold button, like .btn-gold but compact. */
-.release__toggle {
-  display: inline-block;
+/* Each version on its own row: the date in a fixed-width column, then a link to
+   its notes, so the links line up. */
+.release__versions {
+  display: grid;
+  /* The date column is as wide as the longest date, leaving the rest for the
+     link and the Latest tag. */
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 32px;
+  /* Pulled out by the rows' padding, so their text lines up with the heading. */
+  margin: 0 -16px;
+  padding: 0;
   list-style: none;
-  cursor: pointer;
-  padding: 10px 18px 8px;
-  border-radius: 6px;
-  background: var(--color-gold);
-  color: var(--color-bg);
-  font-weight: 550;
-  font-size: 0.95rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  transition:
-    filter 0.25s ease-in-out,
-    scale 0.25s ease-in-out;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: clamp(1.1rem, 1rem + 0.25vw, 1.25rem);
 }
 
-/* Hides the default disclosure triangle in Safari. */
-.release__toggle::-webkit-details-marker {
-  display: none;
+/* Each row spans both columns and shares them (subgrid), so the dates and
+   links line up across rows while the row itself can still be styled. */
+.release__version {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 8px;
 }
 
-.release__toggle:hover {
-  filter: brightness(1.1);
-  scale: 1.05;
+/* The newest version: a gold wash that fades out to the right, with a solid
+   gold edge on the left. */
+.release__version--latest {
+  background: linear-gradient(
+    to right,
+    rgba(var(--color-gold-rgb), 0.28),
+    rgba(var(--color-gold-rgb), 0.08) 60%,
+    transparent
+  );
+  box-shadow: inset 3px 0 0 var(--color-gold);
 }
 
-.release__toggle-close,
-.release__notes[open] .release__toggle-open {
-  display: none;
+.release__version--latest .release__version-date {
+  color: var(--color-text);
 }
 
-.release__notes[open] .release__toggle-close {
-  display: inline;
+/* The link and the Latest tag stay on one line, the tag to the right. */
+.release__version-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
 }
 
-.release__notes[open] .release__toggle {
-  margin-bottom: 24px;
+.release__version-date {
+  color: var(--color-text-muted);
+}
+
+/* A version's own page (ReleaseNote.tsx): its New, Changes and Fixes sections. */
+.release-note {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.release-note__nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 900px;
+  margin: 0 auto;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: clamp(1.1rem, 1rem + 0.25vw, 1.25rem);
 }
 
 .release__section + .release__section {
-  margin-top: 18px;
+  margin-top: 28px;
 }
 
 .release__section-label {
-  margin: 0 0 6px;
+  margin: 0 0 8px;
   font-weight: 550;
-  font-size: 1.1rem;
+  font-size: clamp(1.3rem, 1.1rem + 0.4vw, 1.6rem);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--change-accent);
@@ -133,53 +165,12 @@
   color: var(--change-accent);
 }
 
-/* A torn-paper edge: the frame is a lighter strip around the screenshot, and both
-   are cut to the same ragged outline. */
+/* The same gold border and rounded corners as the cards on the Support page. */
 .release__media {
-  --torn-edge: polygon(
-    0% 2%,
-    6% 0%,
-    14% 1.5%,
-    22% 0.3%,
-    31% 1.8%,
-    40% 0.2%,
-    49% 1.4%,
-    58% 0%,
-    67% 1.6%,
-    76% 0.4%,
-    85% 1.8%,
-    93% 0.2%,
-    100% 1.5%,
-    99.2% 12%,
-    100% 25%,
-    99% 38%,
-    100% 52%,
-    99.3% 66%,
-    100% 80%,
-    99.1% 92%,
-    100% 98.5%,
-    92% 100%,
-    83% 98.4%,
-    74% 99.8%,
-    65% 98.2%,
-    56% 100%,
-    47% 98.6%,
-    38% 99.8%,
-    29% 98.3%,
-    20% 99.9%,
-    11% 98.5%,
-    4% 100%,
-    0% 98%,
-    0.8% 86%,
-    0% 72%,
-    0.9% 58%,
-    0% 44%,
-    0.7% 30%,
-    0% 16%
-  );
-  padding: 6px;
-  background: var(--color-gold);
-  clip-path: var(--torn-edge);
+  overflow: hidden;
+  border: 5px solid rgba(var(--color-gold-rgb));
+  border-radius: 16px;
+  box-shadow: 10px 10px 0px rgba(var(--color-bg-super-deep-rgb), 0.5);
 }
 
 .release__image {
@@ -188,7 +179,6 @@
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  clip-path: var(--torn-edge);
 }
 
 @media (max-width: 900px) {
@@ -200,5 +190,16 @@
   /* The screenshot leads when stacked, like a cover image. */
   .release__media {
     order: -1;
+  }
+}
+
+/* Date above the link on phones. */
+@media (max-width: 480px) {
+  .release__versions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .release__version {
+    row-gap: 2px;
   }
 }

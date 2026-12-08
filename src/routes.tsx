@@ -6,6 +6,7 @@ import KnownIssues from './pages/KnownIssues'
 import Gameplay from './pages/Gameplay'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
+import ReleaseNote from './pages/ReleaseNote'
 import ReleaseNotes from './pages/ReleaseNotes'
 import Report from './pages/Report'
 import Story from './pages/Story'
@@ -26,6 +27,8 @@ export const routes: RouteObject[] = [
       { path: 'known-issues', element: <KnownIssues /> },
       { path: 'report', element: <Report /> },
       { path: 'release-notes', element: <ReleaseNotes /> },
+      // One page per version, listed in src/releaseNotes.ts.
+      { path: 'release-notes/:slug', element: <ReleaseNote /> },
       // The Gameplay page used to be called Features; keep old links working.
       { path: 'features', element: <Navigate to="/gameplay" replace /> },
       { path: '*', element: <NotFound /> },

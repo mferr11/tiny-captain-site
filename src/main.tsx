@@ -16,9 +16,11 @@ const app = (
 // The build pre-renders each page into its HTML (scripts/postbuild.mjs) and
 // records which path it rendered. Hydrate when that matches the URL. Otherwise,
 // such as 404.html served for an unknown or old path, or the dev server's empty
-// page, render from scratch.
+// page, render from scratch. A trailing slash is ignored, since GitHub Pages
+// can serve a page from its folder's index.html at /page/.
 const container = document.getElementById('root')!
-if (container.dataset.prerenderedPath === window.location.pathname) {
+const currentPath = window.location.pathname.replace(/(.)\/+$/, '$1')
+if (container.dataset.prerenderedPath === currentPath) {
   hydrateRoot(container, app)
 } else {
   container.replaceChildren()

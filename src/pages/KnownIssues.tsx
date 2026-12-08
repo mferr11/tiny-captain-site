@@ -98,18 +98,22 @@ export default function KnownIssues() {
         </Reveal>
 
         {KNOWN_ISSUES.length > 0 ? (
-          <ul className="known-issues">
+          // One reveal for the whole list, so every issue appears together rather
+          // than each waiting to be scrolled to. They still stagger in by their
+          // --issue-index (KnownIssues.css).
+          <Reveal as="ul" className="known-issues">
             {SORTED_ISSUES.map((issue, index) => {
               const status = STATUS[issue.status]
               const startsNewGroup = index > 0 && SORTED_ISSUES[index - 1].status !== issue.status
+              const indexStyle = { '--issue-index': index } as CSSProperties
               return (
                 <Fragment key={issue.title}>
                   {startsNewGroup && (
-                    <li className="known-issues__divider" aria-hidden="true">
+                    <li className="known-issues__divider" aria-hidden="true" style={indexStyle}>
                       <Divider size="small" />
                     </li>
                   )}
-                  <Reveal as="li" delay={index * 100}>
+                  <li style={indexStyle}>
                     <article
                       className="known-issue"
                       style={{ '--issue-accent': status.accent } as CSSProperties}
@@ -126,11 +130,11 @@ export default function KnownIssues() {
                         </p>
                       )}
                     </article>
-                  </Reveal>
+                  </li>
                 </Fragment>
               )
             })}
-          </ul>
+          </Reveal>
         ) : (
           <Reveal as="p" className="about__text">
             Smooth sailing! There are no known issues right now.
