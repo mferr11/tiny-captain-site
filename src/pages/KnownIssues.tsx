@@ -28,13 +28,19 @@ const STATUS: Record<IssueStatus, { label: string; accent: string }> = {
 // Edit these to update the page. Bump LAST_UPDATED whenever the list changes.
 // When the list is empty, the page shows a "no known issues" message instead.
 // ---------------------------------------------------------------------------
-const LAST_UPDATED = '8 December 2026'
+const LAST_UPDATED = '9 December 2026'
 
 const KNOWN_ISSUES: KnownIssue[] = [
   {
     title: 'Physics Issues After Being Hit by a Cannonball',
     description:
       'After being shot by a cannonball, ships can sometimes recieve larger than intended physics impulses and flip upside down, becoming stuck.',
+    status: 'investigating',
+  },
+  {
+    title: 'Jarring Water Region Colour Transitions',
+    description:
+      'When moving back and forth between different regions or biomes in quick succession, the water and atmosphere colours can change abruptly, rather than smoothly transitioning.',
     status: 'investigating',
   },
   {
