@@ -38,6 +38,11 @@ const KNOWN_ISSUES: KnownIssue[] = [
     status: 'investigating',
   },
   {
+    title: 'Level Up Sound Effect Not Playing',
+    description: 'The level up sound effect is not playing when players reach a new level.',
+    status: 'fix-coming',
+  },
+  {
     title: 'Jarring Water Region Colour Transitions',
     description:
       'When moving back and forth between different regions or biomes in quick succession, the water and atmosphere colours can change abruptly, rather than smoothly transitioning.',
