@@ -41,7 +41,7 @@ const KNOWN_ISSUES: KnownIssue[] = [
     title: 'Jarring Water Region Colour Transitions',
     description:
       'When moving back and forth between different regions or biomes in quick succession, the water and atmosphere colours can change abruptly, rather than smoothly transitioning.',
-    status: 'investigating',
+    status: 'fix-coming',
   },
   {
     title: 'Hold to Interact time can accrue without a valid interaction target',
