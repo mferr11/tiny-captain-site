@@ -21,9 +21,6 @@ export const SUPPORT_EMAIL = 'tinycaptaindeveloper@gmail.com'
 // SUPPORT_EMAIL instead.
 export const WEB3FORMS_ACCESS_KEY: string = 'cc4f15c0-abbf-40b9-acc9-7d8ad997013b'
 
-// TODO: add the Discord invite link. The Demo page hides its Discord button until this is set.
-export const DISCORD_URL = ''
-
 export const NAV_LINKS = [
   { to: '/story', label: 'Story' },
   { to: '/gameplay', label: 'Gameplay' },

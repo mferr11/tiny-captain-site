@@ -1,4 +1,5 @@
 import { SCREENSHOTS, type Screenshot } from './assets'
+import type { PageMeta } from './siteMeta'
 
 export type ChangeKind = 'new' | 'changed' | 'fixed'
 
@@ -49,7 +50,7 @@ export const UPDATES: Update[] = [
     summary: 'The free Tiny Captain demo sets sail on Steam.',
     image: {
       src: SCREENSHOTS.sunriseShipwreck,
-      alt: 'A tiny ship sailing past a shipwreck at sunrise.',
+      alt: 'A tiny ship sailing past a shipwreck at sunrise',
     },
     versions: [
       {
@@ -152,16 +153,25 @@ export function versionPath(update: Update, version: Version) {
   return `/release-notes/${slugify(versionTitle(update, version))}`
 }
 
-// Titles and descriptions for each version's page, in the same shape as the
-// pages in pageMeta.json. Used by usePageMeta and the build (scripts/postbuild.mjs).
-export const VERSION_PAGE_META: Record<string, { title: string; description: string }> =
-  Object.fromEntries(
-    Object.values(VERSION_PAGES).map(({ path, title, version }) => [
+// When an update has no image of its own. Also its versions' page hero.
+export const DEFAULT_UPDATE_IMAGE = {
+  src: SCREENSHOTS.sunriseShipwreck,
+  alt: 'A tiny ship sailing past a shipwreck at sunrise',
+}
+
+// Each version's page title, description, and share image (the update's image),
+// added to the pages in src/siteMeta.ts.
+export const VERSION_PAGE_META: Record<string, PageMeta> = Object.fromEntries(
+  Object.values(VERSION_PAGES).map(({ path, title, update, version }) => {
+    const image = update.image ?? DEFAULT_UPDATE_IMAGE
+    return [
       path,
       {
         title: `${title} Release Notes | Tiny Captain`,
         description:
           version.summary ?? `Everything new, changed, and fixed in Tiny Captain ${title}.`,
+        image: { src: image.src.src, alt: image.alt },
       },
-    ]),
-  )
+    ]
+  }),
+)

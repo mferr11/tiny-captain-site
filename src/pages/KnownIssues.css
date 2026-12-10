@@ -16,12 +16,12 @@
 
 /* The list is one Reveal (Reveal.css), but the issues fade up in turn rather
    than the list moving as a block. Each divider comes in with the issue after it. */
-.known-issues.reveal {
+.js .known-issues.reveal {
   opacity: 1;
   transform: none;
 }
 
-.known-issues.reveal > li {
+.js .known-issues.reveal > li {
   opacity: 0;
   transform: translateY(28px);
   transition:
@@ -30,13 +30,13 @@
   transition-delay: calc(var(--issue-index, 0) * 100ms);
 }
 
-.known-issues.reveal--visible > li {
+.js .known-issues.reveal--visible > li {
   opacity: 1;
   transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .known-issues.reveal > li {
+  .js .known-issues.reveal > li {
     opacity: 1;
     transform: none;
     transition: none;

@@ -1,12 +1,17 @@
 import type { CSSProperties } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { SCREENSHOTS } from '../assets'
 import About from '../components/About'
 import Cta from '../components/Cta'
 import Divider from '../components/Divider'
 import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
-import { CHANGE_KINDS, VERSION_PAGES, versionPath, versionTitle } from '../releaseNotes'
+import {
+  CHANGE_KINDS,
+  DEFAULT_UPDATE_IMAGE,
+  VERSION_PAGES,
+  versionPath,
+  versionTitle,
+} from '../releaseNotes'
 import NotFound from './NotFound'
 import './ReleaseNotes.css'
 
@@ -27,7 +32,7 @@ export default function ReleaseNote() {
       <PageHero
         eyebrow={version.date}
         title={title}
-        image={update.image?.src ?? SCREENSHOTS.sunriseShipwreck}
+        image={(update.image ?? DEFAULT_UPDATE_IMAGE).src}
         imagePosition={update.image?.position ?? 'center 40%'}
         back={{ to: '/release-notes', label: 'Back to Release Notes' }}
         compact

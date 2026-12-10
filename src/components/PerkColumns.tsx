@@ -13,8 +13,8 @@ type PerkColumnsProps = {
 }
 
 const GROUPS = [
-  { kind: 'active', title: 'Active', blurb: '' },
-  { kind: 'passive', title: 'Passive', blurb: '' },
+  { kind: 'active', title: 'Active' },
+  { kind: 'passive', title: 'Passive' },
 ] as const
 
 // Perks side by side in two columns, active and passive, so the split the copy
@@ -32,7 +32,6 @@ export default function PerkColumns({ perks, footnote }: PerkColumnsProps) {
         {GROUPS.map((group) => (
           <section className={`perk-group perk-group--${group.kind}`} key={group.kind}>
             <h3 className="perk-group__title">{group.title}</h3>
-            <p className="perk-group__blurb">{group.blurb}</p>
             <ul className="perk-group__list">
               {perks
                 .filter((perk) => perk.kind === group.kind)
