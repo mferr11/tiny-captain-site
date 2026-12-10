@@ -7,35 +7,51 @@
     },
     "/story": {
       "title": "The Story | Tiny Captain",
-      "description": "Some legends are best left buried. Uncover the lost treasure of Captain Marrow and the ancient curse rising from the Sunken Graveyard."
+      "description": "Some legends are best left buried. Uncover the lost treasure of Captain Marrow and the ancient curse rising from the Sunken Graveyard.",
+      "image": "sunkenBattlefield",
+      "imageAlt": "A tiny ship sailing past a smoking wreck as glowing ghost ships close in"
     },
     "/gameplay": {
       "title": "The Gameplay | Tiny Captain",
-      "description": "Voyages, the story campaign, exploration, perks, and ship-to-ship combat. See what life as a Tiny Captain looks like."
+      "description": "Voyages, the story campaign, exploration, perks, and ship-to-ship combat. See what life as a Tiny Captain looks like.",
+      "image": "sunriseShipwreck",
+      "imageAlt": "A tiny ship sailing past a shipwreck at sunrise"
     },
     "/demo": {
       "title": "The Demo | Tiny Captain",
-      "description": "The Tiny Captain demo is out now, free on Steam. See what's included, check the system requirements, and set sail on your first voyage."
+      "description": "The Tiny Captain demo is out now, free on Steam. See what's included, check the system requirements, and set sail on your first voyage.",
+      "image": "lostMerchant",
+      "imageAlt": "A tiny ship pulled up beside a sandy island, with a prompt to talk to the Lost Merchant"
     },
     "/support": {
       "title": "Support | Tiny Captain",
-      "description": "Get help with Tiny Captain: browse the FAQ, check the current known issues, report a bug, or read the release notes."
+      "description": "Get help with Tiny Captain: browse the FAQ, check the current known issues, report a bug, or read the release notes.",
+      "image": "spiritRuins",
+      "imageAlt": "A tiny ship sailing among broken stone pillars and arches set with glowing blue crystals"
     },
     "/faq": {
       "title": "FAQ | Tiny Captain",
-      "description": "Answers to common questions about Tiny Captain: the demo, platforms, system requirements, controller support, and how to get in touch."
+      "description": "Answers to common questions about Tiny Captain: the demo, platforms, system requirements, controller support, and how to get in touch.",
+      "image": "kelpForest",
+      "imageAlt": "A tiny ship weaving through dense green kelp, past rocks and floating driftwood"
     },
     "/known-issues": {
       "title": "Known Issues | Tiny Captain",
-      "description": "Bugs and problems in Tiny Captain that are already known, and the status of each fix."
+      "description": "Bugs and problems in Tiny Captain that are already known, and the status of each fix.",
+      "image": "ghostBrazier",
+      "imageAlt": "A tiny ship among rocks and giant ribs, below a stone tower burning with blue fire"
     },
     "/release-notes": {
       "title": "Release Notes | Tiny Captain",
-      "description": "Every Tiny Captain update, newest first: new features, changes, and bug fixes."
+      "description": "Every Tiny Captain update, newest first: new features, changes, and bug fixes.",
+      "image": "sunriseShipwreck",
+      "imageAlt": "A tiny ship sailing past a shipwreck at sunrise"
     },
     "/report": {
       "title": "Contact | Tiny Captain",
-      "description": "Found a bug in Tiny Captain, have some feedback, or a question about the game? Send a message straight to the developer."
+      "description": "Found a bug in Tiny Captain, have some feedback, or a question about the game? Send a message straight to the developer.",
+      "image": "coralRaider",
+      "imageAlt": "A tiny ship sailing through a flower-covered coral reef as a coral raider closes in"
     }
   },
   "notFound": {

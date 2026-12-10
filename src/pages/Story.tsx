@@ -14,16 +14,15 @@ export default function Story() {
         image={SCREENSHOTS.sunkenBattlefield}
       >
         The Sunken Graveyard is a place of mystery and danger, where the spirits of the past still
-        linger and roam looking for vengeance. But it wasn't always this way. A century ago, a
-        pirate captain named Marrow vanished, taking her fortune and her crew down with her, or so
-        the legend goes...
+        linger and roam looking for vengeance. But it wasn't always this way, and the story of how
+        it changed begins with a legend every sailor knows...
       </PageHero>
 
       <Showcase
         image={SCREENSHOTS.ghostCombat}
         alt="A tiny ship trading cannon fire with two glowing ghost ships beside an old wreck and giant ribs"
         topCaption="An ancient curse wreaks havoc"
-        bottomCaption="On the ocean and beyond"
+        bottomCaption="on the ocean and beyond"
         topTilt="left"
         bottomTilt="right"
         imagePosition="center 20%"
@@ -66,7 +65,7 @@ export default function Story() {
         image={SCREENSHOTS.graveyardLocation}
         alt="A tiny ship sailing between ancient stone pillars and a glowing archway"
         topCaption="Ancient ruins are"
-        bottomCaption="Waiting to be uncovered"
+        bottomCaption="waiting to be uncovered"
         topTilt="right"
         bottomTilt="left"
         imagePosition="center 10%"

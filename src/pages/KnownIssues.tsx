@@ -4,19 +4,10 @@ import { ICONS, SCREENSHOTS } from '../assets'
 import About from '../components/About'
 import Cta from '../components/Cta'
 import PageHero from '../components/PageHero'
-import Reveal from '../components/Reveal'
-import './KnownIssues.css'
 import Divider from '../components/Divider'
-
-type IssueStatus = 'investigating' | 'fix-coming' | 'fixed'
-
-type KnownIssue = {
-  title: string
-  description: string
-  status: IssueStatus
-  // Optional: something players can do in the meantime.
-  workaround?: string
-}
+import Reveal from '../components/Reveal'
+import { KNOWN_ISSUES, type IssueStatus } from '../knownIssues'
+import './KnownIssues.css'
 
 const STATUS: Record<IssueStatus, { label: string; accent: string }> = {
   investigating: { label: 'Investigating', accent: '#c1443a' },
@@ -24,42 +15,36 @@ const STATUS: Record<IssueStatus, { label: string; accent: string }> = {
   fixed: { label: 'Fixed', accent: '#4f9e5a' },
 }
 
-// ---------------------------------------------------------------------------
-// Edit these to update the page. Bump LAST_UPDATED whenever the list changes.
-// When the list is empty, the page shows a "no known issues" message instead.
-// ---------------------------------------------------------------------------
-const LAST_UPDATED = '9 December 2026'
-
-const KNOWN_ISSUES: KnownIssue[] = [
-  {
-    title: 'Physics Issues After Being Hit by a Cannonball',
-    description:
-      'After being shot by a cannonball, ships can sometimes recieve larger than intended physics impulses and flip upside down, becoming stuck.',
-    status: 'investigating',
-  },
-  {
-    title: 'Level Up Sound Effect Not Playing',
-    description: 'The level up sound effect is not playing when players reach a new level.',
-    status: 'fix-coming',
-  },
-  {
-    title: 'Jarring Water Region Colour Transitions',
-    description:
-      'When moving back and forth between different regions or biomes in quick succession, the water and atmosphere colours can change abruptly, rather than smoothly transitioning.',
-    status: 'fix-coming',
-  },
-  {
-    title: 'Hold to Interact time can accrue without a valid interaction target',
-    description:
-      'If you hold the interact button while not looking at a valid interaction target, the time can accrue and cause an interaction to trigger when you look at a valid target, without needing to hold the interact button for the full interact duration.',
-    status: 'fix-coming',
-  },
-  {
-    title: 'Last Stand Effect Always Active',
-    description: "The Last Stand perk effect is always active, regardless of the player's health.",
-    status: 'fix-coming',
-  },
+const MONTHS = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
 ]
+
+function ordinal(day: number) {
+  if (day >= 11 && day <= 13) return `${day}th`
+  const suffixes: Record<number, string> = { 1: 'st', 2: 'nd', 3: 'rd' }
+  return `${day}${suffixes[day % 10] ?? 'th'}`
+}
+
+// '2026-12-09' -> '9th December 2026', written like the release notes' dates.
+function formatDate(isoDate: string) {
+  const [year, month, day] = isoDate.split('-').map(Number)
+  return `${ordinal(day)} ${MONTHS[month - 1]} ${year}`
+}
+
+// The date src/knownIssues.ts was last committed, filled in by the build
+// (vite.config.ts), so it changes whenever the list does.
+const LAST_UPDATED = formatDate(__KNOWN_ISSUES_UPDATED__)
 
 // Issues are shown grouped by status, in this order, with a divider between groups.
 const STATUS_ORDER: IssueStatus[] = ['investigating', 'fix-coming', 'fixed']

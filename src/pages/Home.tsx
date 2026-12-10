@@ -185,9 +185,9 @@ export default function Home() {
       </section>
       <Showcase
         image={SCREENSHOTS.ghostBrazier}
-        alt="Tiny Captain sailing past a Ghost Brazier"
-        topCaption="Discover an Epic Pirate Adventure"
-        bottomCaption="Out on the Waves"
+        alt="A tiny ship among rocks and giant ribs, below a stone tower burning with blue fire"
+        topCaption="Discover an epic pirate adventure"
+        bottomCaption="out on the waves"
         topTilt="right"
         bottomTilt="left"
       />
@@ -225,7 +225,7 @@ export default function Home() {
 
       <Showcase
         image={SCREENSHOTS.kelpForest}
-        alt="Tiny Captain sailing through a kelp forest"
+        alt="A tiny ship weaving through dense green kelp, past rocks and floating driftwood"
         topCaption="Secrets lurk in every corner"
         bottomCaption="waiting to be discovered"
         topTilt="left"
@@ -277,7 +277,7 @@ export default function Home() {
 
       <Showcase
         image={SCREENSHOTS.bountyVoyage}
-        alt="Tiny Captain in combat"
+        alt="A tiny ship firing on rogue merchant ships during a bounty voyage to sink their flagship"
         topCaption="Sink rival crews"
         bottomCaption="and establish your reputation"
         topTilt="right"
@@ -310,7 +310,7 @@ export default function Home() {
           <span className="about__emphasis">unlock crafting recipes for perks</span>, powerful
           abilities that can turn the tide of battle in your favour. Overwhelm your foes with the
           mighty triple gun, sustain yourself during battle with lifestealing leeching rounds, or
-          outmanoeuvre your foes with the speed of the wind burst! Combine perks to create a ship
+          outmanoeuvre your enemies with the speed of the wind burst! Combine perks to create a ship
           that suits your playstyle, and{' '}
           <span className="about__emphasis">become the most feared pirate on the seas!</span>
         </Reveal>

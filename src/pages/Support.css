@@ -21,12 +21,12 @@
 
 /* The list is one Reveal (Reveal.css), but the cards fade up in turn rather
    than the list moving as a block. */
-.support-cards.reveal {
+.js .support-cards.reveal {
   opacity: 1;
   transform: none;
 }
 
-.support-cards.reveal > li {
+.js .support-cards.reveal > li {
   opacity: 0;
   transform: translateY(28px);
   transition:
@@ -35,13 +35,13 @@
   transition-delay: calc(var(--card-index, 0) * 100ms);
 }
 
-.support-cards.reveal--visible > li {
+.js .support-cards.reveal--visible > li {
   opacity: 1;
   transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .support-cards.reveal > li {
+  .js .support-cards.reveal > li {
     opacity: 1;
     transform: none;
     transition: none;

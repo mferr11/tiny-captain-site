@@ -1,4 +1,6 @@
-.reveal {
+/* Hidden until scrolled into view, but only when JavaScript is running (the
+   script in index.html adds .js), so the pre-rendered text never stays hidden. */
+.js .reveal {
   opacity: 0;
   transform: translateY(28px);
   transition:
@@ -7,13 +9,13 @@
   transition-delay: var(--reveal-delay, 0ms);
 }
 
-.reveal--visible {
+.js .reveal--visible {
   opacity: 1;
   transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
+  .js .reveal {
     opacity: 1;
     transform: none;
     transition: none;

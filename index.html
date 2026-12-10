@@ -11,6 +11,13 @@
     <link rel="canonical" href="https://mitchellferreira.au/" />
     <meta name="theme-color" content="#060a14" />
 
+    <!-- Lets CSS hide content that fades in on scroll (Reveal.css) only when the
+         script that reveals it can run, so the pre-rendered text stays readable
+         without JavaScript. -->
+    <script>
+      document.documentElement.classList.add('js')
+    </script>
+
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/Plumpfull.woff2" as="font" type="font/woff2" crossorigin />
@@ -37,6 +44,10 @@
       content="Command a tiny ship in a vast, cursed ocean. Sail, fight, and loot your way across the seas in Tiny Captain, a pirate adventure by Mitchell Ferreira. Play the free demo on Steam now."
     />
     <meta name="twitter:image" content="https://mitchellferreira.au/og-image.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="A tiny ship sailing through a glowing, wreck-strewn sea"
+    />
 
     <script type="application/ld+json">
       {

@@ -69,7 +69,7 @@
 
 /* A pill heading in the group's colour, where its branch arm lands. */
 .perk-group__title {
-  margin: 0;
+  margin: 0 0 28px;
   padding: 6px 18px 4px;
   border-radius: 999px;
   font-weight: 550;
@@ -82,14 +82,6 @@
 
 .perk-group--active .perk-group__title {
   color: var(--color-bg-super-deep);
-}
-
-.perk-group__blurb {
-  margin: 10px 0 18px;
-  font-family: 'Josefin Sans', sans-serif;
-  font-size: 1.1rem;
-  color: var(--color-text-muted);
-  text-align: center;
 }
 
 .perk-group__list {

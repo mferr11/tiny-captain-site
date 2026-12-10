@@ -9,9 +9,16 @@ import {
 } from 'react-router-dom/server'
 import { routes } from './routes'
 
-// The release notes' version pages, which aren't in pageMeta.json, for
-// scripts/postbuild.mjs to write out alongside the others.
-export { VERSION_PAGE_META as extraPages } from './releaseNotes'
+// Every page's title, description, and share image, for scripts/postbuild.mjs
+// to bake into its HTML.
+export {
+  NOT_FOUND as notFound,
+  PAGES as pages,
+  SHARE_IMAGE_HEIGHT as shareImageHeight,
+  SHARE_IMAGE_WIDTH as shareImageWidth,
+  SITE_URL as siteUrl,
+  shareImage,
+} from './siteMeta'
 
 export async function render(path: string) {
   const handler = createStaticHandler(routes)

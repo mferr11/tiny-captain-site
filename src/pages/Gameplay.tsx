@@ -252,8 +252,10 @@ export default function Gameplay() {
         rightShift="bottom"
       >
         <Reveal as="p" className="about__text">
-          Planks are used to repair your ship, and they're the only thing between you and the bottom
-          of the ocean, so keep your hold stocked or you'll quickly sink to the depths!
+          Out on the open sea, every fight comes down to two things. How long your hull holds, and
+          how hard your cannons hit. <span className="about__emphasis">Planks</span> are used to
+          repair your ship, and they're the only thing between you and the bottom of the ocean, so
+          keep your hold stocked or you'll quickly sink to the depths!
         </Reveal>
 
         <GameplayShot
@@ -263,9 +265,10 @@ export default function Gameplay() {
         />
 
         <Reveal as="p" className="about__text" delay={100}>
-          Cannonballs, on the other hand, are used to attack your enemies. Not every cannonball is
-          the same. Different cannonballs have different properties, and some are rarer than others.
-          Load up depending on what's in front of you, then make them regret being there.
+          <span className="about__emphasis">Cannonballs</span>, on the other hand, are used to
+          attack your enemies. Not every cannonball is the same. Different cannonballs have
+          different properties, and some are rarer than others. Load up depending on what's in front
+          of you, then make them regret being there.
         </Reveal>
 
         <Reveal delay={200}>
@@ -285,7 +288,7 @@ export default function Gameplay() {
         <Reveal as="p" className="about__text">
           Knowing who you're up against is important too. While your average rogue merchant might
           not give you much trouble, <span className="about__emphasis">ghost crews</span> can
-          teleport clean through your broadside, <span className="about__emphasis">pirates </span>
+          teleport clean through your broadside, <span className="about__emphasis">pirates</span>{' '}
           fight dirty with mixed ammo and deployable explosives, and{' '}
           <span className="about__emphasis">the Navy</span> can patch their own hull mid-fight and
           call in reinforcements.
