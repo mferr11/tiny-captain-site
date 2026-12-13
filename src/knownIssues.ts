@@ -16,6 +16,12 @@ export type KnownIssue = {
 // ---------------------------------------------------------------------------
 export const KNOWN_ISSUES: KnownIssue[] = [
   {
+    title: 'Ship Bouyancy and Ocean Wave Desync',
+    description:
+      'Pausing the game can cause the ship to become desynced with the ocean waves, resulting in the ship floating above or below the water surface.',
+    status: 'investigating',
+  },
+  {
     title: 'Physics Issues After Being Hit by a Cannonball',
     description:
       'After being shot by a cannonball, ships can sometimes receive larger than intended physics impulses and flip upside down, becoming stuck.',
