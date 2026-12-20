@@ -48,33 +48,32 @@ export default function ReleaseNote() {
       </PageHero>
 
       <About heading="Release Notes" className="about--after-hero">
-        <div className="release-note">
-          {CHANGE_KINDS.map(({ kind, label, accent, icon }, sectionIndex) => {
+        {/* One fade for the whole panel, starting as soon as its top is in view:
+            on a phone it can be too tall for 20% of it (Reveal's default) to fit. */}
+        <Reveal className="release-note" threshold={0}>
+          {CHANGE_KINDS.map(({ kind, label, accent, icon }) => {
             const items = version.changes[kind]
             if (!items?.length) return null
             return (
-              <Reveal
-                as="section"
+              <section
                 key={kind}
-                delay={sectionIndex * 100}
                 className="release__section"
+                style={{ '--change-accent': accent } as CSSProperties}
               >
-                <div style={{ '--change-accent': accent } as CSSProperties}>
-                  <h3 className="release__section-label">
-                    {label}
-                    <span className="release__count">
-                      <span className="visually-hidden">(</span>
-                      {items.length}
-                      <span className="visually-hidden">)</span>
-                    </span>
-                  </h3>
-                  <ul className={`release__list release__list--${icon}`}>
-                    {items.map((item) => (
-                      <li key={item}>{withBold(item)}</li>
-                    ))}
-                  </ul>
-                </div>
-              </Reveal>
+                <h3 className="release__section-label">
+                  {label}
+                  <span className="release__count">
+                    <span className="visually-hidden">(</span>
+                    {items.length}
+                    <span className="visually-hidden">)</span>
+                  </span>
+                </h3>
+                <ul className={`release__list release__list--${icon}`}>
+                  {items.map((item) => (
+                    <li key={item}>{withBold(item)}</li>
+                  ))}
+                </ul>
+              </section>
             )
           })}
 
@@ -85,7 +84,7 @@ export default function ReleaseNote() {
             </Link>{' '}
             page to see if it's already on my list.
           </p>
-        </div>
+        </Reveal>
 
         {(previous || next) && (
           <>

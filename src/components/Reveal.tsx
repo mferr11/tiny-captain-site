@@ -13,6 +13,9 @@ type RevealProps = {
   as?: ElementType
   className?: string
   delay?: number
+  // How much of the element must be on screen before it fades in, from 0 to 1.
+  // Use 0 for anything that can be taller than the screen.
+  threshold?: number
 }
 
 export default function Reveal({
@@ -20,6 +23,7 @@ export default function Reveal({
   as: Tag = 'div',
   className = '',
   delay = 0,
+  threshold = 0.2,
 }: RevealProps) {
   const ref = useRef<HTMLElement | null>(null)
   const [visible, setVisible] = useState(false)
@@ -34,11 +38,11 @@ export default function Reveal({
           observer.disconnect()
         }
       },
-      { threshold: 0.2, rootMargin: '0px 0px -60px 0px' },
+      { threshold, rootMargin: '0px 0px -60px 0px' },
     )
     observer.observe(node)
     return () => observer.disconnect()
-  }, [])
+  }, [threshold])
 
   const style = delay ? ({ '--reveal-delay': `${delay}ms` } as CSSProperties) : undefined
 
