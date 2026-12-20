@@ -15,6 +15,13 @@ import {
 import NotFound from './NotFound'
 import './ReleaseNotes.css'
 
+// '**Z-Targeting.** Lock onto...' -> the starred parts in <strong>.
+function withBold(text: string) {
+  return text
+    .split(/\*\*(.+?)\*\*/)
+    .map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))
+}
+
 // One version's notes, at /release-notes/<update-name>-<version>. The notes come from
 // src/releaseNotes.ts.
 export default function ReleaseNote() {
@@ -42,7 +49,7 @@ export default function ReleaseNote() {
 
       <About heading="Release Notes" className="about--after-hero">
         <div className="release-note">
-          {CHANGE_KINDS.map(({ kind, label, accent }, sectionIndex) => {
+          {CHANGE_KINDS.map(({ kind, label, accent, icon }, sectionIndex) => {
             const items = version.changes[kind]
             if (!items?.length) return null
             return (
@@ -53,16 +60,31 @@ export default function ReleaseNote() {
                 className="release__section"
               >
                 <div style={{ '--change-accent': accent } as CSSProperties}>
-                  <h3 className="release__section-label">{label}</h3>
-                  <ul className="release__list">
+                  <h3 className="release__section-label">
+                    {label}
+                    <span className="release__count">
+                      <span className="visually-hidden">(</span>
+                      {items.length}
+                      <span className="visually-hidden">)</span>
+                    </span>
+                  </h3>
+                  <ul className={`release__list release__list--${icon}`}>
                     {items.map((item) => (
-                      <li key={item}>{item}</li>
+                      <li key={item}>{withBold(item)}</li>
                     ))}
                   </ul>
                 </div>
               </Reveal>
             )
           })}
+
+          <p className="release-note__footer">
+            Run into a bug? Check the{' '}
+            <Link className="about__link" to="/known-issues">
+              Known Issues
+            </Link>{' '}
+            page to see if it's already on my list.
+          </p>
         </div>
 
         {(previous || next) && (

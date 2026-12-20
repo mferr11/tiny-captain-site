@@ -11,6 +11,8 @@ export type Version = {
   date: string
   // Optional: a sentence or two about this version, shown at the top of its page.
   summary?: string
+  // Start each item with a short bold lead-in, like '**Z-Targeting.** Lock onto
+  // enemies...', so the list can be skimmed. **text** is bold anywhere in an item.
   changes: Partial<Record<ChangeKind, string[]>>
 }
 
@@ -32,10 +34,17 @@ export type Update = {
 }
 
 // Sections are shown in this order on a version's page, skipping empty ones.
-export const CHANGE_KINDS: { kind: ChangeKind; label: string; accent: string }[] = [
-  { kind: 'new', label: 'New', accent: '#e0a940' },
-  { kind: 'changed', label: 'Changes', accent: '#3d7bc4' },
-  { kind: 'fixed', label: 'Fixes', accent: '#4f9e5a' },
+// The icon is the bullet beside each item (see .release__list--<icon> in
+// ReleaseNotes.css).
+export const CHANGE_KINDS: {
+  kind: ChangeKind
+  label: string
+  accent: string
+  icon: 'plus' | 'cycle' | 'check'
+}[] = [
+  { kind: 'new', label: 'New', accent: '#e0a940', icon: 'plus' },
+  { kind: 'changed', label: 'Changes', accent: 'rgb(142, 166, 231)', icon: 'cycle' },
+  { kind: 'fixed', label: 'Fixes', accent: '#689e4f', icon: 'check' },
 ]
 
 // ---------------------------------------------------------------------------
@@ -58,7 +67,7 @@ export const UPDATES: Update[] = [
         date: '8th December 2026',
         summary: 'The first public release of the Tiny Captain demo.',
         changes: {
-          new: ['The Tiny Captain Demo is now available on Steam!'],
+          new: ['**Demo Launch.** The Tiny Captain demo is now available on Steam!'],
         },
       },
       {
@@ -67,10 +76,49 @@ export const UPDATES: Update[] = [
         summary: 'A day one patch to fix some issues in the demo.',
         changes: {
           fixed: [
-            'Fixed a bug where the mouse position detection used to hide UI elements was not working correctly on some resolutions.',
-            'Fixed a bug where sinking animations would depend on framerate.',
-            'Fixed a bug where cancelling a channelled perk before the cooldown naturally ended would restart the cooldown timer.',
-            "Fixed a bug where perk crafting recipes didn't display correctly.",
+            '**Hidden UI Detection.** Fixed a bug where the mouse position detection used to hide UI elements was not working correctly on some resolutions.',
+            '**Sinking Animations.** Fixed a bug where sinking animations depended on framerate.',
+            '**Channelled Perk Cooldowns.** Fixed a bug where cancelling a channelled perk before its cooldown naturally ended would restart the cooldown timer.',
+            "**Perk Crafting Recipes.** Fixed a bug where perk crafting recipes didn't display correctly.",
+          ],
+        },
+      },
+      {
+        version: '1.2',
+        date: '23rd December 2026',
+        summary:
+          'Happy Holidays Sailors! The first major update to the Tiny Captain demo is here, adding controller support, improvements to key mechanics, and plenty of bug fixes and polish.',
+        changes: {
+          new: [
+            '**Controller Support.** Every menu can be navigated with a controller, the full game is playable on gamepad, and button prompts update to match your input device.',
+            '**Lock-On Targeting.** Lock onto enemies with a single button press. While locked on your camera will automatically rotate and zoom to keep your ship and the target in view.',
+            '**Two New Perks.** "Spirit Coating" and "Emergency Rum Rations".',
+            '**Ship Silhouette.** A silhouette of your ship now shows through objects when it is behind them, so you can always see where it is.',
+            '**Camera Rotation Option.** A new setting, "Camera Automatically Rotates with Ship", makes the camera rotate with the ship after it turns far enough, so you can always see where your ship is facing.',
+            "**Days at Sea Counter.** The pause menu now shows how many days you've survived in the demo.",
+            '**?????** A mysterious new location has been added to the map. Who knows what will end up being there in the full game?',
+          ],
+          changed: [
+            '**Story Mission One.** The first story mission has had improvements to its pacing, dialogue, and objectives.',
+            '**Dialogue Overhaul.** Conversations can now branch, with multiple questions to ask and choices that open up as you progress.',
+            "**Map Moved to the Ship Menu.** The ship's map no longer has its own menu and keybinding.",
+            '**Map Visual Overhaul.** The map has an updated art style and shows every island by default, with your current location and voyage highlighted. It can be zoomed in and out with the mouse wheel or controller triggers.',
+            '**Outpost Menu Overhaul.** Buy and sell wares on the same screen, with an updated UI.',
+            '**Pause and Settings combined.** The pause menu and settings menu are now a single menu, opened with the Escape key or the controller Start button.',
+            '**Starting Perk Slot.** Players now start with one active perk slot by default.',
+            '**Perk Swapping.** Perks can only be swapped outside of combat.',
+            '**Bottled Gale.** The old "Wind Charge" resource has been replaced with the new "Bottled Gale" resource, which can be harvested from geysers scattered throughout the world.',
+            '**Clam Harvesting.** Clams now require a timing mini-game to safely harvest the Tidal Pearl.',
+            '**Enemy Pursuit.** Enemies now give up the chase if you sail far enough away, and return to their regular patrol route.',
+            '**Graphics Settings.** The graphics settings menu has been updated with an FPS cap option, and the presets have been modified to make the differences between them more obvious.',
+          ],
+          fixed: [
+            '**Upside-Down Ships.** Fixed a bug where ships could sometimes receive larger than intended physics impulses and flip upside down, becoming stuck.',
+            '**Level Up Sound.** Fixed a bug where the level up sound effect was not playing when players reached a new level.',
+            "**Last Stand Perk.** Fixed a bug where the Last Stand perk effect was always active, regardless of the player's health.",
+            '**Hold to Interact.** Fixed a bug where the hold to interact timer could build up without a target, causing interactions to trigger unexpectedly.',
+            '**Water Colour Transitions.** Fixed a bug where moving back and forth between regions or biomes in quick succession could cause jarring water colour transitions.',
+            '**Main Menu.** Fixed some minor visual bugs in the main menu UI.',
           ],
         },
       },
@@ -113,6 +161,17 @@ function newestDate(update: Update) {
 // Sorts the lists above in place: each update's versions oldest first (so the
 // previous and next links on a version's page go back and forward in time), and
 // the updates newest first, by their most recent version.
+// A blank item would show as an empty bullet, so the build fails instead.
+for (const update of UPDATES) {
+  for (const version of update.versions) {
+    for (const items of Object.values(version.changes)) {
+      if (items?.some((item) => !item.trim())) {
+        throw new Error(`Release notes: ${update.name} ${version.version} has a blank item.`)
+      }
+    }
+  }
+}
+
 for (const update of UPDATES) update.versions.sort((a, b) => dateValue(a) - dateValue(b))
 UPDATES.sort((a, b) => newestDate(b) - newestDate(a))
 
