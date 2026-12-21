@@ -87,18 +87,19 @@ export const UPDATES: Update[] = [
         version: '1.2',
         date: '23rd December 2026',
         summary:
-          'Happy Holidays Sailors! The first major update to the Tiny Captain demo is here, adding controller support, improvements to key mechanics, and plenty of bug fixes and polish.',
+          'Happy Holidays Sailors! The first major update to the Tiny Captain demo is here, adding controller support, a refined tutorial, improvements to key mechanics, and plenty of bug fixes and polish.',
         changes: {
           new: [
             '**Controller Support.** Every menu can be navigated with a controller, the full game is playable on gamepad, and button prompts update to match your input device.',
             '**Lock-On Targeting.** Lock onto enemies with a single button press. While locked on your camera will automatically rotate and zoom to keep your ship and the target in view.',
-            '**Two New Perks.** "Spirit Coating" and "Emergency Rum Rations".',
-            '**Ship Silhouette.** A silhouette of your ship now shows through objects when it is behind them, so you can always see where it is.',
-            '**Camera Rotation Option.** A new setting, "Camera Automatically Rotates with Ship", makes the camera rotate with the ship after it turns far enough, so you can always see where your ship is facing.',
+            '**New Perks.** "Spirit Coating" allows you to phase into the realm of the dead, and "Emergency Rum Rations" is great if your ship\'s hull has seen better days.',
+            '**Ship Silhouette.** A silhouette of your ship now shows through objects when it is occluded, so you can always see where it is.',
+            '**Camera Rotation Option.** A new setting, "Camera Automatically Rotates with Ship", has been added. It makes the camera rotate with the ship after it turns far enough, so you can always see where your ship is facing, and is enabled by default.',
             "**Days at Sea Counter.** The pause menu now shows how many days you've survived in the demo.",
             '**?????** A mysterious new location has been added to the map. Who knows what will end up being there in the full game?',
           ],
           changed: [
+            "**Tutorial Additions.** The tutorial has recieved additions to make it more engaging and relevant to the game's story.",
             '**Story Mission One.** The first story mission has had improvements to its pacing, dialogue, and objectives.',
             '**Dialogue Overhaul.** Conversations can now branch, with multiple questions to ask and choices that open up as you progress.',
             "**Map Moved to the Ship Menu.** The ship's map no longer has its own menu and keybinding.",
@@ -111,6 +112,7 @@ export const UPDATES: Update[] = [
             '**Clam Harvesting.** Clams now require a timing mini-game to safely harvest the Tidal Pearl.',
             '**Enemy Pursuit.** Enemies now give up the chase if you sail far enough away, and return to their regular patrol route.',
             '**Graphics Settings.** The graphics settings menu has been updated with an FPS cap option, and the presets have been modified to make the differences between them more obvious.',
+            '**Camera Zoom.** The maximum distance you can zoom the camera out has been increased.',
           ],
           fixed: [
             '**Upside-Down Ships.** Fixed a bug where ships could sometimes receive larger than intended physics impulses and flip upside down, becoming stuck.',

@@ -221,7 +221,7 @@
   left: 0;
   /* Centred on the first line: (line-height - icon size) / 2, nudged down
      because Josefin Sans sits high. */
-  top: 0.38em;
+  top: 0.25em;
   width: 0.95em;
   height: 0.95em;
   background: var(--change-accent);

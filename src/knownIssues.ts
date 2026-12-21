@@ -21,4 +21,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       'Pausing the game can cause the ship to become desynced with the ocean waves, resulting in the ship floating above or below the water surface.',
     status: 'investigating',
   },
+  {
+    title: 'Ocean Tile Flickering',
+    description:
+      'Ocean tiles at the edge of the screen can rapidly flicker, jittering between being visible and invisible.',
+    status: 'investigating',
+  },
 ]
