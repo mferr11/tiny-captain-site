@@ -92,6 +92,7 @@ export const UPDATES: Update[] = [
           new: [
             '**Controller Support.** Every menu can be navigated with a controller, the full game is playable on gamepad, and button prompts update to match your input device.',
             '**Lock-On Targeting.** Lock onto enemies with a single button press. While locked on your camera will automatically rotate and zoom to keep your ship and the target in view.',
+            '**Dialogue Overhaul.** Conversations can now branch, with multiple questions to ask and choices that open up as you progress.',
             '**New Perks.** "Spirit Coating" allows you to phase into the realm of the dead, and "Emergency Rum Rations" is great if your ship\'s hull has seen better days.',
             '**Ship Silhouette.** A silhouette of your ship now shows through objects when it is occluded, so you can always see where it is.',
             '**Camera Rotation Option.** A new setting, "Camera Automatically Rotates with Ship", has been added. It makes the camera rotate with the ship after it turns far enough, so you can always see where your ship is facing, and is enabled by default.',
@@ -100,8 +101,7 @@ export const UPDATES: Update[] = [
           ],
           changed: [
             "**Tutorial Additions.** The tutorial has recieved additions to make it more engaging and relevant to the game's story.",
-            '**Story Mission One.** The first story mission has had improvements to its pacing, dialogue, and objectives.',
-            '**Dialogue Overhaul.** Conversations can now branch, with multiple questions to ask and choices that open up as you progress.',
+            '**Story Mission One.** The first story mission has had improvements to its pacing and dialogue.',
             "**Map Moved to the Ship Menu.** The ship's map no longer has its own menu and keybinding.",
             '**Map Visual Overhaul.** The map has an updated art style and shows every island by default, with your current location and voyage highlighted. It can be zoomed in and out with the mouse wheel or controller triggers.',
             '**Outpost Menu Overhaul.** Buy and sell wares on the same screen, with an updated UI.',
@@ -121,6 +121,8 @@ export const UPDATES: Update[] = [
             "**Last Stand Perk.** Fixed a bug where the Last Stand perk effect was always active, regardless of the player's health.",
             '**Hold to Interact.** Fixed a bug where the hold to interact timer could build up without a target, causing interactions to trigger unexpectedly.',
             '**Water Colour Transitions.** Fixed a bug where moving back and forth between regions or biomes in quick succession could cause jarring water colour transitions.',
+            "**Storm Wave Desync.** Fixed a bug where ship buoyancy wouldn't reflect the visual choppiness of the ocean during a storm.",
+            '**Storm Transition Wave Speed.** Fixed a bug where when a storm began, ocean waves would be greatly sped up before returning to regular storm values.',
             '**Main Menu.** Fixed some minor visual bugs in the main menu UI.',
           ],
         },
