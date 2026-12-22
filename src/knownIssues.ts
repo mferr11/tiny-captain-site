@@ -22,6 +22,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     status: 'fix-coming',
   },
   {
+    title: 'Storm Transition Wave Speed',
+    description:
+      'When a storm begins, ocean waves will be greatly sped up before returning to regular storm values once the storm has settled in.',
+    status: 'fix-coming',
+  },
+  {
     title: 'Physics Issues After Being Hit by a Cannonball',
     description:
       'After being shot by a cannonball, ships can sometimes receive larger than intended physics impulses and flip upside down, becoming stuck.',
