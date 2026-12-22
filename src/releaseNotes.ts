@@ -116,6 +116,7 @@ export const UPDATES: Update[] = [
           ],
           fixed: [
             '**Upside-Down Ships.** Fixed a bug where ships could sometimes receive larger than intended physics impulses and flip upside down, becoming stuck.',
+            '**Ocean Wave and Buoyancy Desync.** Fixed a bug where pausing the game could cause the ship to become desynced with the ocean waves.',
             '**Level Up Sound.** Fixed a bug where the level up sound effect was not playing when players reached a new level.',
             "**Last Stand Perk.** Fixed a bug where the Last Stand perk effect was always active, regardless of the player's health.",
             '**Hold to Interact.** Fixed a bug where the hold to interact timer could build up without a target, causing interactions to trigger unexpectedly.',
