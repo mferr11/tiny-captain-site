@@ -16,12 +16,6 @@ export type KnownIssue = {
 // ---------------------------------------------------------------------------
 export const KNOWN_ISSUES: KnownIssue[] = [
   {
-    title: 'Ship Buoyancy and Ocean Wave Desync',
-    description:
-      'Pausing the game can cause the ship to become desynced with the ocean waves, resulting in the ship floating above or below the water surface.',
-    status: 'fix-coming',
-  },
-  {
     title: 'Ocean Tile Flickering',
     description:
       'Ocean tiles at the edge of the screen can rapidly flicker, jittering between being visible and invisible.',
