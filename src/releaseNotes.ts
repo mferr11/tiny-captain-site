@@ -87,7 +87,7 @@ export const UPDATES: Update[] = [
         version: '1.2',
         date: '1st January 2027',
         summary:
-          'Happy Holidays Sailors! The first major update to the Tiny Captain demo is here, adding controller support, a refined tutorial, improvements to key mechanics, and plenty of bug fixes and polish.',
+          'Happy New Years Sailors! The first major update to the Tiny Captain demo is here, adding controller support, a refined tutorial, improvements to key mechanics, and plenty of bug fixes and polish.',
         changes: {
           new: [
             '**Controller Support.** Every menu can be navigated with a controller, the full game is playable on gamepad, and the UI will switch between keyboard and controller prompts. As a note, the demo only features Playstation controller icons.',
