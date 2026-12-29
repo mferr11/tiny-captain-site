@@ -1,0 +1,12 @@
+/* Sized and coloured by the text around it. */
+.chevron {
+  flex-shrink: 0;
+  width: 0.8em;
+  height: 0.8em;
+  /* Centres it on the capitals when it sits in a line of text. */
+  vertical-align: -0.06em;
+}
+
+.chevron--left {
+  transform: scaleX(-1);
+}

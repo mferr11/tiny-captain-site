@@ -49,6 +49,10 @@
   transition: color 0.2s ease;
 }
 
+.page-hero__back .chevron {
+  margin-right: 0.4em;
+}
+
 .page-hero__back:hover {
   color: var(--color-gold);
 }

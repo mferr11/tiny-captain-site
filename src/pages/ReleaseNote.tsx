@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import About from '../components/About'
+import Chevron from '../components/Chevron'
 import Cta from '../components/Cta'
 import Divider from '../components/Divider'
 import PageHero from '../components/PageHero'
@@ -38,10 +39,8 @@ function VersionNav({ update, version, label }: VersionNavProps) {
   return (
     <nav className="release-note__nav" aria-label={label}>
       {previous ? (
-        <Link
-          className="btn-outline release-note__nav-link release-note__nav-link--previous"
-          to={versionPath(update, previous)}
-        >
+        <Link className="btn-outline release-note__nav-link" to={versionPath(update, previous)}>
+          <Chevron direction="left" />
           <span>
             <span className="release-note__nav-name">{update.name} </span>
             {previous.version}
@@ -51,14 +50,12 @@ function VersionNav({ update, version, label }: VersionNavProps) {
         <span />
       )}
       {next && (
-        <Link
-          className="btn-outline release-note__nav-link release-note__nav-link--next"
-          to={versionPath(update, next)}
-        >
+        <Link className="btn-outline release-note__nav-link" to={versionPath(update, next)}>
           <span>
             <span className="release-note__nav-name">{update.name} </span>
             {next.version}
           </span>
+          <Chevron direction="right" />
         </Link>
       )}
     </nav>

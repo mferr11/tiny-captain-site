@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import type { Screenshot } from '../assets'
+import Chevron from './Chevron'
 import ScreenshotImage from './ScreenshotImage'
 import './PageHero.css'
 
@@ -43,7 +44,7 @@ export default function PageHero({
       <div className="page-hero__inner">
         {back && (
           <Link className="page-hero__back" to={back.to}>
-            <span aria-hidden="true">← </span>
+            <Chevron direction="left" />
             {back.label}
           </Link>
         )}

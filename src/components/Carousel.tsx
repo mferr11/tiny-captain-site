@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from
 import type { Screenshot } from '../assets'
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion'
 import ScreenshotImage from './ScreenshotImage'
+import Chevron from './Chevron'
 import './Carousel.css'
 
 type CarouselImage = {
@@ -170,7 +171,7 @@ export default function Carousel({ images, label, autoPlayMs = 4500 }: CarouselP
               onClick={prev}
               aria-label="Previous slide"
             >
-              ‹
+              <Chevron direction="left" />
             </button>
             <button
               type="button"
@@ -178,7 +179,7 @@ export default function Carousel({ images, label, autoPlayMs = 4500 }: CarouselP
               onClick={next}
               aria-label="Next slide"
             >
-              ›
+              <Chevron direction="right" />
             </button>
           </>
         )}

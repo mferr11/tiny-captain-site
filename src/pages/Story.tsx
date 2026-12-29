@@ -15,7 +15,7 @@ export default function Story() {
       >
         The Sunken Graveyard is a place of mystery and danger, where the spirits of the past still
         linger and roam looking for vengeance. But it wasn't always this way, and the story of how
-        it changed begins with a legend every sailor knows...
+        it changed begins with a legend some sailors still whisper about...
       </PageHero>
 
       <Showcase
@@ -31,12 +31,12 @@ export default function Story() {
 
       <About heading="The Lost Treasure of Captain Marrow" leftImage={ICONS.chest}>
         <Reveal as="p" className="about__text">
-          A century ago a pirate captain named Marrow vanished into legend, taking her fortune and
-          her crew down with her. No wreck was ever found and no grave ever marked, only a story
-          passed from port to port of a treasure still waiting at the bottom of the world. Three
-          relics are said to hold the key to it. An heirloom carried by her first mate's bloodline,
-          an artifact locked away in a Navy vault, and something left behind on the wreck itself,
-          guarded by hands that never let go.
+          Long ago a pirate captain named Marrow vanished into legend, taking her fortune and her
+          crew down with her. No wreck was ever found and no grave ever marked, only a story passed
+          from port to port of a treasure still waiting at the bottom of the world. Three relics are
+          said to hold the key to it. One is locked away in a Navy vault. One was hidden by someone
+          who hopes it is never found. And one went down with her ship, guarded by hands that never
+          let go.
         </Reveal>
       </About>
 
@@ -44,9 +44,9 @@ export default function Story() {
         <Reveal as="p" className="about__text" delay={100}>
           There was one rule every sailor understood without ever needing to say it aloud: Don't
           disturb the dead. The Navy didn't know that rule, or didn't care. Chasing a rich vein of
-          ore, their drilling rigs bore straight into a century-old wreck, unleashing something
-          ancient and restless out onto the world. That Navy fleet never left the graveyard, but
-          something else did.
+          ore, their drilling rigs bore straight into a wreck that should have been left alone,
+          unleashing something ancient and restless out onto the world. The fleet they sent never
+          left the Graveyard, but something else did...
         </Reveal>
       </About>
 
@@ -58,6 +58,16 @@ export default function Story() {
           sightings of ghostly fog and ancient stone towers rising from the depths. Somewhere
           beneath it all, Marrow's own crew is still out there, closer than anyone sailing these
           waters would like to believe.
+        </Reveal>
+      </About>
+
+      <About heading="And Then There's You">
+        <Reveal as="p" className="about__text">
+          You don't know any of this. You're the captain of a tiny ship, looking for steady work, a
+          little gold, and maybe a better boat. So when someone offers to pay you to find a missing
+          sailor, you take the job. It should be simple. But each job is stranger than the last, the
+          trail keeps leading back to the Graveyard, and the deeper you dig, the worse things seem
+          to get.
         </Reveal>
       </About>
 

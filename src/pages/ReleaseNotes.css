@@ -159,22 +159,6 @@
   border-color: var(--color-gold);
 }
 
-/* A chevron in the text's colour, pointing back or forward. */
-.release-note__nav-link--previous::before,
-.release-note__nav-link--next::after {
-  content: '';
-  flex-shrink: 0;
-  width: 0.8em;
-  height: 0.8em;
-  background: currentcolor;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 2l6 6-6 6' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
-    center / contain no-repeat;
-}
-
-.release-note__nav-link--previous::before {
-  transform: scaleX(-1);
-}
-
 /* Just the version number on phones, where two full names don't fit side by
    side. The name is only hidden visually, so screen readers still get it. */
 @media (max-width: 480px) {
