@@ -5,6 +5,8 @@ type IconShift = 'top' | 'bottom'
 
 type AboutProps = {
   heading: string
+  // Shown on the heading's row, or below it on narrow screens.
+  headingAside?: ReactNode
   leftImage?: string
   leftShift?: IconShift
   rightImage?: string
@@ -29,6 +31,7 @@ function iconClassName(side: 'left' | 'right', shift?: IconShift) {
 // The side icons are decorative, so they're hidden from screen readers.
 export default function About({
   heading,
+  headingAside,
   leftImage,
   leftShift,
   rightImage,
@@ -40,7 +43,14 @@ export default function About({
 }: AboutProps) {
   return (
     <section className={className ? `about ${className}` : 'about'}>
-      <h2 className="about__heading">{heading}</h2>
+      {headingAside ? (
+        <div className="about__heading-row">
+          <h2 className="about__heading">{heading}</h2>
+          {headingAside}
+        </div>
+      ) : (
+        <h2 className="about__heading">{heading}</h2>
+      )}
       {leftImage && (
         <span
           className={iconClassName('left', leftShift)}

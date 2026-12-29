@@ -10,7 +10,8 @@ import {
   DEFAULT_UPDATE_IMAGE,
   VERSION_PAGES,
   versionPath,
-  versionTitle,
+  type Update,
+  type Version,
 } from '../releaseNotes'
 import NotFound from './NotFound'
 import './ReleaseNotes.css'
@@ -22,6 +23,48 @@ function withBold(text: string) {
     .map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))
 }
 
+type VersionNavProps = {
+  update: Update
+  version: Version
+  label: string
+}
+
+// Links to the versions before and after this one, above and below its notes.
+function VersionNav({ update, version, label }: VersionNavProps) {
+  const index = update.versions.indexOf(version)
+  const previous = update.versions[index - 1]
+  const next = update.versions[index + 1]
+
+  return (
+    <nav className="release-note__nav" aria-label={label}>
+      {previous ? (
+        <Link
+          className="btn-outline release-note__nav-link release-note__nav-link--previous"
+          to={versionPath(update, previous)}
+        >
+          <span>
+            <span className="release-note__nav-name">{update.name} </span>
+            {previous.version}
+          </span>
+        </Link>
+      ) : (
+        <span />
+      )}
+      {next && (
+        <Link
+          className="btn-outline release-note__nav-link release-note__nav-link--next"
+          to={versionPath(update, next)}
+        >
+          <span>
+            <span className="release-note__nav-name">{update.name} </span>
+            {next.version}
+          </span>
+        </Link>
+      )}
+    </nav>
+  )
+}
+
 // One version's notes, at /release-notes/<update-name>-<version>. The notes come from
 // src/releaseNotes.ts.
 export default function ReleaseNote() {
@@ -30,9 +73,7 @@ export default function ReleaseNote() {
   if (!page) return <NotFound />
 
   const { title, update, version } = page
-  const index = update.versions.indexOf(version)
-  const previous = update.versions[index - 1]
-  const next = update.versions[index + 1]
+  const hasOtherVersions = update.versions.length > 1
 
   return (
     <>
@@ -47,7 +88,15 @@ export default function ReleaseNote() {
         {version.summary ?? `Everything new, changed, and fixed in ${title}.`}
       </PageHero>
 
-      <About heading="Release Notes" className="about--after-hero">
+      <About
+        heading="Release Notes"
+        headingAside={
+          hasOtherVersions && (
+            <VersionNav update={update} version={version} label="Other versions, above notes" />
+          )
+        }
+        className="about--after-hero"
+      >
         {/* One fade for the whole panel, starting as soon as its top is in view:
             on a phone it can be too tall for 20% of it (Reveal's default) to fit. */}
         <Reveal className="release-note" threshold={0}>
@@ -86,25 +135,10 @@ export default function ReleaseNote() {
           </p>
         </Reveal>
 
-        {(previous || next) && (
+        {hasOtherVersions && (
           <>
             <Divider />
-            <nav className="release-note__nav" aria-label="Other versions">
-              {previous ? (
-                <Link className="about__link" to={versionPath(update, previous)}>
-                  <span aria-hidden="true">← </span>
-                  {versionTitle(update, previous)}
-                </Link>
-              ) : (
-                <span />
-              )}
-              {next && (
-                <Link className="about__link" to={versionPath(update, next)}>
-                  {versionTitle(update, next)}
-                  <span aria-hidden="true"> →</span>
-                </Link>
-              )}
-            </nav>
+            <VersionNav update={update} version={version} label="Other versions, below notes" />
           </>
         )}
       </About>
