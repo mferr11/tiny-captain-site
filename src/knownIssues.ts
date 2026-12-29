@@ -14,11 +14,4 @@ export type KnownIssue = {
 // the date of the last commit that changed this file (see vite.config.ts), so
 // keep anything that isn't the list itself out of here.
 // ---------------------------------------------------------------------------
-export const KNOWN_ISSUES: KnownIssue[] = [
-  {
-    title: 'Ocean Tile Flickering',
-    description:
-      'Ocean tiles at the edge of the screen can rapidly flicker, jittering between being visible and invisible.',
-    status: 'investigating',
-  },
-]
+export const KNOWN_ISSUES: KnownIssue[] = []
