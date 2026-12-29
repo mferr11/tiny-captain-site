@@ -14,4 +14,13 @@ export type KnownIssue = {
 // the date of the last commit that changed this file (see vite.config.ts), so
 // keep anything that isn't the list itself out of here.
 // ---------------------------------------------------------------------------
-export const KNOWN_ISSUES: KnownIssue[] = []
+export const KNOWN_ISSUES: KnownIssue[] = [
+  {
+    title: 'Ship Map Has No Island Names',
+    description:
+      "Sometimes when loading into the game, the ship's map will have no island names, player ship icon, or x marks the spot icons.",
+    status: 'investigating',
+    workaround:
+      'Check your map when you first load in, and quit to the main menu and relaunch if your map is bugged.',
+  },
+]
