@@ -122,6 +122,7 @@ export const UPDATES: Update[] = [
           fixed: [
             '**Level 5 Softlock.** Fixed a bug where loading into a save at level 5 would break the fame limit and softlock the player if they got any additional fame.',
             '**Upside-Down Ships.** Fixed a bug where ships could sometimes receive larger than intended physics impulses and flip upside down, becoming stuck.',
+            '**Enemy Spawning.** Fixed a bug where the game could freeze while looking for a safe place to spawn an enemy ship, and where enemies could spawn directly on top of the player.',
             '**Ocean Wave and Buoyancy Desync.** Fixed a bug where pausing the game could cause the ship to become desynced with the ocean waves.',
             '**Ocean Tile Flickering.** Fixed a bug where ocean tiles at the edge of the screen could rapidly flicker, jittering between being visible and invisible.',
             '**General Voyage Fixes.** Fixed several bugs that could stop voyage progress from counting or start voyages without a location.',
