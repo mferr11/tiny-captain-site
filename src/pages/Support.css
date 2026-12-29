@@ -119,6 +119,10 @@
   text-underline-offset: 3px;
 }
 
+.support-card__action .chevron {
+  margin-left: 0.4em;
+}
+
 /* The wide card spans the whole grid under the others, with its icon, text, and
    action side by side. It stacks like the others on narrow screens. */
 .support-cards > .support-cards__wide {

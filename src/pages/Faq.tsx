@@ -67,12 +67,7 @@ const GROUPS: QuestionGroup[] = [
       },
       {
         question: 'How much does Tiny Captain cost?',
-        answer: (
-          <>
-            As the game is still being built, there's no price to share just yet, but I intend for
-            it to be on the cheaper side.
-          </>
-        ),
+        answer: <>As the game is still being built, there's no price to share just yet.</>,
       },
       {
         question: 'Who is making Tiny Captain?',
@@ -114,7 +109,7 @@ const GROUPS: QuestionGroup[] = [
         question: 'Will demo progress carry over to the full game?',
         answer: (
           <>
-            No. As the demo is a work in progress, and many things may change as new content is
+            No. As the demo is a work in progress and many things may change as new content is
             added, progress made in the demo will not carry over.
           </>
         ),
@@ -159,7 +154,7 @@ const GROUPS: QuestionGroup[] = [
         question: 'What are the minimum system requirements?',
         answer: (
           <>
-            Windows 10, an Intel i5 quad-core at 2.7 GHz, 8 GB of RAM, a GTX 660 or RX 460, and 1 GB
+            Windows 10, an Intel i5 quad-core at 2.7 GHz, 8 GB of RAM, a GTX 660 or RX 460, and 2 GB
             of storage. These are also listed on the{' '}
             <Link className="about__link" to="/demo">
               Demo
@@ -172,8 +167,9 @@ const GROUPS: QuestionGroup[] = [
         question: 'Can I play with a controller?',
         answer: (
           <>
-            Not in the demo. Controller support is planned for the full release, so the demo is
-            keyboard and mouse only.
+            Yes! The whole demo, menus included, can be played with a controller as of demo version
+            1.2, and the on-screen prompts switch between keyboard and controller. For now, the demo
+            only shows PlayStation button icons.
           </>
         ),
       },

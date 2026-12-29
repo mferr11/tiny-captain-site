@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ICONS, SCREENSHOTS } from '../assets'
 import About from '../components/About'
+import Chevron from '../components/Chevron'
 import Cta from '../components/Cta'
 import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
@@ -74,7 +75,7 @@ function SupportCardBody({ card }: { card: SupportCard }) {
       </span>
       <span className="support-card__action">
         {card.action}
-        <span aria-hidden="true"> →</span>
+        <Chevron direction="right" />
       </span>
     </>
   )

@@ -64,8 +64,8 @@ export default function KnownIssues() {
         back={{ to: '/support', label: 'Back to Support' }}
         compact
       >
-        Tiny Captain is still being built, and not every ship is sea-worthy just yet. These are the
-        bugs I already know about and what's being done to fix them.
+        Tiny Captain is still being built, and not every ship is sea-worthy just yet. These are bugs
+        that I already know about, along with the status of them.
       </PageHero>
 
       <About
