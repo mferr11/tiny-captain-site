@@ -142,6 +142,17 @@ export const UPDATES: Update[] = [
           ],
         },
       },
+      {
+        version: '1.2.1',
+        date: '30th December 2026',
+        summary: 'Hotfix for button rebinding bugs.',
+        changes: {
+          fixed: [
+            '**Controller Perk Bindings.** Fixed a bug where the perk buttons on the HUD always showed the default keyboard keys, even when playing with a controller.',
+            "**Perk Key Rebinding.** Fixed a bug where the perk buttons on the HUD didn't update after changing your keybinds.",
+          ],
+        },
+      },
     ],
   },
 ]
